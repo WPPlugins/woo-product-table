@@ -1,22 +1,56 @@
-<div class="wpt_column wpt_not_available">
-    <label class="wpt_label" for="wpt_table_mobile_responsive">Mobile Responsive</label>
-    <select id="wpt_table_mobile_responsive" class="wpt_fullwidth wpt_data_filed_atts" >
+<div class="wpt_free_column">
+    <label class="wpt_free_label" for="wpt_free_table_mobile_responsive">Mobile Responsive</label>
+    <select data-name='mobile_responsive' id="wpt_free_table_mobile_responsive" class="wpt_free_fullwidth wpt_free_data_filed_atts" >
         <option value="1" selected="">Default (Yes Responsive)</option>
         <option value="0">No Responsive</option>
     </select>
-    <p style="padding-top: 0;margin-top: 0;">Note: the [Mobile Responsive] feature is not available for dataTable Template</p>
+    
 </div>
 
 <?php
-$colums_disable_array = WOO_Product_Table::$colums_disable_array;
+$colums_disable_array = WPT_Product_Table::$colums_disable_array;
+$colums_disable_array = array_map(function($value){
+   $minus_from_disabledArray = array(
+        //'thumbnails',
+        //'description',
+        'quick',
+        'wishlist',
+        'quoterequest',
+        'Message',
+        //'ssss',
+    );
+    /**
+    if(!in_array($value, $minus_from_disabledArray)){
+       return $value;
+   }else{
+       return false;
+   }
+     */
+    return !in_array($value, $minus_from_disabledArray) ? $value : false;
+}, $colums_disable_array);
+$colums_disable_array = array_filter($colums_disable_array);
+$colums_disable_array[] = 'thumbnails';
+/**
 unset($colums_disable_array['thumbnails']);
 unset($colums_disable_array['description']);
-$columns_array = WOO_Product_Table::$columns_array;
+unset($colums_disable_array['quick']);
+unset($colums_disable_array['wishlist']);
+unset($colums_disable_array['quoterequest']);
+unset($colums_disable_array['Message']);
+
+ */
+$columns_array = WPT_Product_Table::$columns_array;
 unset($columns_array['product_title']);
 unset($columns_array['price']);
+
 unset($columns_array['action']);
 unset($columns_array['check']);
 /*
+    'quick',
+    'wishlist', //Added at 2.6
+    'quoterequest', //Added at 2.6
+    'Message', //Added at 1.9 date: 7.6.2018 d.m.y | To send custom Message to Client/Buyer
+
 $colums_disable_array = array(
     'serial_number',
     //'thumbnails',
@@ -28,7 +62,7 @@ $colums_disable_array = array(
     'height',
 );
 
-//var_dump( WOO_Product_Table::getOption() );
+//var_dump( WPT_Product_Table::getOption() );
 $columns_array = array(
     'serial_number' => 'SL',
     
@@ -52,7 +86,7 @@ $columns_array = array(
 );
 */
 ?>
-<ul id="wpt_keyword_hide_mobile" class="wpt_not_available">
+<ul id="wpt_free_keyword_hide_mobile">
     <h1 style="color: #D01040;">Hide On Mobile</h1>
     <p style="padding: 0;margin: 0;">Pleach check you column to hide from Mobile. For all type Table(Responsive or Non-Responsive).</p>
     <hr>
@@ -66,7 +100,7 @@ $columns_array = array(
     ?>
     <li class="hide_on_mobile_permits <?php echo $enabled_class; ?> column_keyword_<?php echo $keyword; ?>">
         
-        <div class="wpt_mobile_hide_keyword">
+        <div class="wpt_free_mobile_hide_keyword">
             <b  data-column_title="<?php echo $title; ?>" data-keyword="<?php echo $keyword; ?>" class="mobile_issue_field <?php echo $keyword; ?>" type="text" ><?php echo $title; ?></b>
         </div>
         <span title="Move Handle" class="handle checkbox_handle">

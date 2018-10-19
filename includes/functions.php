@@ -1,59 +1,113 @@
 <?php
 
 /**
+ * Taxonomy column generator
+ * clue is: tax_
+ * 
+ * @param type $item_key
+ * @return String
+ */
+function taxonomy_column_generator_free( $item_key ){
+    $key = 'tax_';
+    $len = strlen( $key );
+    $check_key = substr( $item_key, 0, $len );
+    if( $check_key == $key ){
+        return $item_key;
+    }
+}
+
+/**
+ * Custom Fields column generator
+ * clue is: cf_
+ * 
+ * @param type $item_key
+ * @return String
+ */
+function customfileds_column_generator_free( $item_key ){
+    $key = 'cf_';
+    $len = strlen( $key );
+    $check_key = substr( $item_key, 0, $len );
+    if( $check_key == $key ){
+        return $item_key;
+    }
+}
+
+/**
+ * Making new String/description based on word Limit.
+ * 
+ * @param String $string
+ * @param Integer $word_limit
+ * @return String
+ */
+function wpt_free_limit_words($string = '', $word_limit = 10){
+    $words = explode(" ",$string);
+    
+    $output = implode(" ",array_splice($words,0,$word_limit));
+    if( count($words) > $word_limit ){
+       $output .= $output . '...'; 
+    }
+    return $output;
+}
+
+/**
  * Go generate as Array from 
  * 
  * @param Array $string Obviously should be an Array, Otherwise, it will generate false.
+ * @param Array $default_array Actually if not fount a real String, and if we want to return and default value, than we can set here. 
  * @return Array This function will generate comman string to Array
  */
-function wpt_explode_string_to_array($string) {
+function wpt_free_explode_string_to_array($string,$default_array = false) {
+    $final_array = false;
     if ($string && is_string($string)) {
         $string = rtrim($string, ', ');
-        $string = explode(',', $string);
+        $final_array = explode(',', $string);
     } else {
-        $string = false;
+        if(is_array( $default_array ) ){
+        $final_array = $default_array;
+        }
     }
-    return $string;
+    return $final_array;
 }
 
 /**
  * Generate each row data for product table. This function will only use for once place.
  * I mean: in shortcode.php file normally.
- * But if anybody want to use any others where, you have to know about $wpt_table_column_keywords and $wpt_each_row
- * both should be Array, Although I didn't used condition for $wpt_each_row Array to this function. 
+ * But if anybody want to use any others where, you have to know about $wpt_free_table_column_keywords and $wpt_free_each_row
+ * both should be Array, Although I didn't used condition for $wpt_free_each_row Array to this function. 
  * So used: based on your own risk.
  * 
- * @param Array $wpt_table_column_keywords
- * @param Array $wpt_each_row
+ * @param Array $wpt_free_table_column_keywords
+ * @param Array $wpt_free_each_row
  * @return String_Variable
  */
-function wpt_generate_each_row_data($wpt_table_column_keywords = false, $wpt_each_row = false) {
+function wpt_free_generate_each_row_data($wpt_free_table_column_keywords = false, $wpt_free_each_row = false) {
     $final_row_data = false;
-    if (is_array($wpt_table_column_keywords) && count($wpt_table_column_keywords) > 0) {
-        
-        foreach ($wpt_table_column_keywords as $each_keyword) {
-            $final_row_data .= ( isset($wpt_each_row[$each_keyword]) ? $wpt_each_row[$each_keyword] : false );
+    if (is_array($wpt_free_table_column_keywords) && count($wpt_free_table_column_keywords) > 0) {
+        foreach ($wpt_free_table_column_keywords as $each_keyword) {
+            $final_row_data .= ( isset($wpt_free_each_row[$each_keyword]) ? $wpt_free_each_row[$each_keyword] : false );
         }
     }
     return $final_row_data;
 }
 
-/**Generaed a Array for $wpt_permitted_td 
+/**Generaed a Array for $wpt_free_permitted_td 
  * We will use this array to confirm display Table body's TD inside of Table
  * 
  * @since 1.0.4
  * @date 27/04/2018
- * @param Array $wpt_table_column_keywords
+ * @param Array $wpt_free_table_column_keywords
  * @return Array/False
  */
-function wpt_define_permitted_td_array( $wpt_table_column_keywords = false ){
-    $wpt_permitted_td = false;
-    if( $wpt_table_column_keywords && is_array( $wpt_table_column_keywords ) && count($wpt_table_column_keywords) > 0 ){
-        foreach($wpt_table_column_keywords as $each_keyword){
-            $wpt_permitted_td[$each_keyword] = true;
+function wpt_free_define_permitted_td_array( $wpt_free_table_column_keywords = false ){
+    
+    $wpt_free_permitted_td = false;
+    if( $wpt_free_table_column_keywords && is_array( $wpt_free_table_column_keywords ) && count($wpt_free_table_column_keywords) > 0 ){
+        foreach($wpt_free_table_column_keywords as $each_keyword){
+            $wpt_free_permitted_td[$each_keyword] = true;
         }
     }
-    return $wpt_permitted_td;
+    //var_dump($wpt_free_permitted_td);
+    return $wpt_free_permitted_td;
 }
 
 /**
@@ -63,11 +117,11 @@ function wpt_define_permitted_td_array( $wpt_table_column_keywords = false ){
  * @param type $current_single_attribute
  * @return string
  */
-function wpt_array_to_option_atrribute( $current_single_attribute = false ){
+function wpt_free_array_to_option_atrribute( $current_single_attribute = false ){
     $html = '<option value>None</option>';
     if( is_array( $current_single_attribute ) && count( $current_single_attribute ) ){
-        foreach( $current_single_attribute as $wpt_pr_attributes ){
-        $html .= "<option value='{$wpt_pr_attributes}'>" . ucwords($wpt_pr_attributes) . "</option>";
+        foreach( $current_single_attribute as $wpt_free_pr_attributes ){
+        $html .= "<option value='{$wpt_free_pr_attributes}'>" . ucwords($wpt_free_pr_attributes) . "</option>";
         }
     }
     return $html;
@@ -81,10 +135,10 @@ function wpt_array_to_option_atrribute( $current_single_attribute = false ){
  * @param Int $temp_number
  * @return string HTML Select tag will generate from Attribute
  */
-function wpt_variations_attribute_to_select( $attributes , $product_id = false, $temp_number = false){
+function wpt_free_variations_attribute_to_select( $attributes , $product_id = false, $temp_number = false){
     $html = false;
     
-    $html .= "<div class='wpt_varition_section' data-product_id='{$product_id}'  data-temp_number='{$temp_number}'>";
+    $html .= "<div class='wpt_free_varition_section' data-product_id='{$product_id}'  data-temp_number='{$temp_number}'>";
     //var_dump($total_attributes);
     foreach( $attributes as $attribute_key_name=>$options ){
         
@@ -92,14 +146,14 @@ function wpt_variations_attribute_to_select( $attributes , $product_id = false, 
         $attribute_name = wc_variation_attribute_name( $attribute_key_name );
         
         $html .= "<select data-product_id='{$product_id}' data-attribute_name='{$attribute_name}' placeholder='{$label}'>";
-        $html .= "<option value='0'>". __('Choose','wpt_table'). " " . $label . "</option>";
+        $html .= "<option value='0'>" . $label . "</option>";
         foreach( $options as $option ){
-            $html .= "<option value='{$option}'>" . ucwords($option) . "</option>";
+            $html .= "<option value='" . esc_attr( $option ) . "'>" . ucwords($option) . "</option>";
         }
         $html .= "</select>";
         
     }
-    $html .= "<div class='wpt_message wpt_message_{$product_id}'></div>";
+    $html .= "<div class='wpt_free_message wpt_free_message_{$product_id}'></div>";
     $html .= '</div>';
     return $html;
 }
@@ -114,7 +168,7 @@ function wpt_variations_attribute_to_select( $attributes , $product_id = false, 
  * @param String $return_class
  * @return String
  */
-function wpt_is_array_class($target_array = false, $return_class = ''){
+function wpt_free_is_array_class($target_array = false, $return_class = ''){
     if( is_array( $target_array ) && count( $target_array ) > 0 ){
         return $return_class;
     }
@@ -129,8 +183,22 @@ function wpt_is_array_class($target_array = false, $return_class = ''){
  * @param int $value Can be any number. It also can be floating point number. Normally decimal
  * @return string If get unit and value is gater than o, than it will generate string, otheriwse false
  */
-function wpt_get_value_with_woocommerce_unit( $target_unit, $value ){
+function wpt_free_get_value_with_woocommerce_unit( $target_unit, $value ){
     $get_unit = get_option( 'woocommerce_' . $target_unit . '_unit' );
     //var_dump($get_unit);
     return ( is_numeric( $value ) && $value > 0 ? $value . ' ' . $get_unit : false );
 }
+
+
+function wpt_free_adding_body_class( $cass ) {
+
+    global $post,$shortCodeText;
+
+    if( isset($post->post_content) && has_shortcode( $post->post_content, $shortCodeText ) ) {
+        $cass[] = 'wpt_free_pro_table_body';
+        $cass[] = 'wpt_free_pro_table';
+        $cass[] = 'woocommerce';
+    }
+    return $cass;
+}
+add_filter( 'body_class', 'wpt_free_adding_body_class' );

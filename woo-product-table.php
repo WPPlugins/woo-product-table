@@ -1,19 +1,19 @@
 <?php
 /**
  * Plugin Name: WOO Product Table
- * Plugin URI: https://codersaiful.net/woo-product-table-pro/
+ * Plugin URI: https://codeastrology.com/wordpress-plugins/woo-product-table-free/
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
  * Author: Saiful Islam
- * Author URI: https://codecanyon.net/user/codersaiful
+ * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 1.2
+ * Version: 1.3
  * Requires at least:    4.0.0
- * Tested up to:         4.9.4
+ * Tested up to:         4.9.8
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.3.5
+ * WC tested up to: 	 3.4.4
  * 
- * Text Domain: wpt_table
+ * Text Domain: wpt_free_pro
  */
 
 // don't load directly
@@ -24,20 +24,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Defining constant
  */
-define( 'WPT_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
-define( 'WPT_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
-define( "WPT_BASE_URL", WP_PLUGIN_URL . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
-define( "wpt_dir_base", dirname( __FILE__ ) . '/' );
-define( "WPT_BASE_DIR", str_replace( '\\', '/', wpt_dir_base ) );
+define( 'WPT_FREE_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
+define( 'WPT_FREE_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
+define( "WPT_FREE_BASE_URL", WP_PLUGIN_URL . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
+define( "wpt_free_dir_base", dirname( __FILE__ ) . '/' );
+define( "WPT_FREE_BASE_DIR", str_replace( '\\', '/', wpt_free_dir_base ) );
 
 
 /**
- * Default Configuration for WOO Product Table
+ * Default Configuration for WOO Product Table Pro
  * 
  * @since 1.0.0 -5
  */
 $shortCodeText = 'WPT_SHOP';
-//$wpt_ajax_permission_for_plugin = false;  //Has removed.
+//$wpt_free_ajax_permission_for_plugin = false;  //Has removed.
 /**
 * Including Plugin file for security
 * Include_once
@@ -45,12 +45,12 @@ $shortCodeText = 'WPT_SHOP';
 * @since 1.0.0
 */
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-$WOO_Table = WOO_Product_Table::getInstance();
+$WOO_Table = WPT_Product_Table::getInstance();
 
 /**
  * @since 1.7
  */
-WOO_Product_Table::$columns_array =  array(
+WPT_Product_Table::$columns_array =  array(
     'serial_number' => 'SL',
     'thumbnails'    => 'Thumbnails',
     'product_title' => 'Product Title',
@@ -58,61 +58,141 @@ WOO_Product_Table::$columns_array =  array(
     'category'      => 'Category',
     'tags'          => 'Tags',
     'sku'           => 'SKU',
-    'weight'        => 'Weight(kg)',//Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
-    'length'        => 'Length(cm)',//Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
-    'width'         => 'Width(cm)',//Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
-    'height'        => 'Height(cm)',//Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
+    'weight'        => 'Weight(kg)',
+    'length'        => 'Length(cm)',
+    'width'         => 'Width(cm)',
+    'height'        => 'Height(cm)',
     'rating'        => 'Rating',
-    'stock'         => 'Stock',//Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
+    'stock'         => 'Stock',
     'price'         => 'Price',
+    'wishlist'      => 'Wish List', //Added at 2.6
     'quantity'      => 'Quantity',
-    'total'         => 'Total Price', //Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
+    'total'         => 'Total Price',
+    'Message'       => 'Short Message', //Added at 1.9 date: 7.6.2018 d.m.y | To send custom Message to Client/Buyer
+    'quick'         => 'Quick View',
     'action'        => 'Action',
-    'check'         => 'Check', //Only for Paid version: https://codecanyon.net/item/woo-product-table-pro/20676867
+    'check'         => 'Check',
+    'quoterequest'  => 'Quote Request', //Added at 2.6
 );
 
 /**
- * keyword for disabling from mobile version
- * Not availabel in free version
- * 
- * @since 1.2
+ * @since 1.7
  */
-WOO_Product_Table::$colums_disable_array = array(
+WPT_Product_Table::$colums_disable_array = array(
+    'check',
     'serial_number',
+    'description',
     'tags',
     'weight',
     'length',
     'width',
     'height',
+    'total',
+    'quick',
+    'wishlist', //Added at 2.6
+    'quoterequest', //Added at 2.6
+    'Message', //Added at 1.9 date: 7.6.2018 d.m.y | To send custom Message to Client/Buyer
 );
 
-/**
- * Only one Template available here
- * @link https://codecanyon.net/item/woo-product-table-pro/20676867 For getting All Template, Need Paid version
- */
 //Set Style Selection Options.
-WOO_Product_Table::$style_form_options = array(
+WPT_Product_Table::$style_form_options = array(
+    'default'       =>  'Default Style',
+    'blacky'       =>  'Beautifull Blacky',
+    'smart'       =>  'Smart Thin',
     'none'             =>  'Select None',
-    'default'       =>  'Default Style', //Only this template will work in Free version
     'green'         =>  'Green Style',
     'blue'         =>  'Blue Style',
-    'dataTable'          =>  'DataTable Default Template',
-    'business'      =>  'Classical Business'
+    //'business'      =>  'Classical Business' //Deleted at 3.4 and replace with default template
 );
 /**
  * Set ShortCode text as Static Properties
  * 
  * @since 1.0.0 -5
  */
-WOO_Product_Table::$shortCode = $shortCodeText;
+WPT_Product_Table::$shortCode = $shortCodeText;
+
+/**
+ * Set Default Value For Every where, 
+ * 
+ * @since 1.9
+ */
+WPT_Product_Table::$default = array(
+    'custom_message_on_single_page'=>  true, //Set true to get form in Single Product page for Custom Message
+    'plugin_name'           =>  WPT_Product_Table::getName(),
+    'plugin_version'        =>  WPT_Product_Table::getVersion(),
+    'sort_mini_filter'      =>  'ASC',
+    'sort_searchbox_filter' =>  'ASC',
+    'custom_add_to_cart'    =>  'add_cart_left_icon',
+    'thumbs_image_size'     =>  60,
+    'thumbs_lightbox'       => 1,
+    'disable_product_link'  =>  '0',
+    'disable_cat_tag_link'  =>  '0',
+    'product_link_target'   =>  '_blank',
+    'load_more_text'        =>  'Load more', //__( 'Load more', 'wpt_free_pro'),
+    'quick_view_btn_text'   =>  __( 'Quick View', 'wpt_free_pro' ), //__( 'Load more', 'wpt_free_pro'),
+    'loading_more_text'     =>  'Loading..', //__( 'Load more', 'wpt_free_pro'),
+    'search_button_text'    =>  'Search', //__( 'Load more', 'wpt_free_pro'),
+    'search_keyword_text'   =>  'Search Keyword', //__( 'Load more', 'wpt_free_pro'),
+    'disable_loading_more'  =>  'normal',
+    'instant_search_filter' =>  '0',
+    'instant_search_text' =>  'Instant Search..',
+    'yith_product_type' =>  'free',
+    'yith_browse_list' =>  'Browse the list',
+    'yith_add_to_quote_text' =>  'Add to Quote',
+    'yith_add_to_quote_adding' =>  'Adding..',
+    'yith_add_to_quote_added' =>  'Quoted',
+    'default_quantity' =>  '1',
+    'item'          =>  __( 'Item', 'wpt_free_pro' ), //It will use at custom.js file for Chinging
+    'items'          =>  __( 'Items', 'wpt_free_pro' ), //It will use at custom.js file for Chinging
+    'right_combination_message' => __( 'Not available', 'wpt_free_pro' ),
+    'right_combination_message_alt' => __( 'Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.', 'wpt_free_pro' ),
+    'no_more_query_message' => __( 'There is no more products based on current Query.', 'wpt_free_pro' ),
+    'select_all_items_message' => __( 'Please select all items.', 'wpt_free_pro' ),
+    'out_of_stock_message' => __( 'Out of Stock', 'wpt_free_pro' ),
+    'adding_in_progress'    =>  __( 'Adding in Progress', 'wpt_free_pro' ),
+    'no_right_combination'    =>  __( 'No Right Combination', 'wpt_free_pro' ),
+    'sorry_out_of_stock'    =>  __( 'Sorry! Out of Stock!', 'wpt_free_pro' ),
+    'type_your_message'    =>  __( 'Type your Message.', 'wpt_free_pro' ),
+    
+    'all_selected_direct_checkout' => 'no',
+    'product_direct_checkout' => 'no',
+    
+    //Added Search Box Features @Since 3.3
+    'search_box_title' => __( 'Search Box (<small>All Fields Optional</small>)', 'wpt_free_pro' ),
+    'search_box_searchkeyword' => __( 'Search Keyword', 'wpt_free_pro' ),
+    'search_box_orderby' => __( 'Order By', 'wpt_free_pro' ),
+    'search_box_order' => __( 'Order', 'wpt_free_pro' ),
+    //For Default Table's Content
+    'table_in_stock'        =>  __( 'In Stock', 'wpt_free_pro' ),//'In Stock',
+    'table_out_of_stock'    =>  __( 'Out of Stock', 'wpt_free_pro' ),//'Out of Stock',
+    
+    //For Mini cart Default value change
+    'mcart_cart'        =>  __( 'Cart', 'wpt_free_pro' ),//'Cart',
+    'mcart_view_cart'   =>  __( 'View Cart', 'wpt_free_pro' ),//'View Cart',
+    'mcart_checkout'    =>  __( 'Checkout', 'wpt_free_pro' ),//'Checkout',
+    'mcart_price'       =>  __( 'Price', 'wpt_free_pro' ),//'Checkout',
+    'mcart_subtotla'       =>  __( 'Subtotal', 'wpt_free_pro' ),//'Checkout',
+    'mcart_view_title'    =>  __( 'View your shopping cart', 'wpt_free_pro' ),//'Checkout',
+    'mcart_empty_now'    =>  __( 'Your cart is empty.', 'wpt_free_pro' ),//'Checkout',
+    
+);
 
 /**
  * Main Manager Class for WOO Product Table Plugin.
  * All Important file included here.
- * Set Path and Constant also set WOO_Product_Table Class
+ * Set Path and Constant also set WPT_Product_Table Class
  * Already set $_instance, So no need again call
  */
-class WOO_Product_Table{
+class WPT_Product_Table{
+    
+    /**
+     * To set Default Value for Woo Product Table, So that, we can set Default Value in Plugin Start and 
+     * can get Any were
+     *
+     * @var Array 
+     */
+    public static $default = array();
+    
     /*
      * List of Path
      * 
@@ -171,7 +251,7 @@ class WOO_Product_Table{
    protected static $mode = 1;
    
     /**
-    * Get the instane of WOO_Product_Table
+    * Get the instane of WPT_Product_Table
     *
     * @return self
     */
@@ -219,6 +299,7 @@ class WOO_Product_Table{
         require_once $this->path('BASE_DIR','admin/menu.php');
         require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
         require_once $this->path('BASE_DIR','admin/forms_admin.php');
+        require_once $this->path('BASE_DIR','admin/configuration_page.php');
         /**
          * Currently Removed
          * @since 1.7
@@ -238,7 +319,7 @@ class WOO_Product_Table{
        }
        
        
-        //WOO_Product_Table::$_instance;
+        //WPT_Product_Table::$_instance;
    }
    /**
     * Set Path
@@ -277,15 +358,15 @@ class WOO_Product_Table{
        return $path;
    }
    /**
-    * Plugin install Static Method
-    * Nothing will happend, when Install,
-    * Default value has removed from Installation times.
+    * Update Options when Installing
     * 
     * @since 1.0.0
-    * @deprecated since 1.7 1.7_2_17.5.2018
+    * @updated since 2.4_4_17.7.2018
     */
    public static function install() {
-       //Nothing for now
+       //Set default value in Options
+       $value = self::$default;
+       update_option( 'wpt_free_configure_options', $value );
    }
    
    /**
@@ -327,14 +408,20 @@ class WOO_Product_Table{
        $data = self::getPluginData();
        return $data['Name'];
    }
-   
+   public static function getDefault( $indexKey = false ){
+       $default = self::$default;
+       if( $indexKey && isset( $default[$indexKey] ) ){
+           return $default[$indexKey];
+       }
+       return $default;
+   }
 
 }
 
-//   $WOO_Table = WOO_Product_Table::getInstance();
+//   $WOO_Table = WPT_Product_Table::getInstance();
 
 /**
 * Plugin Install and Uninstall
 */
-register_activation_hook(__FILE__, array( 'WOO_Product_Table','install' ) );
-register_deactivation_hook( __FILE__, array( 'WOO_Product_Table','uninstall' ) );
+register_activation_hook(__FILE__, array( 'WPT_Product_Table','install' ) );
+register_deactivation_hook( __FILE__, array( 'WPT_Product_Table','uninstall' ) );

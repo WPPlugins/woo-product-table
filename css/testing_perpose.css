@@ -1,0 +1,108 @@
+
+input[type=checkbox] {
+	position: absolute;
+	opacity: 0;
+}
+
+input[type=checkbox]+label {
+	position: relative;
+	cursor: pointer;
+	padding: 0 11px 0 0;
+}
+
+input[type=checkbox]+label:before {
+    border: 1px solid #bbbbbb;
+    content: '';
+    margin-right: 3px;
+    display: inline-block;
+    vertical-align: text-top;
+    width: 15px;
+    height: 15px;
+    background: #e6e6e6;
+    border-radius: 3px;
+}
+
+input[type=checkbox]:hover+label:before {
+	background: #ccc;
+}
+
+input[type=checkbox]:checked+label:before {
+	background: #5cb85c;
+	border-color: #5cb85c;
+}
+
+input[type=checkbox]:disabled+label {
+	color: #b8b8b8;
+	cursor: auto;
+}
+
+input[type=checkbox]:disabled+label:before {
+	box-shadow: none;
+	background: #ddd;
+}
+
+input[type=checkbox]:checked+label:after {
+	content: '✓';
+	color: #fff;
+	top: 0px;
+	font-size: 11px;
+	font-weight: bold;
+	left: 4px;
+	position: absolute;
+}
+
+
+/********** STYLE FOR A RADIO BUTTON --------------- */
+
+input[type=radio] {
+	position: absolute;
+	opacity: 0;
+}
+
+input[type=radio]+label {
+	position: relative;
+	cursor: pointer;
+	padding: 0;
+}
+
+input[type=radio]+label:before {
+	border: 1px solid #bbbbbb;
+	content: '';
+	margin-right: 10px;
+	display: inline-block;
+	vertical-align: text-top;
+	width: 24px;
+	height: 24px;
+	background: #e6e6e6;
+	border-radius: 50%;
+}
+
+input[type=radio]:hover+label:before {
+	background: #ccc;
+}
+
+input[type=radio]:checked+label:before {
+	background: #5cb85c;
+	border-color: #5cb85c;
+}
+
+input[type=radio]:disabled+label {
+	color: #b8b8b8;
+	cursor: auto;
+}
+
+input[type=radio]:disabled+label:before {
+	box-shadow: none;
+	background: #ddd;
+}
+
+input[type=radio]:checked+label:after {
+	content: '●';
+	color: #fff;
+	top: 0px;
+	font-size: 20px;
+	font-weight: bold;
+	left: 6.5px;
+	top: -0.5px;
+	position: absolute;
+}

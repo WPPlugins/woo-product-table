@@ -4,44 +4,44 @@
  * 
  * @since 1.0.0
  */
-function wpt_style_js_adding(){
+function wpt_free_style_js_adding(){
     //Custom CSS Style for Woo Product Table's Table (Universal-for all table) and (template-for defien-table)
-    wp_enqueue_style( 'wpt-universal', WOO_Product_Table::getPath('BASE_URL') . 'css/universal.css', __FILE__, WOO_Product_Table::getVersion() );
-    wp_enqueue_style( 'wpt-template-table', WOO_Product_Table::getPath('BASE_URL') . 'css/template.css', __FILE__, WOO_Product_Table::getVersion() );
+    wp_enqueue_style( 'wpt-universal-free', WPT_Product_Table::getPath('BASE_URL') . 'css/universal.css', __FILE__, WPT_Product_Table::getVersion() );
+    wp_enqueue_style( 'wpt-template-table-free', WPT_Product_Table::getPath('BASE_URL') . 'css/template.css', __FILE__, WPT_Product_Table::getVersion() );
     
-    /**
-     * DataTable CSS file including. 
-     * Not used, Because its Inactivated in this version
-     * 
-     * @since 1.0.0 -15
-     */    
-    //wp_enqueue_style( 'datatables', WOO_Product_Table::getPath('BASE_URL') . 'css/jquery.dataTables.min.css', __FILE__, '1.8.2' );
     
     //jQuery file including. jQuery is a already registerd to WordPress
     wp_enqueue_script('jquery');
     
     ///custom JavaScript for Woo Product Table pro plugin
-    wp_enqueue_script( 'wpt-custom-js', WOO_Product_Table::getPath('BASE_URL') . 'js/custom.js', __FILE__, WOO_Product_Table::getVersion(), true );
+    wp_enqueue_script( 'wpt-custom-free', WPT_Product_Table::getPath('BASE_URL') . 'js/custom.js', __FILE__, WPT_Product_Table::getVersion(), true );
     
-    /**
-     * DataTable javascript file including. 
-     * Not used, Because its Inactivated in this version
-     * 
-     * @since 1.0.0 -15
-     */
-    //wp_enqueue_script( 'datatables', WOO_Product_Table::getPath('BASE_URL') . 'js/jquery.dataTables.js', __FILE__, '1.8.2', true );
-
+    
     /**
      * rtResponsive jQuery plugin including here.
      * Currently Disable
      * @since 1.5
      */
-    //wp_enqueue_style( 'rtResponsiveTables', WOO_Product_Table::getPath('BASE_URL') . 'css/jquery.rtResponsiveTables.min.css', __FILE__, WOO_Product_Table::getVersion() );
-    //wp_enqueue_script( 'rtResponsiveTables', WOO_Product_Table::getPath('BASE_URL') . 'js/jquery.rtResponsiveTables.min.js', __FILE__, '1.8.2', true );
+    //wp_enqueue_style( 'rtResponsiveTables', WPT_Product_Table::getPath('BASE_URL') . 'css/jquery.rtResponsiveTables.min.css', __FILE__, WPT_Product_Table::getVersion() );
+    //wp_enqueue_script( 'rtResponsiveTables', WPT_Product_Table::getPath('BASE_URL') . 'js/jquery.rtResponsiveTables.min.js', __FILE__, '1.8.2', true );
 
     
+    /**
+     * Select2 CSS file including. 
+     * 
+     * @since 1.0.3
+     */    
+    wp_enqueue_style( 'select2', WPT_Product_Table::getPath('BASE_URL') . 'css/select2.min.css', __FILE__, '1.8.2' );
+    
+    /**
+     * Select2 jQuery Plugin file including. 
+     * Here added min version. But also available regular version in same directory
+     * 
+     * @since 1.9
+     */
+    wp_enqueue_script( 'select2', WPT_Product_Table::getPath('BASE_URL') . 'js/select2.min.js', __FILE__, '4.0.5', true );
 }
-add_action('wp_enqueue_scripts','wpt_style_js_adding',99);
+add_action('wp_enqueue_scripts','wpt_free_style_js_adding',99);
 
 /**
  * Removed from admin panel at @since 1.5
@@ -50,4 +50,4 @@ add_action('wp_enqueue_scripts','wpt_style_js_adding',99);
  * 
  * @since 1.0.0
  */
-//add_action('admin_enqueue_scripts','wpt_style_js_adding',99);
+//add_action('admin_enqueue_scripts','wpt_free_style_js_adding',99);

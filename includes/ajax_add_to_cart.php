@@ -1,6 +1,88 @@
 <?php
 
 /**
+ * Table Load by ajax Query before on Tables Top
+ * 
+ * @since 1.9
+ */
+function wpt_free_ajax_table_row_load(){
+    
+    $targetTableArgs = ( isset( $_POST['targetTableArgs'] ) ? $_POST['targetTableArgs'] : false );
+    $temp_number = ( isset( $_POST['temp_number'] ) ? $_POST['temp_number'] : false );
+    $directkey = ( isset( $_POST['directkey'] ) ? $_POST['directkey'] : false );
+    $texonomies = ( isset( $_POST['texonomies'] ) ? $_POST['texonomies'] : false );
+    $pageNumber = ( isset( $_POST['pageNumber'] ) && $_POST['pageNumber'] > 0 ? $_POST['pageNumber'] : 1 );
+    $load_type = ( isset( $_POST['load_type'] ) && $_POST['load_type'] == 'current_page' ? true : false );
+    
+    
+    
+    $args = $targetTableArgs['args'];
+    
+    if( !$load_type ){
+        if( isset( $directkey['s'] ) ){
+            $args['s'] = $directkey['s'];
+        }
+        $args['orderby'] = ( isset( $directkey['orderby'] ) ? $directkey['orderby'] : false );
+        $args['order'] = ( isset( $directkey['order'] ) ? $directkey['order'] : false );
+        /**
+         * Texonomy Handle
+         */
+        unset($args['tax_query']);
+        if( is_array( $texonomies ) && count( $texonomies ) > 0 ){
+            foreach( $texonomies as $texonomie_key => $texonomie ){
+                if(is_array( $texonomie ) && count( $texonomie ) > 0 ){
+                    $args['tax_query'][] = array(
+                        'taxonomy' => $texonomie_key,
+                        'field' => 'id',
+                        'terms' => $texonomie,
+                        'operator' => 'IN'
+                    );
+                }
+            }
+        }
+        $args['tax_query']['relation'] = 'AND';
+    }
+    /**
+     * Page Number Hander
+     */
+    $args['paged']   = $pageNumber;
+    
+    $wpt_free_table_column_keywords  = $targetTableArgs['wpt_free_table_column_keywords'];
+    $wpt_free_product_short          = $args['order'];//$targetTableArgs['wpt_free_product_short'];
+    $wpt_free_permitted_td           = $targetTableArgs['wpt_free_permitted_td'];
+    $wpt_free_add_to_cart_text       = $targetTableArgs['wpt_free_add_to_cart_text'];
+    
+    $texonomy_key               = $targetTableArgs['texonomy_key'];
+    $customfield_key            = $targetTableArgs['customfield_key'];
+    $filter_keywords            = $targetTableArgs['filter_key'];
+    $wpt_free_filter_box             = $targetTableArgs['filter_box'];
+    $wpt_free_description_length     = $targetTableArgs['description_length'];
+    $wpt_free_ajax_action            = $targetTableArgs['ajax_action'];
+    
+    
+    $table_row_generator_array = array(
+        'args'                      => $args,
+        'wpt_free_table_column_keywords' => $wpt_free_table_column_keywords,
+        'wpt_free_product_short'         => $wpt_free_product_short,
+        'wpt_free_permitted_td'          => $wpt_free_permitted_td,
+        'wpt_free_add_to_cart_text'      => $wpt_free_add_to_cart_text,
+        'temp_number'               => $temp_number,
+        'texonomy_key'              => $texonomy_key,
+        'customfield_key'           => $customfield_key,
+        'filter_key'                => $filter_keywords,
+        'filter_box'                => $wpt_free_filter_box,
+        'description_length'        => $wpt_free_description_length,
+        'ajax_action'               => $wpt_free_ajax_action,
+    );
+    //var_dump($table_row_generator_array);
+    echo wpt_free_table_row_generator( $table_row_generator_array );
+     
+    die();
+}
+add_action('wp_ajax_wpt_free_query_table_load_by_args', 'wpt_free_ajax_table_row_load');
+add_action('wp_ajax_nopriv_wpt_free_query_table_load_by_args', 'wpt_free_ajax_table_row_load');
+
+/**
  * Adding Item by Ajax. This Function is not for using to any others whee.
  * But we will use this function for Ajax
  * 
@@ -8,26 +90,48 @@
  * @date 28.04.2018 (D.M.Y)
  * @updated 04.05.2018
  */
-function wpt_ajax_add_to_cart() {
-    $product_id = ( isset($_GET['add-to-cart']) && !empty($_GET['add-to-cart']) ? $_GET['add-to-cart'] : false );
-    $quantity = ( isset($_GET['quantity']) && !empty($_GET['quantity']) && is_numeric($_GET['quantity']) ? $_GET['quantity'] : 1 );
-    $variation_id = ( isset($_GET['variation_id']) && !empty($_GET['variation_id']) ? $_GET['variation_id'] : false );
-    $variation = ( isset($_GET['variation']) && !empty($_GET['variation']) ? $_GET['variation'] : false );
-
-    if (isset($_COOKIE['wpt_fix_double_curt_for_1_second']) && $_COOKIE['wpt_fix_double_curt_for_1_second'] == 'already_added_to_cart') {
-        setcookie('wpt_fix_double_curt_for_1_second', 'already_added_to_cart', time() - 1);
-        wpt_adding_to_cart($product_id, $quantity, $variation_id, $variation);
-    } else {
-        wpt_live_cart_for_table();
-        //echo wc_get_template( 'cart/mini-cart.php' ); //Used as just Test. nor for this Plugin
-        setcookie('wpt_fix_double_curt_for_1_second', 'already_added_to_cart', time() + 1);
+function wpt_free_ajax_add_to_cart() {
+    
+    $product_id     = ( isset($_POST['product_id']) && !empty($_POST['product_id']) ? $_POST['product_id'] : false );
+    $quantity       = ( isset($_POST['quantity']) && !empty($_POST['quantity']) && is_numeric($_POST['quantity']) ? $_POST['quantity'] : 1 );
+    $variation_id   = ( isset($_POST['variation_id']) && !empty($_POST['variation_id']) ? $_POST['variation_id'] : false );
+    $variation      = ( isset($_POST['variation']) && !empty($_POST['variation']) ? $_POST['variation'] : false );
+    $custom_message = ( isset($_POST['custom_message']) && !empty($_POST['custom_message']) ? $_POST['custom_message'] : false );
+    
+    $string_for_var = '_var' . implode('_', $variation) . '_';
+    
+    $cart_item_data = false; //Set default value false, if found Custom message, than it will generate true
+    
+    if( $custom_message ){
+        $custom_message = htmlspecialchars( $custom_message ); //$custom_message is Generating for tag and charecter
+    
+        /**
+         * Custom Message for Product Adding
+         * 
+         * @since 1.9
+         */
+        $cart_item_data[ 'wpt_free_custom_message' ] = $custom_message;
+            // below statement make sure every add to cart action as unique line item
+        $cart_item_data['unique_key'] = md5( $product_id . $string_for_var . '_' .$custom_message );//md5( microtime().rand() ); //
+    }
+    /**
+     else{
+       $cart_item_data['unique_key'] = md5( $product_id . $string_for_var ) ; 
+    }
+     */
+    
+    
+    $cart_adding_validation = wpt_free_adding_to_cart( $product_id, $quantity, $variation_id, $variation, $cart_item_data );
+    
+    if( $cart_adding_validation ){
+        WC_AJAX::get_refreshed_fragments();
     }
     
     die();
 }
 
-add_action('wp_ajax_wpt_ajax_add_to_cart', 'wpt_ajax_add_to_cart');
-add_action('wp_ajax_nopriv_wpt_ajax_add_to_cart', 'wpt_ajax_add_to_cart');
+add_action('wp_ajax_wpt_free_ajax_add_to_cart', 'wpt_free_ajax_add_to_cart');
+add_action('wp_ajax_nopriv_wpt_free_ajax_add_to_cart', 'wpt_free_ajax_add_to_cart');
 
 /**
  * To use in Action Hook for Ajax
@@ -38,19 +142,23 @@ add_action('wp_ajax_nopriv_wpt_ajax_add_to_cart', 'wpt_ajax_add_to_cart');
  * @date 3.5.2018
  * return Void
  */
-function wpt_ajax_multiple_add_to_cart() {
+function wpt_free_ajax_multiple_add_to_cart() {
     $products = false;
     if (isset($_POST['products']) && is_array($_POST['products'])) {
         $products = $_POST['products'];
     }
-    wpt_adding_to_cart_multiple_items($products);
-    wpt_live_cart_for_table();
+
+    $multiple_cart_adding_validation = wpt_free_adding_to_cart_multiple_items( $products );
+    
+    WC_AJAX::get_refreshed_fragments();
+    //Now live cartwill handle by another controller in custom.js file
+    //wpt_free_live_cart_for_table();
     
     die();
 }
 
-add_action('wp_ajax_wpt_ajax_mulitple_add_to_cart', 'wpt_ajax_multiple_add_to_cart');
-add_action('wp_ajax_nopriv_wpt_ajax_mulitple_add_to_cart', 'wpt_ajax_multiple_add_to_cart');
+add_action('wp_ajax_wpt_free_ajax_mulitple_add_to_cart', 'wpt_free_ajax_multiple_add_to_cart');
+add_action('wp_ajax_nopriv_wpt_free_ajax_mulitple_add_to_cart', 'wpt_free_ajax_multiple_add_to_cart');
 
 /**
  * Adding Item to cart by Using WooCommerce WC() Static Object
@@ -63,9 +171,11 @@ add_action('wp_ajax_nopriv_wpt_ajax_mulitple_add_to_cart', 'wpt_ajax_multiple_ad
  * @param Array $variation
  * @return Void
  */
-function wpt_adding_to_cart( $product_id = false, $quantity = false, $variation_id = false, $variation = false ){
-    if( !WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation ) ){
-        return false;
+function wpt_free_adding_to_cart( $product_id = false, $quantity = false, $variation_id = false, $variation = false, $cart_item_data = false ){
+    
+            
+    if( WC()->cart->add_to_cart( $product_id, $quantity, $variation_id, $variation, $cart_item_data ) ){
+        return true;
     }
 }
 
@@ -76,19 +186,43 @@ function wpt_adding_to_cart( $product_id = false, $quantity = false, $variation_
  * @param Array $products Product's Array which will use for adding to cart
  * @return Void
  */
-function wpt_adding_to_cart_multiple_items( $products = false ){
+function wpt_free_adding_to_cart_multiple_items( $products = false ){
     if ( $products && is_array($products) ){
+        $serial = 0;
         foreach ($products as $product) {
             $product_id = ( isset($product['product_id']) && !empty($product['product_id']) ? $product['product_id'] : false );
             $quantity = ( isset($product['quantity']) && !empty($product['quantity']) && is_numeric($product['quantity']) ? $product['quantity'] : 1 );
             $variation_id = ( isset($product['variation_id']) && !empty($product['variation_id']) ? $product['variation_id'] : false );
 
             $variation = ( isset($product['variation']) && !empty($product['variation']) ? $product['variation'] : false );
-        
-            wpt_adding_to_cart( $product_id, $quantity, $variation_id, $variation );
+            
+            //Added at @Since 1.9
+            $custom_message = ( isset($product['custom_message']) && !empty($product['custom_message']) ? $product['custom_message'] : false );
+            
+            //Added at 2.1
+            $string_for_var = '_var' . implode('_', $variation) . '_';
+
+            //Added at @Since 1.9
+            $cart_item_data = false; //Set default value false, if found Custom message, than it will generate true
+
+            if( $custom_message ){
+                $custom_message = htmlspecialchars( $custom_message ); //$custom_message is Generating for tag and charecter
+
+                /**
+                 * Custom Message for Product Adding
+                 * 
+                 * @since 1.9
+                 */
+                $cart_item_data[ 'wpt_free_custom_message' ] = $custom_message;
+                    // below statement make sure every add to cart action as unique line item
+                $cart_item_data['unique_key'] = md5( $product_id . $string_for_var . '_' .$custom_message );//md5( microtime().rand() ); //$product_id . '_' .$custom_message;//
+            }
+            wpt_free_adding_to_cart( $product_id, $quantity, $variation_id, $variation, $cart_item_data );
+            $serial++;
         }
-    }else{
-        return false;
+        if( $serial > 0 ){
+            return false;
+        }
     }
 }
 /**
@@ -100,11 +234,10 @@ function wpt_adding_to_cart_multiple_items( $products = false ){
  * @return False
  * @updated 18/5/2018 d/m/y
  */
-function wpt_remove_add_to_cart_message() {
+function wpt_free_remove_add_to_cart_message() {
     return;
 }
-
-//add_filter('wc_add_to_cart_message', 'wpt_remove_add_to_cart_message');
+//add_filter('wc_add_to_cart_message', 'wpt_free_remove_add_to_cart_message');
 
 
 /**
@@ -113,19 +246,21 @@ function wpt_remove_add_to_cart_message() {
  * @global type $woocommerce used $woocommerce variable to get few data for cart live
  * @return self Just it will display element
  */
-function wpt_live_cart_for_table() {
+function wpt_free_live_cart_for_table() {
+    $config_value = get_option('wpt_free_configure_options');
     ?>
-    <div class="wpt_live_cart_box">
+    <div class="wpt_free_live_cart_box">
         <?php
         $items = WC()->cart->get_cart();
+        
         global $woocommerce;
         $item_count = $woocommerce->cart->cart_contents_count;
         ?>
-        <div class="wpt_live_cart_header">
-            <a class="wpt_cart_totals" href="<?php echo wc_get_cart_url(); ?>" title="<?php _e('View your shopping cart','wpt_table'); ?>"><?php _e('Cart','wpt_table'); ?> (<span><?php echo $item_count; ?></span>)</a>
+        <div class="wpt_free_live_cart_header">
+            <a class="wpt_free_cart_totals" href="<?php echo wc_get_cart_url(); ?>" title="<?php echo $config_value['mcart_view_title']; /*_e('View your shopping cart','wpt_free_pro');*/ ?>"><?php echo $config_value['mcart_cart']; /*_e('Cart','wpt_free_pro');*/ ?> (<span><?php echo $item_count; ?></span>)</a>
             <?php if ($items) { ?>
-                <div class="wpt_live-cart-subtotal">
-                    <strong>Subtotal: <?php echo WC()->cart->get_cart_total(); ?></strong>
+                <div class="wpt_free_live-cart-subtotal">
+                    <strong><?php echo $config_value['mcart_subtotla'];/** Subtotal */ ?>: <?php echo WC()->cart->get_cart_total(); ?></strong>
                 </div>
 
                 <?php
@@ -133,9 +268,9 @@ function wpt_live_cart_for_table() {
                 $checkout_url = $woocommerce->cart->get_checkout_url();
                 ?>
 
-                <div class="wpt_live-cart-other_link">
-                    <a href="<?php echo $cart_url; ?>"><?php _e('View Cart','wpt_table'); ?></a>
-                    <a href="<?php echo $checkout_url; ?>"><?php _e('Checkout','wpt_table'); ?></a>
+                <div class="wpt_free_live-cart-other_link">
+                    <a href="<?php echo $cart_url; ?>"><?php echo $config_value['mcart_view_cart']; /*_e('View Cart','wpt_free_pro');*/ ?></a>
+                    <a href="<?php echo $checkout_url; ?>"><?php echo $config_value['mcart_checkout']; /*_e('Checkout','wpt_free_pro');*/ ?></a>
                 </div>
 
             <?php } ?>
@@ -143,9 +278,28 @@ function wpt_live_cart_for_table() {
         <div class="cart-dropdown">
             <div class="cart-dropdown-inner">
                 <?php if ($items) { ?>
-                    <ul class="wpt_dropdown">
+                    <ul class="wpt_free_dropdown">
                         <?php
                         foreach ($items as $item => $values) {
+                            
+                            
+                            $cart_remove_url = wc_get_cart_remove_url( $item );
+                            //var_dump(wp_nonce_url( add_query_arg( 'remove_item', $item )));
+                            /**
+                             * For Custom Message in cart
+                             * 
+                             * @since 1.9
+                             */
+                            $wpt_free_custom_message = $wpt_free_custom_message_original = false;
+                            if( !empty( $values['wpt_free_custom_message'] ) ){
+                                $wpt_free_custom_message = $wpt_free_custom_message_original = $values['wpt_free_custom_message'];
+                                $wpt_free_custom_message_generated = wpt_free_limit_words( $wpt_free_custom_message, 8 );//substr( $wpt_free_custom_message, 0, 100 );
+                                //$wpt_free_custom_message = (strlen( $wpt_free_custom_message ) > strlen( $wpt_free_custom_message_generated ) ? $wpt_free_custom_message_generated . '..' : $wpt_free_custom_message_generated );
+                                $wpt_free_custom_message = ' <span class="custom_msg_in_cart">[' . $wpt_free_custom_message_generated . ']</span> ';
+                                $wpt_free_custom_message_original = __( 'Message:', 'wpt_free_pro' ). ' ' .$wpt_free_custom_message_original;
+                                
+                            }
+                            
                             $_product = $values['data']->post;
                             $full_product = new WC_Product_Variable($values['product_id']);
                             $attributes = $full_product->get_available_variations();
@@ -164,15 +318,23 @@ function wpt_live_cart_for_table() {
                             }
                             ?>
 
-                            <li class="li">
-                                <span class="wpt_cart_title"><?php echo $_product->post_title; ?></span>
+                        <li class="li woocommerce-mini-cart-item mini_cart_item" title="<?php echo $wpt_free_custom_message_original; ?>">
+                            <a href="<?php echo $cart_remove_url; ?>" class="remove remove_from_cart_button wpt_free_remove_cart_link" aria-label="Remove this item" data-product_id="<?php echo $values['product_id'] ?>" data-cart_item_key="<?php echo $values['key'] ?>" data-product_sku="">×</a>
+                                    
+                            <?php
+                            /*
+                            $remove_cart_link = '<a title="' . __( 'Remove', 'wpt_free_pro' ) . '" href="'. wc_get_cart_remove_url( $item ) .'" class="remove_cart_icon">&times;</a>';
+                            echo apply_filters( 'woocommerce_cart_item_remove_link', $remove_cart_link, $item);
+                            */
+                            ?>
+                            <span class="wpt_free_cart_title"><?php echo $_product->post_title; ?><?php echo $wpt_free_custom_message; ?></span>
 
                                 <?php
                                 $currency = get_woocommerce_currency_symbol();
                                 ?>
 
                                 <?php if ($sale) { ?>
-                                    <strong class="price"><strong><?php _e('Price:','wpt_table'); ?></strong> <del><?php
+                                    <strong class="price"><strong><?php _e('Price:','wpt_free_pro'); ?></strong> <del><?php
                                     echo $currency;
                                     echo $price;
                                     ?></del> <?php
@@ -180,26 +342,147 @@ function wpt_live_cart_for_table() {
                                             echo $sale;
                                             ?></strong>
                                         <?php } elseif ($price) { ?>
-                                    <strong class="price"><strong><?php _e('Price:','wpt_table'); ?></strong> <?php
+                                    <strong class="price"><strong><?php echo $config_value['mcart_price']; /*_e('Price:','wpt_free_pro');*/ ?></strong> <?php
                             echo $currency;
                             echo $price;
                                             ?></strong>    
                                     <?php } ?>
                                 <span> X </span>
-                                <span class="wpt_cart_quantity"><?php echo $values['quantity']; ?></span>
+                                <span class="wpt_free_cart_quantity"><?php echo $values['quantity']; ?></span>
 
-
+                                
                             </li>
-                        <?php } ?>
+                        <?php
+                        //Again set false for Blank for blank
+                        $wpt_free_custom_message = $wpt_free_custom_message_original = false;
+                        } ?>
                     </ul>
 
                 <?php } else { ?>
                     <div class="dropdown-cart-wrap">
-                        <p><?php _e('Your cart is empty.','wpt_table'); ?></p>
+                        <p><?php echo $config_value['mcart_empty_now']; /*_e('Your cart is empty.','wpt_free_pro');*/ ?></p>
                     </div>
                 <?php } ?>
             </div>
         </div>
     </div>
     <?php
+    die();
 }
+add_action('wp_ajax_wpt_free_cart_auto_load', 'wpt_free_live_cart_for_table');
+add_action('wp_ajax_nopriv_wpt_free_cart_auto_load', 'wpt_free_live_cart_for_table');
+
+/**
+ * Getting WooCommerce selected data, we can use it for different needs
+ * 
+ * @global type $woocommerce WooCommerce default global variable
+ */
+function wpt_free_get_cart_count(){
+    global $woocommerce;
+    /*
+    $cartInfo = array(
+        'cart_count'    =>  $woocommerce->cart->cart_contents_count,
+        'cart_totals'    =>  WC()->cart->get_totals(),
+        'provider'      =>  'WOO_Product_table',
+    );
+    */
+    echo $woocommerce->cart->cart_contents_count;
+    die();
+}
+add_action('wp_ajax_wpt_free_cart_info_details', 'wpt_free_get_cart_count');
+add_action('wp_ajax_nopriv_wpt_free_cart_info_details', 'wpt_free_get_cart_count');
+
+
+/**
+ * Adding Custom Mesage Field in Single Product Page
+ * By Default: Disable, if you need, you can active it by enable action under this function
+ * 
+ * @since 1.9
+ * @date 7.6.2018 d.m.y
+ */
+function wpt_free_add_custom_message_field() {
+    echo '<table class="variations" cellspacing="0">
+          <tbody>
+              <tr>
+              <td class="label"><label for="custom_message">Short Message</label></td>
+              <td class="value">
+                  <input id="custom_message" type="text" name="wpt_free_custom_message" placeholder="Short Message for Order" />                      
+              </td>
+          </tr>                               
+          </tbody>
+      </table>';
+}
+//add_action( 'woocommerce_before_add_to_cart_button', 'wpt_free_add_custom_message_field' );
+
+/**
+ * To set Validation, I mean: Required.
+ * By Default: Disable, if you need, you can active it by enable action under this function
+ * 
+ * @since 1.9
+ * @return boolean
+ */
+function wpt_free_custom_message_validation() { 
+    if ( empty( $_REQUEST['wpt_free_custom_message'] ) ) {
+        wc_add_notice( __( 'Please enter Short Message', 'wpt_free_pro' ), 'error' );
+        return false;
+    }
+    return true;
+}
+//add_action( 'woocommerce_add_to_cart_validation', 'wpt_free_custom_message_validation', 10, 3 );
+
+
+/**
+ * Saving Custom Message Data here
+ * 
+ * @param type $cart_item_data
+ * @param type $product_id
+ * @return string
+ */
+function wpt_free_save_custom_message_field( $cart_item_data, $product_id ) {
+    if( isset( $_REQUEST['wpt_free_custom_message'] ) ) {
+        $generated_message = htmlspecialchars( $_REQUEST['wpt_free_custom_message']);
+        $cart_item_data[ 'wpt_free_custom_message' ] =  $generated_message;
+        /* below statement make sure every add to cart action as unique line item */
+        $cart_item_data['unique_key'] = $product_id . '_' . $generated_message;//md5( microtime().rand() );
+    }
+    return $cart_item_data;
+}
+add_action( 'woocommerce_add_cart_item_data', 'wpt_free_save_custom_message_field', 10, 2 );
+
+/**
+ * For Displaying custom Message in WooCommerce Cart
+ * Need Woo 2.4.2 or updates
+ * 
+ * @param type $cart_data
+ * @param type $cart_item
+ * @return Array
+ */
+function wpt_free_render_meta_on_cart_and_checkout( $cart_data, $cart_item = null ) {
+    $custom_items = array();
+    /* Woo 2.4.2 updates */
+    if( !empty( $cart_data ) ) {
+        $custom_items = $cart_data;
+    }
+    if( isset( $cart_item['wpt_free_custom_message'] ) ) {
+        $custom_items[] = array( "name" => __( 'Message', 'wpt_free_pro' ), "value" => $cart_item['wpt_free_custom_message'] );
+    }
+    return $custom_items;
+}
+add_filter( 'woocommerce_get_item_data', 'wpt_free_render_meta_on_cart_and_checkout', 10, 2 );
+
+/**
+ * Adding Customer Message to Order
+ * 
+ * @param type $item_id Session ID of Item's
+ * @param type $values Value's Array of Customer message
+ * @param type $cart_item_key
+ * 
+ * @since 1.9 6.6.2018 d.m.y
+ * @return Void This Function will add Customer Custom Message to Order
+ */
+function wpt_free_order_meta_handler( $item_id, $values, $cart_item_key ) {
+    if( isset( $values['wpt_free_custom_message'] ) ) {
+        wc_add_order_item_meta( $item_id, __( 'Message', 'wpt_free_pro' ), $values['wpt_free_custom_message'] );
+    }
+}
+add_action( 'woocommerce_add_order_item_meta', 'wpt_free_order_meta_handler', 1, 3 );
