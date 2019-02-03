@@ -19,7 +19,7 @@ Blue Template - blue
 .default_table thead{
 	border-bottom: 2px solid #36304a;
 }
-.default_table thead .wpt_free_table_header_row th{
+.default_table thead .wptf_table_header_row th{
 	height: 50px;
 	color: #36304a;
 	background: #F8F8F8;
@@ -31,8 +31,8 @@ Blue Template - blue
 .default_table tbody tr td{
 	border: 1px solid #F6F6F6;
 }
-.default_table .wpt_free_row td img{
-	width: 100px;
+.default_table .wptf_row td img{
+        height: auto;
 } 
 .default_table tbody tr{
 	transition: all .5s;
@@ -51,7 +51,7 @@ Blue Template - blue
     font-weight: bold;
 }
 /*for hover of default template*/
-table#wpt_free_table.wpt_free_product_table.default_table thead>tr>th.this_column_sorted {
+table#wptf_table.wptf_product_table.default_table thead>tr>th.this_column_sorted {
     background-color: rgb(245, 245, 245) !important;
 }
 
@@ -65,7 +65,7 @@ table#wpt_free_table.wpt_free_product_table.default_table thead>tr>th.this_colum
 	width: 100%;
 	margin: 0 auto;
 }
-.blacky_table thead .wpt_free_table_header_row th{
+.blacky_table thead .wptf_table_header_row th{
 	height: 50px;
 	color: #fff;
 	background: #36304a;
@@ -77,8 +77,8 @@ table#wpt_free_table.wpt_free_product_table.default_table thead>tr>th.this_colum
 .blacky_table tbody tr td{
 	border: 1px solid #e1e1e1;
 }
-.blacky_table .wpt_free_row td img{
-	width: 100px;
+.blacky_table .wptf_row td img{
+        height: auto;
 } 
 .blacky_table tbody tr{
 	transition: all .5s;
@@ -103,7 +103,7 @@ table#wpt_free_table.wpt_free_product_table.default_table thead>tr>th.this_colum
     border-radius: 3px;
     font-weight: bold;
 }
-table#wpt_free_table.wpt_free_product_table.blacky_table thead>tr>th.this_column_sorted {
+table#wptf_table.wptf_product_table.blacky_table thead>tr>th.this_column_sorted {
     background-color: rgb(16, 14, 23) !important;
 }
 
@@ -117,7 +117,7 @@ table#wpt_free_table.wpt_free_product_table.blacky_table thead>tr>th.this_column
 	width: 100%;
 	margin: 0 auto;
 }
-.green_table thead .wpt_free_table_header_row th{
+.green_table thead .wptf_table_header_row th{
 	height: 50px;
 	color: #fff;
 	background: #00b20b;
@@ -129,8 +129,8 @@ table#wpt_free_table.wpt_free_product_table.blacky_table thead>tr>th.this_column
 .green_table tbody tr td{
 	border: 1px solid #e1e1e1;
 }
-.green_table .wpt_free_row td img{
-	width: 100px;
+.green_table .wptf_row td img{
+        height: auto;
 } 
 .green_table tbody tr{
 	transition: all .5s;
@@ -148,7 +148,7 @@ table#wpt_free_table.wpt_free_product_table.blacky_table thead>tr>th.this_column
     border-radius: 3px;
     font-weight: bold;
 }
-table#wpt_free_table.wpt_free_product_table.green_table thead>tr>th.this_column_sorted {
+table#wptf_table.wptf_product_table.green_table thead>tr>th.this_column_sorted {
     background-color: rgb(3, 130, 10) !important;
 }
 /********************** Template: green End************************************/
@@ -163,7 +163,7 @@ table#wpt_free_table.wpt_free_product_table.green_table thead>tr>th.this_column_
 	width: 100%;
 	margin: 0 auto;
 }
-.blue_table thead .wpt_free_table_header_row th{
+.blue_table thead .wptf_table_header_row th{
 	height: 50px;
 	color: #fff;
 	background: #0824a5;
@@ -175,8 +175,8 @@ table#wpt_free_table.wpt_free_product_table.green_table thead>tr>th.this_column_
 .blue_table tbody tr td{
 	border: 1px solid #e1e1e1;
 }
-.blue_table .wpt_free_row td img{
-	width: 100px;
+.blue_table .wptf_row td img{
+        height: auto;
 } 
 .blue_table tbody tr{
 	transition: all .5s;
@@ -195,7 +195,7 @@ table#wpt_free_table.wpt_free_product_table.green_table thead>tr>th.this_column_
     font-weight: bold;
 }
 
-table#wpt_free_table.wpt_free_product_table.blue_table thead>tr>th.this_column_sorted {
+table#wptf_table.wptf_product_table.blue_table thead>tr>th.this_column_sorted {
     background-color: rgb(40, 76, 241) !important;
 }
 
@@ -204,31 +204,31 @@ table#wpt_free_table.wpt_free_product_table.blue_table thead>tr>th.this_column_s
 
 /********************** Template: Smart Thin************************************/
 
-/*Style Universal for Tr,Td,Th etc  table.wpt_free_product_table.blue_wrapper */
-table.wpt_free_product_table.smart_table, 
-table.wpt_free_product_table.smart_table tr, 
-table.wpt_free_product_table.smart_table td, 
-table.wpt_free_product_table.smart_table th {
+/*Style Universal for Tr,Td,Th etc  table.wptf_product_table.blue_wrapper */
+table.wptf_product_table.smart_table, 
+table.wptf_product_table.smart_table tr, 
+table.wptf_product_table.smart_table td, 
+table.wptf_product_table.smart_table th {
     border-collapse: collapse;
     border: 1px solid #efefef;
 }
-/* div.wpt_free_product_table_wrapper.smart_wrapper .wpt_free_clear{display: none;} */
-div.wpt_free_product_table_wrapper.smart_wrapper table.smart_table{
+/* div.wptf_product_table_wrapper.smart_wrapper .wptf_clear{display: none;} */
+div.wptf_product_table_wrapper.smart_wrapper table.smart_table{
     padding: 0;
     margin: 0px 0px 2px 0px;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper button.button.wpt_free_search_button,
-div.wpt_free_product_table_wrapper.smart_wrapper button.button.wpt_free_load_more
+div.wptf_product_table_wrapper.smart_wrapper button.button.wptf_search_button,
+div.wptf_product_table_wrapper.smart_wrapper button.button.wptf_load_more
 {
     font-weight: normal;
     padding: 2px 12px;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper .tables_cart_message_box .wpt_free_live_cart_box {
+div.wptf_product_table_wrapper.smart_wrapper .tables_cart_message_box .wptf_live_cart_box {
     padding: 3px 0px;
     position: relative;
 }
 
-div.wpt_free_product_table_wrapper.smart_wrapper .tables_cart_message_box .wpt_free_live_cart_box .cart-dropdown .wpt_free_dropdown li {
+div.wptf_product_table_wrapper.smart_wrapper .tables_cart_message_box .wptf_live_cart_box .cart-dropdown .wptf_dropdown li {
     padding: 0px 3px;
     background: rgba(189, 189, 189, 0.07058823529411765);
     display: inline-block;
@@ -238,28 +238,28 @@ div.wpt_free_product_table_wrapper.smart_wrapper .tables_cart_message_box .wpt_f
     font-size: 10px;
     color: #42bc42;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper .tables_cart_message_box{
+div.wptf_product_table_wrapper.smart_wrapper .tables_cart_message_box{
     font-size: 80%;
 }
-table.wpt_free_product_table.smart_table{
+table.wptf_product_table.smart_table{
     
 }
-table.wpt_free_product_table.smart_table tbody{
+table.wptf_product_table.smart_table tbody{
     
 }
-table.wpt_free_product_table.smart_table tbody>tr.wpt_free_row td.wpt_free_thumbnails img {
+table.wptf_product_table.smart_table tbody>tr.wptf_row td.wptf_thumbnails img {
     margin: 0 auto;
     border-radius: 0;
     padding: 0 !important;
 }
-table.wpt_free_product_table.smart_table tbody>tr.wpt_free_row td a.button,
-div.wpt_free_product_table_wrapper.smart_wrapper a.button.add_to_cart_all_selected
+table.wptf_product_table.smart_table tbody>tr.wptf_row td a.button,
+div.wptf_product_table_wrapper.smart_wrapper a.button.add_to_cart_all_selected
 {
     padding: 2px 5px;
     font-size: 90%;
     margin: 0 2px;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper .all_check_header_footer.all_check_header>span {
+div.wptf_product_table_wrapper.smart_wrapper .all_check_header_footer.all_check_header>span {
     background: none;
     display: inline-block;
     padding: 0px 7px;
@@ -267,33 +267,33 @@ div.wpt_free_product_table_wrapper.smart_wrapper .all_check_header_footer.all_ch
     margin: 0 2px;
     font-size: .80em;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper .all_check_footer {
+div.wptf_product_table_wrapper.smart_wrapper .all_check_footer {
     display: block;
     padding: 2px;
     margin: 3px 0;
     text-align: right;
     background: rgba(0, 0, 0, 0.02);
 }
-div.wpt_free_product_table_wrapper.smart_wrapper select, .filter_select,
-div.wpt_free_product_table_wrapper.smart_wrapper select.filter_select,
-table.wpt_free_product_table.smart_table tbody>tr.wpt_free_row td select {
+div.wptf_product_table_wrapper.smart_wrapper select, .filter_select,
+div.wptf_product_table_wrapper.smart_wrapper select.filter_select,
+table.wptf_product_table.smart_table tbody>tr.wptf_row td select {
     padding: 0;
     font-size: 80%;
 }
 
-table.wpt_free_product_table.smart_table tbody>tr{
+table.wptf_product_table.smart_table tbody>tr{
     
 }
-table.wpt_free_product_table.smart_table tbody>tr td input,
-table.wpt_free_product_table.smart_table tbody>tr td input[type="number"],
-table.wpt_free_product_table.smart_table tbody>tr td input[type="text"],
-table.wpt_free_product_table.smart_table tbody>tr td input[type="email"],
-table.wpt_free_product_table.smart_table tbody>tr td input[type="password"]{
+table.wptf_product_table.smart_table tbody>tr td input,
+table.wptf_product_table.smart_table tbody>tr td input[type="number"],
+table.wptf_product_table.smart_table tbody>tr td input[type="text"],
+table.wptf_product_table.smart_table tbody>tr td input[type="email"],
+table.wptf_product_table.smart_table tbody>tr td input[type="password"]{
     padding: 0 3px;
     max-width: 98%;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper .search_single .query_box_direct_value,
-div.wpt_free_product_table_wrapper.smart_wrapper .instance_search_input {
+div.wptf_product_table_wrapper.smart_wrapper .search_single .query_box_direct_value,
+div.wptf_product_table_wrapper.smart_wrapper .instance_search_input {
     width: 98%;
     border-radius: 1px;
     padding: 0 2px;
@@ -301,34 +301,34 @@ div.wpt_free_product_table_wrapper.smart_wrapper .instance_search_input {
     margin-bottom: auto auto 6px auto;
 	padding-left: 10px;
 }
-div.wpt_free_product_table_wrapper.smart_wrapper input[type=checkbox]+label {
+div.wptf_product_table_wrapper.smart_wrapper input[type=checkbox]+label {
     position: relative;
     cursor: pointer;
     padding: 0 2px 0 0;
     margin-left: 0;
 }
-table.wpt_free_product_table.smart_table tr.wpt_free_row td.wpt_free_quantity div.quantity input.input-text.qty.text {
+table.wptf_product_table.smart_table tr.wptf_row td.wptf_quantity div.quantity input.input-text.qty.text {
     width: 33px !important;
 }
-table.wpt_free_product_table.smart_table thead tr {
+table.wptf_product_table.smart_table thead tr {
     background: rgba(0, 0, 0, 0.02);
 }
-table.wpt_free_product_table.smart_table thead tr th{color: black;}
-table.wpt_free_product_table.smart_table thead{
+table.wptf_product_table.smart_table thead tr th{color: black;}
+table.wptf_product_table.smart_table thead{
     
 }
-table.wpt_free_product_table.smart_table thead>tr{
+table.wptf_product_table.smart_table thead>tr{
     
 }
 
 
 
 
-div.wpt_free_product_table_wrapper.smart_wrapper table.wpt_free_product_table.smart_table {
+div.wptf_product_table_wrapper.smart_wrapper table.wptf_product_table.smart_table {
     width: 100%;
 }
-table.wpt_free_product_table.smart_table td, 
-table.wpt_free_product_table.smart_table th {
+table.wptf_product_table.smart_table td, 
+table.wptf_product_table.smart_table th {
     padding: 0 0 0 3px !important;
     font-size: 0.75em;
 }
@@ -346,7 +346,7 @@ table.wpt_free_product_table.smart_table th {
 .business_table thead{
 	border-bottom: 2px solid #36304a;
 }
-.business_table thead .wpt_free_table_header_row th{
+.business_table thead .wptf_table_header_row th{
 	height: 50px;
 	color: #36304a;
 	background: #F8F8F8;
@@ -358,8 +358,8 @@ table.wpt_free_product_table.smart_table th {
 .business_table tbody tr td{
 	border: 1px solid #F6F6F6;
 }
-.business_table .wpt_free_row td img{
-	width: 100px;
+.business_table .wptf_row td img{
+        height: auto;
 } 
 .business_table tbody tr{
 	transition: all .5s;
@@ -384,7 +384,7 @@ table.wpt_free_product_table.smart_table th {
     border-radius: 3px;
     font-weight: bold;
 }
-table#wpt_free_table.wpt_free_product_table.business_table thead>tr>th.this_column_sorted {
+table#wptf_table.wptf_product_table.business_table thead>tr>th.this_column_sorted {
     background-color: rgb(245, 245, 245) !important;
 }
 
@@ -395,24 +395,24 @@ table#wpt_free_table.wpt_free_product_table.business_table thead>tr>th.this_colu
 
 
 /*Customization for Quantity Collum*/
-table.wpt_free_product_table.business_table thead th.quantity {
+table.wptf_product_table.business_table thead th.quantity {
     width: 83px;
 }
 
 /*Customize Action collumn*/
-.wpt_free_product_table thead th.action{
+.wptf_product_table thead th.action{
     width: 167px;
 }
-table.wpt_free_product_table.business_table thead th.action,
-table.wpt_free_product_table.business_table tbody tr td.wpt_free_action{
+table.wptf_product_table.business_table thead th.action,
+table.wptf_product_table.business_table tbody tr td.wptf_action{
     /* background: rgba(116, 175, 153, 0.04); */
 }
 
 /*Customize for Quantity Collumn*/
-table.wpt_free_product_table.business_table td.wpt_free_quantity {
+table.wptf_product_table.business_table td.wptf_quantity {
     padding: 0 !important;
 }
-table.wpt_free_product_table.business_table tbody tr td.wpt_free_quantity>div.quantity input[type='number']{
+table.wptf_product_table.business_table tbody tr td.wptf_quantity>div.quantity input[type='number']{
     color: #000000;
     padding: 6px;
     width: 100%;
@@ -422,7 +422,7 @@ table.wpt_free_product_table.business_table tbody tr td.wpt_free_quantity>div.qu
 }
 
 /*Add to Cart Button Style*/
-table.wpt_free_product_table.business_table span.wpt_free_product_price>a.button.add_to_cart_button {
+table.wptf_product_table.business_table span.wptf_product_price>a.button.add_to_cart_button {
     background: rgb(183, 183, 183);
     display: inline-block;
     padding: 1px 8px;
@@ -431,12 +431,12 @@ table.wpt_free_product_table.business_table span.wpt_free_product_price>a.button
     color: #ffffff;
     font-weight: normal;
 }
-table.wpt_free_product_table.business_table tr:hover span.wpt_free_product_price>a.button.add_to_cart_button {
+table.wptf_product_table.business_table tr:hover span.wptf_product_price>a.button.add_to_cart_button {
     background: rgba(255, 255, 255, 0.54);
     border: 1px solid #c5c5c5;
     color: #000000;
 }
-table.wpt_free_product_table.business_table span.wpt_free_product_price>a.button.add_to_cart_button.added {
+table.wptf_product_table.business_table span.wptf_product_price>a.button.add_to_cart_button.added {
     background: rgb(230, 230, 230);
     display: inline-block;
     padding: 2px 3px;
@@ -446,20 +446,20 @@ table.wpt_free_product_table.business_table span.wpt_free_product_price>a.button
 }
 
 /*Masic class Style. for colunm on Mouse Over. Manage by jQuery*/
-div.wpt_free_product_table_wrapper.business_wrapper table.wpt_free_product_table.business_table tbody tr td.wpt_free_masic_column{
+div.wptf_product_table_wrapper.business_wrapper table.wptf_product_table.business_table tbody tr td.wptf_masic_column{
    background: rgb(255, 255, 255);
    /* rgba(154, 154, 154, 0.02) */
 }
 
 /*Business Templatte New Style for Border */
-div#wpt_free_table_wrapper.business_wrapper {
+div#wptf_table_wrapper.business_wrapper {
     border-radius: 17px;
     overflow: hidden;
     background: rgb(245, 245, 245);
     border: 1px solid rgba(97, 97, 97, 0.5);
 }
 /*Business Template New Style for Table Head*/
-div#wpt_free_table_wrapper.wpt_free_product_table_wrapper.business_wrapper table#wpt_free_table.wpt_free_product_table.business_table thead tr.wpt_free_table_header_row.wpt_free_table_head th {
+div#wptf_table_wrapper.wptf_product_table_wrapper.business_wrapper table#wptf_table.wptf_product_table.business_table thead tr.wptf_table_header_row.wptf_table_head th {
     color: black;
 }
 
@@ -467,7 +467,7 @@ div#wpt_free_table_wrapper.wpt_free_product_table_wrapper.business_wrapper table
 
 /* for shop Icon*/
 /*For Shop Icon*/
-table.add_cart_only_icon tr td.wpt_free_action a.button:before {
+table.add_cart_only_icon tr td.wptf_action a.button:before {
     /*content: "";*/
     content: "\e01d";    
     z-index: 99999;
@@ -476,14 +476,14 @@ table.add_cart_only_icon tr td.wpt_free_action a.button:before {
     font-size: initial;
     padding: 0 9px;
 }
-table.add_cart_only_icon tr td.wpt_free_action a.button{
+table.add_cart_only_icon tr td.wptf_action a.button{
     font-size: 0 !important;
 }
-table.add_cart_only_icon tr td.wpt_free_action a.button.added:before{
+table.add_cart_only_icon tr td.wptf_action a.button.added:before{
     font-style: italic;
     font-stretch: semi-expanded;
 }
-table.add_cart_left_icon tr td.wpt_free_action a.button:before {
+table.add_cart_left_icon tr td.wptf_action a.button:before {
     /*content: "";*/
     content: "\e01d";    
     z-index: 99999;
@@ -491,7 +491,7 @@ table.add_cart_left_icon tr td.wpt_free_action a.button:before {
     font-size: initial;
     padding: 0 4px;
 }
-table.add_cart_right_icon tr td.wpt_free_action a.button:after {
+table.add_cart_right_icon tr td.wptf_action a.button:after {
     /*content: "";*/
     content: "\e01d";    
     z-index: 99999;

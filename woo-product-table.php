@@ -1,19 +1,19 @@
 <?php
 /**
  * Plugin Name: WOO Product Table
- * Plugin URI: https://codeastrology.com/wordpress-plugins/woo-product-table-free/
+ * Plugin URI: https://codecanyon.net/item/woo-product-table-pro/20676867
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
  * Author: Saiful Islam
- * Author URI: https://codecanyon.net/user/codeastrology
+ * Author URI: https://profiles.wordpress.org/codersaiful
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 1.3
+ * Version: 1.4
  * Requires at least:    4.0.0
- * Tested up to:         4.9.8
+ * Tested up to:         5.0.0
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.4.4
+ * WC tested up to: 	 3.5.2
  * 
- * Text Domain: wpt_free_pro
+ * Text Domain: wptf_pro
  */
 
 // don't load directly
@@ -24,11 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Defining constant
  */
-define( 'WPT_FREE_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
-define( 'WPT_FREE_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
-define( "WPT_FREE_BASE_URL", WP_PLUGIN_URL . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
-define( "wpt_free_dir_base", dirname( __FILE__ ) . '/' );
-define( "WPT_FREE_BASE_DIR", str_replace( '\\', '/', wpt_free_dir_base ) );
+define( 'WPTF_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
+define( 'WPTF_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
+define( "WPTF_BASE_URL", WP_PLUGIN_URL . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
+define( "wptf_dir_base", dirname( __FILE__ ) . '/' );
+define( "WPTF_BASE_DIR", str_replace( '\\', '/', wptf_dir_base ) );
 
 
 /**
@@ -37,7 +37,7 @@ define( "WPT_FREE_BASE_DIR", str_replace( '\\', '/', wpt_free_dir_base ) );
  * @since 1.0.0 -5
  */
 $shortCodeText = 'WPT_SHOP';
-//$wpt_free_ajax_permission_for_plugin = false;  //Has removed.
+//$wptf_ajax_permission_for_plugin = false;  //Has removed.
 /**
 * Including Plugin file for security
 * Include_once
@@ -70,6 +70,9 @@ WPT_Product_Table::$columns_array =  array(
     'total'         => 'Total Price',
     'Message'       => 'Short Message', //Added at 1.9 date: 7.6.2018 d.m.y | To send custom Message to Client/Buyer
     'quick'         => 'Quick View',
+    'date'          =>  'Date', //Added at 3.7 
+    'modified_date' =>  'Modified Date', //Added at 3.7 
+    'attribute' =>  'Attributes', //Added at 3.9.1 
     'action'        => 'Action',
     'check'         => 'Check',
     'quoterequest'  => 'Quote Request', //Added at 2.6
@@ -79,7 +82,6 @@ WPT_Product_Table::$columns_array =  array(
  * @since 1.7
  */
 WPT_Product_Table::$colums_disable_array = array(
-    'check',
     'serial_number',
     'description',
     'tags',
@@ -89,8 +91,11 @@ WPT_Product_Table::$colums_disable_array = array(
     'height',
     'total',
     'quick',
+    'date', //Added at 3.7 
+    'modified_date', //Added at 3.7 
     'wishlist', //Added at 2.6
     'quoterequest', //Added at 2.6
+    'attribute', //Added at 2.6
     'Message', //Added at 1.9 date: 7.6.2018 d.m.y | To send custom Message to Client/Buyer
 );
 
@@ -124,56 +129,62 @@ WPT_Product_Table::$default = array(
     'sort_searchbox_filter' =>  'ASC',
     'custom_add_to_cart'    =>  'add_cart_left_icon',
     'thumbs_image_size'     =>  60,
-    'thumbs_lightbox'       => 1,
+    'thumbs_lightbox'       => '1',
+    'popup_notice'          => '1',
     'disable_product_link'  =>  '0',
     'disable_cat_tag_link'  =>  '0',
     'product_link_target'   =>  '_blank',
-    'load_more_text'        =>  'Load more', //__( 'Load more', 'wpt_free_pro'),
-    'quick_view_btn_text'   =>  __( 'Quick View', 'wpt_free_pro' ), //__( 'Load more', 'wpt_free_pro'),
-    'loading_more_text'     =>  'Loading..', //__( 'Load more', 'wpt_free_pro'),
-    'search_button_text'    =>  'Search', //__( 'Load more', 'wpt_free_pro'),
-    'search_keyword_text'   =>  'Search Keyword', //__( 'Load more', 'wpt_free_pro'),
+    'load_more_text'        =>  'Load more', //__( 'Load more', 'wptf_pro'),
+    'quick_view_btn_text'   =>  __( 'Quick View', 'wptf_pro' ), //__( 'Load more', 'wptf_pro'),
+    'loading_more_text'     =>  'Loading..', //__( 'Load more', 'wptf_pro'),
+    'search_button_text'    =>  'Search', //__( 'Load more', 'wptf_pro'),
+    'search_keyword_text'   =>  'Search Keyword', //__( 'Load more', 'wptf_pro'),
     'disable_loading_more'  =>  'normal',
     'instant_search_filter' =>  '0',
+    'filter_text'           =>  'Filter:',
+    'filter_reset_button'   =>  'Reset',
     'instant_search_text' =>  'Instant Search..',
     'yith_product_type' =>  'free',
     'yith_browse_list' =>  'Browse the list',
     'yith_add_to_quote_text' =>  'Add to Quote',
     'yith_add_to_quote_adding' =>  'Adding..',
     'yith_add_to_quote_added' =>  'Quoted',
-    'default_quantity' =>  '1',
-    'item'          =>  __( 'Item', 'wpt_free_pro' ), //It will use at custom.js file for Chinging
-    'items'          =>  __( 'Items', 'wpt_free_pro' ), //It will use at custom.js file for Chinging
-    'right_combination_message' => __( 'Not available', 'wpt_free_pro' ),
-    'right_combination_message_alt' => __( 'Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.', 'wpt_free_pro' ),
-    'no_more_query_message' => __( 'There is no more products based on current Query.', 'wpt_free_pro' ),
-    'select_all_items_message' => __( 'Please select all items.', 'wpt_free_pro' ),
-    'out_of_stock_message' => __( 'Out of Stock', 'wpt_free_pro' ),
-    'adding_in_progress'    =>  __( 'Adding in Progress', 'wpt_free_pro' ),
-    'no_right_combination'    =>  __( 'No Right Combination', 'wpt_free_pro' ),
-    'sorry_out_of_stock'    =>  __( 'Sorry! Out of Stock!', 'wpt_free_pro' ),
-    'type_your_message'    =>  __( 'Type your Message.', 'wpt_free_pro' ),
+    //'default_quantity' =>  '1', Removed from 3.8
+    'item'          =>  __( 'Item', 'wptf_pro' ), //It will use at custom.js file for Chinging
+    'items'          =>  __( 'Items', 'wptf_pro' ), //It will use at custom.js file for Chinging
+    'add2cart_all_added_text'=>  __( 'Added', 'wptf_pro' ), //It will use at custom.js file for Chinging
+    'right_combination_message' => __( 'Not available', 'wptf_pro' ),
+    'right_combination_message_alt' => __( 'Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.', 'wptf_pro' ),
+    'no_more_query_message' => __( 'There is no more products based on current Query.', 'wptf_pro' ),
+    'select_all_items_message' => __( 'Please select all items.', 'wptf_pro' ),
+    'out_of_stock_message' => __( 'Out of Stock', 'wptf_pro' ),
+    'adding_in_progress'    =>  __( 'Adding in Progress', 'wptf_pro' ),
+    'no_right_combination'    =>  __( 'No Right Combination', 'wptf_pro' ),
+    'sorry_out_of_stock'    =>  __( 'Sorry! Out of Stock!', 'wptf_pro' ),
+    'type_your_message'    =>  __( 'Type your Message.', 'wptf_pro' ),
+    'sorry_plz_right_combination' =>    __( 'Sorry, Please choose right combination.', 'wptf_pro' ),
     
     'all_selected_direct_checkout' => 'no',
     'product_direct_checkout' => 'no',
     
     //Added Search Box Features @Since 3.3
-    'search_box_title' => __( 'Search Box (<small>All Fields Optional</small>)', 'wpt_free_pro' ),
-    'search_box_searchkeyword' => __( 'Search Keyword', 'wpt_free_pro' ),
-    'search_box_orderby' => __( 'Order By', 'wpt_free_pro' ),
-    'search_box_order' => __( 'Order', 'wpt_free_pro' ),
+    'search_box_title' => __( 'Search Box (<small>All Fields Optional</small>)', 'wptf_pro' ),
+    'search_box_searchkeyword' => __( 'Search Keyword', 'wptf_pro' ),
+    'search_box_orderby' => __( 'Order By', 'wptf_pro' ),
+    'search_box_order' => __( 'Order', 'wptf_pro' ),
     //For Default Table's Content
-    'table_in_stock'        =>  __( 'In Stock', 'wpt_free_pro' ),//'In Stock',
-    'table_out_of_stock'    =>  __( 'Out of Stock', 'wpt_free_pro' ),//'Out of Stock',
+    'table_in_stock'        =>  __( 'In Stock', 'wptf_pro' ),//'In Stock',
+    'table_out_of_stock'    =>  __( 'Out of Stock', 'wptf_pro' ),//'Out of Stock',
+    'table_on_back_order'    =>  __( 'On Back Order', 'wptf_pro' ),//'On Back Order',
     
     //For Mini cart Default value change
-    'mcart_cart'        =>  __( 'Cart', 'wpt_free_pro' ),//'Cart',
-    'mcart_view_cart'   =>  __( 'View Cart', 'wpt_free_pro' ),//'View Cart',
-    'mcart_checkout'    =>  __( 'Checkout', 'wpt_free_pro' ),//'Checkout',
-    'mcart_price'       =>  __( 'Price', 'wpt_free_pro' ),//'Checkout',
-    'mcart_subtotla'       =>  __( 'Subtotal', 'wpt_free_pro' ),//'Checkout',
-    'mcart_view_title'    =>  __( 'View your shopping cart', 'wpt_free_pro' ),//'Checkout',
-    'mcart_empty_now'    =>  __( 'Your cart is empty.', 'wpt_free_pro' ),//'Checkout',
+    //'mcart_cart'        =>  __( 'Cart', 'wptf_pro' ),//'Cart', //Removed at Version 3.8.3
+    //'mcart_view_cart'   =>  __( 'View Cart', 'wptf_pro' ),//'View Cart', //Removed at Version 3.8.3
+    //'mcart_checkout'    =>  __( 'Checkout', 'wptf_pro' ),//'Checkout', //Removed at Version 3.8.3
+    //'mcart_price'       =>  __( 'Price', 'wptf_pro' ),//'Checkout', //Removed at Version 3.8.3
+    //'mcart_subtotla'       =>  __( 'Subtotal', 'wptf_pro' ),//'Checkout', //Removed at Version 3.8.3
+    //'mcart_view_title'    =>  __( 'View your shopping cart', 'wptf_pro' ),//'Checkout', //Removed at Version 3.8.3
+    //'mcart_empty_now'    =>  __( 'Your cart is empty.', 'wptf_pro' ),//'Checkout', //Removed at Version 3.8.3
     
 );
 
@@ -359,14 +370,31 @@ class WPT_Product_Table{
    }
    /**
     * Update Options when Installing
+    * This method has update at Version 3.6
     * 
     * @since 1.0.0
-    * @updated since 2.4_4_17.7.2018
+    * @updated since 3.6_29.10.2018 d/m/y
     */
    public static function install() {
+       //check current value
+       $current_value = get_option('wptf_configure_options');
+       //$current_value['disable_cat_tag_link']
+       $default_value = self::$default;
+       $changed_value = false;
        //Set default value in Options
-       $value = self::$default;
-       update_option( 'wpt_free_configure_options', $value );
+       if($current_value){
+           foreach( $default_value as $key=>$value ){
+              if( isset($current_value[$key]) && $key != 'plugin_version' ){
+                 $changed_value[$key] = $current_value[$key];
+              }else{
+                  $changed_value[$key] = $value;
+              }
+           }
+           update_option( 'wptf_configure_options', $changed_value );
+       }else{
+           update_option( 'wptf_configure_options', $default_value );
+       }
+       
    }
    
    /**
@@ -425,3 +453,4 @@ class WPT_Product_Table{
 */
 register_activation_hook(__FILE__, array( 'WPT_Product_Table','install' ) );
 register_deactivation_hook( __FILE__, array( 'WPT_Product_Table','uninstall' ) );
+

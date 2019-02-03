@@ -7,26 +7,26 @@ Style for WOO Product Table Admin Panel
     display: inline-block;
     padding: 1px 10px 3px 10px;
 }
-.wpt_free_column>* {
+.wptf_column>* {
     width: 100% !important;
     display: block;
 }
-.wpt_free_column>label.wpt_free_label {
+.wptf_column>label.wptf_label {
     color: #0c0c0c;
     padding: 5px 0;
     font-size: 15px;
     font-weight: 700;
 }
-.wpt_free_column {
+.wptf_column {
     margin-bottom: 10px;
 }
-textarea#wpt_free_shortcode_generate_input {
+textarea#wptf_shortcode_generate_input {
     width: 100%;
     background: white;
     font-family: inherit;
     height: 157px !important;
 }
-div.wrap.wpt_free_wrap div.tab-content {
+div.wrap.wptf_wrap div.tab-content {
     background: rgba(255, 255, 255, 0.69);
     padding: 17px 10px;
 }
@@ -46,9 +46,9 @@ h2.no_woocommerce_message {
     clear: both !important;
 }
 /************Style for Sortable Start***************/
-ul#wpt_free_column_sortable>li {
+ul#wptf_column_sortable>li {
 }
-li.wpt_free_sortable_peritem,
+li.wptf_sortable_peritem,
 li.hide_on_mobile_permits
 {
     width: 100%;
@@ -58,35 +58,35 @@ li.hide_on_mobile_permits
     position:  relative;
     overflow:  hidden;
 }
-ul#wpt_free_column_sortable>li.wpt_free_sortable_peritem,
-ul#wpt_free_keyword_hide_mobile>li.hide_on_mobile_permits
+ul#wptf_column_sortable>li.wptf_sortable_peritem,
+ul#wptf_keyword_hide_mobile>li.hide_on_mobile_permits
 {
     opacity: 0.5;
 }
-ul#wpt_free_column_sortable>li.wpt_free_sortable_peritem.enabled,
-ul#wpt_free_keyword_hide_mobile>li.hide_on_mobile_permits.enabled
+ul#wptf_column_sortable>li.wptf_sortable_peritem.enabled,
+ul#wptf_keyword_hide_mobile>li.hide_on_mobile_permits.enabled
 {
     opacity: 1;
 }
 
 
-ul#wpt_free_column_sortable,
-ul#wpt_free_keyword_hide_mobile
+ul#wptf_column_sortable,
+ul#wptf_keyword_hide_mobile
 {
     background:  white;
     padding:  4px;
     margin: 0;
 }
 
-.wpt_free_shortable_data,
-.wpt_free_mobile_hide_keyword
+.wptf_shortable_data,
+.wptf_mobile_hide_keyword
 {
     width: 100%;
     background: #f9f9f9;
     padding: 10px 0 10px 45px;
 }
-ul#wpt_free_column_sortable li>span.handle,
-ul#wpt_free_keyword_hide_mobile li>span.handle
+ul#wptf_column_sortable li>span.handle,
+ul#wptf_keyword_hide_mobile li>span.handle
 {
     background: #cecbcb no-repeat center center;
     height: 100%;
@@ -94,16 +94,16 @@ ul#wpt_free_keyword_hide_mobile li>span.handle
     position: absolute;
     cursor: move;
 }
-ul#wpt_free_column_sortable li>span.handle.checkbox_handle,
-ul#wpt_free_keyword_hide_mobile li>span.handle.checkbox_handle
+ul#wptf_column_sortable li>span.handle.checkbox_handle,
+ul#wptf_keyword_hide_mobile li>span.handle.checkbox_handle
 {
     top: 0;
     right: 0;
     width: 52px !important;
     background: #ffffff none !important;
 }
-ul#wpt_free_column_sortable li>span.handle.checkbox_handle>input.enabled,
-ul#wpt_free_keyword_hide_mobile li>span.handle.checkbox_handle>input.enabled
+ul#wptf_column_sortable li>span.handle.checkbox_handle>input.enabled,
+ul#wptf_keyword_hide_mobile li>span.handle.checkbox_handle>input.enabled
 {
     margin-top: 0;
     padding: 0;
@@ -112,8 +112,8 @@ ul#wpt_free_keyword_hide_mobile li>span.handle.checkbox_handle>input.enabled
     top: 32%;
     left: 32%;
 }
-ul#wpt_free_column_sortable li>span.handle.checkbox_handle>input,
-ul#wpt_free_keyword_hide_mobile li>span.handle.checkbox_handle>input
+ul#wptf_column_sortable li>span.handle.checkbox_handle>input,
+ul#wptf_keyword_hide_mobile li>span.handle.checkbox_handle>input
 {
     margin-top: 0;
     padding: 0;
@@ -122,20 +122,20 @@ ul#wpt_free_keyword_hide_mobile li>span.handle.checkbox_handle>input
     top: 32%;
     left: 32%;
 }
-.wpt_free_shortable_data input{
+.wptf_shortable_data input{
     width: 80%;
 }
 
 
-li.wpt_free_sortable_peritem.ui-sortable-helper {
+li.wptf_sortable_peritem.ui-sortable-helper {
     border: 1px solid rgba(33, 150, 243, 0.54);
 }
-ul#wpt_free_column_sortable li.wpt_free_sortable_peritem.ui-sortable-helper>span.handle {
+ul#wptf_column_sortable li.wptf_sortable_peritem.ui-sortable-helper>span.handle {
     background-color: rgba(33, 150, 243, 0.54);
 }
 /************Style for Sortable End***************/
 /**Meta Values Extra Start Here**/
-div#wpt_free_meta_value_wrapper {
+div#wptf_meta_value_wrapper {
     background: #aabbcc40;
     padding: 10px;
     border: 1px solid #abc;
@@ -144,12 +144,12 @@ div#wpt_free_meta_value_wrapper {
 
 
 /**************Style for Shortcode Generator Section Start Here******************/
-.wpt_free_shotcode_gererator_buttor_wrapper {
+.wptf_shotcode_gererator_buttor_wrapper {
     width:  100%;
     display:  block;
 }
 
-.fieldwrap.wpt_free_result_footer {
+.fieldwrap.wptf_result_footer {
     display:  block;
     background: #ffffff;
     padding: 8px;
@@ -163,7 +163,7 @@ div#wpt_free_meta_value_wrapper {
 
 .shortcode_output {}
 
-.shortcode_output textarea#wpt_free_output_of_shortcode {
+.shortcode_output textarea#wptf_output_of_shortcode {
     width:  100%;
     height: 129px;
     font-family: monospace;
@@ -181,20 +181,20 @@ div#wpt_free_meta_value_wrapper {
 }
 
 /****Admin section Right Side*****/
-div.wpt_free_rightside div.wpt_free_right_side_in_wrapper {
+div.wptf_rightside div.wptf_right_side_in_wrapper {
     padding: 10px;
     margin-top: 30px;
     background: #e5e5e5;
     margin-left: 17px;
     border: 1px solid #4caf50;
 }
-div.wpt_free_rightside img.rate_us_image {
+div.wptf_rightside img.rate_us_image {
     max-width: 100%;
 }
 .rate_us_wrapper h1 {
     color: #989898;
 }
-.wpt_free_rightside {
+.wptf_rightside {
     padding-top: 14px;
 }
 .need_help_wrapper h1 {
@@ -239,30 +239,61 @@ h2.social_title>img {
 .social_links>a:hover {
     background: #00000078;
 }
+/*CSS for configure page 19.11.18*/
+span.configure_section_title {
+    font-size: 18px;
+    width: 102%;
+    background: #4CAF50;
+    color: #f3f3f3;
+    padding: 5px;
+    line-height: 18px;
+    text-transform: uppercase;
+    font-weight: normal;
+    padding-right: 0px;
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
+    display: block !important;
+}
+.wptf_config_form th {
+    width: 300px;
+    padding: 15px;
+    text-align: left;
+}
+.fieldwrap.wptf_result_footer {
+    padding-top: 0px !important;
+    padding-left: 0px;
+}
+.wptf_all_messages tr td input {
+    width: 325px;
+}
+label.wptf_label {
+    font-weight: normal;
+}
+select.wptf_fullwidth{
+    min-width: 100px;
+}
+
+/*added for disbling the column*/
 
 /*New CSS in Version 1.3*/
-.wpt_disable_column,.only_for_premium{
+.wptf_disable_column,.only_for_premium{
     background: #ddd;
-    display: block;
     padding: 10px;
     opacity: 0.5;
 }
-.wpt_disable_column,.wpt_disable_column *,.only_for_premium,.only_for_premium *{
+.wptf_disable_column,.wptf_disable_column *,.only_for_premium,.only_for_premium *{
     cursor: not-allowed;
 }
-.only_for_premium{}
-li.wpt_free_sortable_peritem.deactive_in_free,li.wpt_free_sortable_peritem.deactive_in_free * {
+li.wptf_free_sortable_peritem.deactive_in_free,li.wptf_free_sortable_peritem.deactive_in_free * {
     color: #ff0000b3 !important;
     cursor: not-allowed;
 }
 
-li.wpt_free_sortable_peritem.deactive_in_free {
+li.wptf_free_sortable_peritem.deactive_in_free {
     border: 1px solid #dd00005e;
     
 }
-
-/*for feature page*/
-.wpt_feature_heading h1 {
+/*added style for feature page*/
+.wptf_feature_heading h1 {
     text-align: center;
     color: #1c1748;
     font-size: 4em;
@@ -270,29 +301,29 @@ li.wpt_free_sortable_peritem.deactive_in_free {
 }
 
 
-.wpt_single_feature {
+.wptf_single_feature {
         width: 44%;
         float: left;
         margin: 0px 1.5%;
 }
 
-.wpt_single_feature p {
+.wptf_single_feature p {
         color: #555;
         font-size: 19px;
         line-height: 24px;
         padding-left: 15px;
 }
 
-.wpt_single_feature h3 {
+.wptf_single_feature h3 {
         font-size: 22px;
         color: #646464;
         margin: 3px;
 }
 
-.wpt_features {
+.wptf_features {
         width: 100%;
 }
-.wpt_single_feature {
+.wptf_single_feature {
 background: white;
 padding: 5px;
 height: 200px;
@@ -300,7 +331,7 @@ margin-bottom: 10px;
 box-shadow: -4px 4px 6px 0px #00000047;
 }
 
-.wpt_single_feature h3 {
+.wptf_single_feature h3 {
 color: #2b3fa2;
 background: #dddddd4d;
 display: block;
@@ -346,11 +377,11 @@ padding: 10px;
 }
 /*For small device*/
 @media only screen and (max-width: 600px){
-        .wpt_single_feature {
+        .wptf_single_feature {
                 width: 100%;
                 float: left;
         }
 }
-.wpt_feature_heading *,.wpt_features *{
+.wptf_feature_heading *,.wptf_features *{
    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; 
 }

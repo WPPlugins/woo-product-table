@@ -14,19 +14,19 @@
  * @since 1.0.0
  * @deprecated since 1.0.4 1.0.4_12_5.5.2018
  */
-function wpt_free_live_table_setting(){
-    if( isset( $_POST['action'] ) == 'wpt_free_table_preview' ){
+function wptf_live_table_setting(){
+    if( isset( $_POST['action'] ) == 'wptf_table_preview' ){
         $atts = $_POST['info'];
         //var_dump($atts);
-        //echo do_shortcode("[WPT_SHOP title= 'This is Text' classes= '' table_class= '' product_cat_ids= '' product_cat_slugs= '' short= 'desc' template= 'blue' column= 'price,quantity,action,']");
-        echo wpt_free_shortcode_generator( $atts );
+        //echo do_shortcode("[Product_Table title= 'This is Text' classes= '' table_class= '' product_cat_ids= '' product_cat_slugs= '' short= 'desc' template= 'blue' column= 'price,quantity,action,']");
+        echo wptf_shortcode_generator( $atts );
     }else{
         echo '<p style="color: #d00;">Critical Error</p>';
     }
-    //echo wpt_free_shortcode_generator();
+    //echo wptf_shortcode_generator();
     die();
 }
 
-//add_action('wp_ajax_wpt_free_table_preview','wpt_free_live_table_setting');
-//add_action('wp_ajax_nopriv_wpt_free_table_preview','wpt_free_live_table_setting');
+//add_action('wp_ajax_wptf_table_preview','wptf_live_table_setting');
+//add_action('wp_ajax_nopriv_wptf_table_preview','wptf_live_table_setting');
 

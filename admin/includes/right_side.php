@@ -1,7 +1,5 @@
-<div class="wpt_free_rightside">
-    
-    <div class="wpt_free_right_side_in_wrapper" style="padding: 10px;">
-        
+<div class="wptf_rightside">
+    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="social_title_wrapper">
             <h2 class="social_title"><img src="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/social/social.png"> Share on Social Network</h2>
             <p>Your one share can be best GIFT for me.</p>
@@ -38,7 +36,8 @@
             <small>Feel free to knock me Any time.</small>
         </div>
     </div>
-    <div class="wpt_free_right_side_in_wrapper" style="padding: 10px;">
+
+    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="pro_data">
             <a href="https://codecanyon.net/item/woo-product-table-pro/20676867">
                 <img src="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/cover_image.jpg">
@@ -50,7 +49,7 @@
             </div>
         </div>
     </div>
-    <div class="wpt_free_right_side_in_wrapper" style="padding: 10px;">
+    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="need_help_wrapper">
             <h1>Need Help?</h1>
             <span>Email: <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&su=<?php echo urlencode("Need help for " . site_url()); ?>&body=<?php echo urlencode("Hey Saiful, I need help.\nNow I will explain my Issue.\n...________\n"); ?>&ui=2&tf=1&to=<?php echo urlencode("Saiful Islam<codersaiful@gmail.com>"); ?>" target="_top">Gmail Me <b>(codersaiful@gmail.com)</b></a></span>
@@ -66,11 +65,17 @@
             <span>Youtube: <a href="https://www.youtube.com/playlist?list=PL__UrUIHRxdzupiUk2KKJloistwDMP28t" target="_blank">Youtube Playlist - Video Tutorial</a></span>
         </div>
     </div>
-    <div class="wpt_free_right_side_in_wrapper" style="padding: 10px;">
+    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="need_help_wrapper">
             <h3><a target="_blank" href="https://www.facebook.com/groups/CodeAstrology/">Join FB Group</a></h3>
         </div>
     </div>
-    
+    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
+        <div class="rate_us_wrapper">
+            <a href="https://codecanyon.net/downloads" target="_blank"><img class="rate_us_image" src="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/rate_us.png"></a>
+            <h1>It can take only 2 Minutes.</h1>
+            <h3><a href="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/rate_us_tutorial_2.jpg" target="_blank">See Screenshot</a></h3>
+        </div>
+    </div>
 
 </div>   
