@@ -33,14 +33,25 @@ EOF;
      */
     ?>
     <div class="wrap wptf_wrap wptf_configure_page">
-        <h2 class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span> <a href="<?php echo admin_url('admin.php?page=wpt-shop-config'); ?>" style="font-size: 15px;">Go to <b>Configure Page</b></a></h2>
+        <h2 class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span> <a href="<?php echo admin_url('admin.php?page=woo-product-table-config'); ?>" style="font-size: 15px;">Go to <b>Configure Page</b></a></h2>
         <hr>
-        <h1>Shortcode Generator</h1>
+        <h1>Shortcode Generator <small style="color: #d00;">not recommended</small> | Click <a href="<?php echo admin_url(); ?>post-new.php?post_type=wpt_product_table">Add New Shortcode </a></h1>
+        <p class="wptf_warning_message"><b style="color: #d00;">Warning</b> Don't use this Generator<br/>We have updated our Shortcode System. If you want to keep store your shortcode data and If you want to manage your table by tiny shortcode, Use our new System. So Click <a href="<?php echo admin_url(); ?>post-new.php?post_type=wpt_product_table">Add New Shortcode </a>. We will remove this old shortcode Generator in next Version. </p>
         <div id="wptf_configuration_form" class="wptf_leftside">
             <!-- <form action="" method="post" id="wptf_configuration_form"> -->
                 <!-- <input type="hidden" name="wptf_form_submition_status" id="wptf_form_submition_status">  -->
 
             <?php
+            
+            //As we creating shortcode section as custom_post_type, so we have used global $post Variable inside all table
+            //But if we run old shortcode generator, we need a $post object, that's why, I am just creating this Temp Object
+            //if( isset( $_GET['page'] ) && $_GET['page'] == 'woo-product-table' ){ //Actually No need checking condition, because this page will only open for old generator
+                class WPTF_Temp_POST{
+                    public $ID = 0;
+                }
+                $post = new WPTF_Temp_POST(); //This $post will use only as Temp to all Tab's page, Not a real $post Object.
+            //}
+            
             /**
              * Tab Maintenace. Table will be come from [tabs] folder based on $tab_array
              * this $tab_arry will define, how much tab and tab content
@@ -102,7 +113,7 @@ EOF;
                 <div class="shortcode_output">
                     <textarea id="wptf_output_of_shortcode" placeholder="Your Generated shortcode will display here. Click on [Generate Shortcode] button."></textarea>
                 </div>
-                <hr>For more customization, <a href="<?php echo admin_url('admin.php?page=wpt-shop-config'); ?>" style="font-size: 22px;">Go to <b>Configure Page</b></a>
+                <hr>For more customization, <a href="<?php echo admin_url('edit.php?post_type=wpt_product_table&page=woo-product-table-config'); ?>" style="font-size: 22px;">Go to <b>Configure Page</b></a>
                 <script>
                     jQuery(document).ready(function() {
                         
@@ -120,7 +131,7 @@ EOF;
                         jQuery("#wptf_table_sort_order_by").change(function(){
                             var current_val = jQuery(this).val();
                             console.log(current_val);
-                            if(current_val === 'meta_value'){
+                            if(current_val === 'meta_value' || current_val === 'meta_value_num'){
                                 jQuery("#wptf_meta_value_wrapper").fadeIn();
                                 jQuery("#wptf_product_meta_value_sort").val('_sku');
                             }else{
@@ -200,7 +211,7 @@ EOF;
 
 
 
-                                var finalShortCode = "[WPT_SHOP column_keyword='" + column_keyword_values + "' column_title='" + column_title_values + "' mobile_hide='" + mobile_hide_values + "' " + aditional_shortcode_part + "]"; //title= '' product_cat_ids= '16,26' cat_explude='' post_exclude='' only_stock='0' short= '' template= 'business' min_price= '' max_price= '' description_length= '' table_class='saiful_table_class' add_to_cart_text='Buy Now'
+                                var finalShortCode = "[Product_Table column_keyword='" + column_keyword_values + "' column_title='" + column_title_values + "' mobile_hide='" + mobile_hide_values + "' " + aditional_shortcode_part + "]"; //title= '' product_cat_ids= '16,26' cat_explude='' post_exclude='' only_stock='0' short= '' template= 'business' min_price= '' max_price= '' description_length= '' table_class='saiful_table_class' add_to_cart_text='Buy Now'
                                 jQuery('#wptf_output_of_shortcode').text(finalShortCode);
                             }
                         });
@@ -240,19 +251,6 @@ EOF;
                          colum_title[] = jQuery(this).val();
                          ********/
                     });
-
-                    /* 
-                     * Only for Disabled options
-                     * @since 1.0.0
-                     */
-                    (function($) {
-                        $(document).ready(function() {
-                            jQuery('.wptf_disable_column label.wptf_label').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
-
-                        });
-                    })(jQuery);
-
-
                 </script>                 
 
             </div>
@@ -404,15 +402,4 @@ function wptf_faq_page() {
 
 
     <?php
- 
-
-}
-   
-    /**
- * WPT Pro Features Page Function
- * Added Description, Available Attribute List
- * @deprecated since 2.7 2.7_15
- */
-function wptf_features_page() {
-    include __DIR__ . '/includes/features.php';
 }

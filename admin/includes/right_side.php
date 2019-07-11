@@ -38,20 +38,12 @@
     </div>
 
     <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
-        <div class="pro_data">
-            <a href="https://codecanyon.net/item/woo-product-table-pro/20676867">
-                <img src="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/cover_image.jpg">
-            </a>
-            <hr>
-            <div class="linking_to_plugin">
-                <a target="_blank" href="https://codecanyon.net/item/woo-product-table-pro/20676867">Buy Now</a>
-               <a target="_blank" href="https://codeastrology.com/wordpress-plugins/woo-product-table/">Read More</a>
-            </div>
-        </div>
-    </div>
-    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="need_help_wrapper">
             <h1>Need Help?</h1>
+            <a style="display: block;text-align: left;" target="_blank" href="https://codeastrology.com/support/">
+                <img style="max-width: 100px" src="<?php echo WPTF_BASE_URL; ?>images/customer_support.png">
+                <h3>Customer Support</h3>
+            </a>
             <span>Email: <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&su=<?php echo urlencode("Need help for " . site_url()); ?>&body=<?php echo urlencode("Hey Saiful, I need help.\nNow I will explain my Issue.\n...________\n"); ?>&ui=2&tf=1&to=<?php echo urlencode("Saiful Islam<codersaiful@gmail.com>"); ?>" target="_top">Gmail Me <b>(codersaiful@gmail.com)</b></a></span>
             <span>FB Group: <a target="_blank" href="https://www.facebook.com/groups/CodeAstrology/">Join to CodeAstrology Group</a></span>
             <span>Skype: <a href="#">codersaiful</a></span>
@@ -67,12 +59,18 @@
     </div>
     <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="need_help_wrapper">
+            <h3 style="margin:4px 0px"><a target="_blank" href="https://codecanyon.net/item/woo-product-table-pro/20676867">Get The Pro Version</a></h3>
+            <a target="_blank" href="https://codecanyon.net/item/woo-product-table-pro/20676867"><img width=100%; src="<?php echo WPTF_BASE_URL; ?>images/wpt-pro.png"</a>
+        </div>
+    </div>
+    <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
+        <div class="need_help_wrapper">
             <h3><a target="_blank" href="https://www.facebook.com/groups/CodeAstrology/">Join FB Group</a></h3>
         </div>
     </div>
     <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="rate_us_wrapper">
-            <a href="https://codecanyon.net/downloads" target="_blank"><img class="rate_us_image" src="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/rate_us.png"></a>
+            <a href="https://wordpress.org/support/plugin/woo-product-table/reviews/?rate=5#new-post" target="_blank"><img class="rate_us_image" src="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/rate_us.png"></a>
             <h1>It can take only 2 Minutes.</h1>
             <h3><a href="<?php echo WPT_Product_Table::getPath('BASE_URL'); ?>images/rate_us_tutorial_2.jpg" target="_blank">See Screenshot</a></h3>
         </div>

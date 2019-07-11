@@ -297,11 +297,12 @@ table.wptf_product_table tr.wptf_row td.wptf_quantity .quantity {
 }
 #wptf_thumbs_popup .wptf_popup_image_wrapper {
     width: 96%;
-    margin: 200px auto;
+    margin: 50px auto;
     background: white;
     padding: 10px;
     position: relative;
-    max-width: 600px;
+    max-width: 100%;
+    /*max-width: 600px;*/
     min-width: 250px;
     display: none;
     z-index: 100000;
@@ -798,3 +799,23 @@ div.wptf_notice_board p.no-comments {
     margin-bottom: 2px;
 }
 /***Nes CSS 3.8 End****/
+
+/*CSS Style for Attribute Start*/
+.wptf_each_attribute_wrapper {
+    display: block;
+    min-width: 230px;
+    margin-bottom: 2px;
+}
+
+.wptf_each_attribute_wrapper>* {
+    display: inline;
+}
+
+.wptf_each_attribute_wrapper>label {
+    background: #dddddd78;
+    display: inline-block;
+    padding: 2px 7px 2px 6px;
+    margin-right: 3px;
+    min-width: 53px;
+}
+/*CSS Style for Attribute End*/

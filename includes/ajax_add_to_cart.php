@@ -47,32 +47,33 @@ function wptf_ajax_table_row_load(){
      */
     $args['paged']   = $pageNumber;
     
-    $wptf_table_column_keywords  = $targetTableArgs['wptf_table_column_keywords'];
-    $wptf_product_short          = $args['order'];//$targetTableArgs['wptf_product_short'];
+    $table_column_keywords  = $targetTableArgs['wptf_table_column_keywords'];
+    $sort                       = $args['order'];//$targetTableArgs['wptf_product_short'];
     $wptf_permitted_td           = $targetTableArgs['wptf_permitted_td'];
-    $wptf_add_to_cart_text       = $targetTableArgs['wptf_add_to_cart_text'];
+    $add_to_cart_text           = $targetTableArgs['wptf_add_to_cart_text'];
     
     $texonomy_key               = $targetTableArgs['texonomy_key'];
     $customfield_key            = $targetTableArgs['customfield_key'];
     $filter_keywords            = $targetTableArgs['filter_key'];
-    $wptf_filter_box             = $targetTableArgs['filter_box'];
-    $wptf_description_length     = $targetTableArgs['description_length'];
-    $wptf_ajax_action            = $targetTableArgs['ajax_action'];
+    $filter_box                 = $targetTableArgs['filter_box'];
+    //$wptf_description_length   = $targetTableArgs['description_length'];
+    $description_type           = $targetTableArgs['description_type'];
+    $ajax_action                = $targetTableArgs['ajax_action'];
     
     
     $table_row_generator_array = array(
         'args'                      => $args,
-        'wptf_table_column_keywords' => $wptf_table_column_keywords,
-        'wptf_product_short'         => $wptf_product_short,
+        'wptf_table_column_keywords' => $table_column_keywords,
+        'wptf_product_short'         => $sort,
         'wptf_permitted_td'          => $wptf_permitted_td,
-        'wptf_add_to_cart_text'      => $wptf_add_to_cart_text,
+        'wptf_add_to_cart_text'      => $add_to_cart_text,
         'temp_number'               => $temp_number,
         'texonomy_key'              => $texonomy_key,
         'customfield_key'           => $customfield_key,
         'filter_key'                => $filter_keywords,
-        'filter_box'                => $wptf_filter_box,
-        'description_length'        => $wptf_description_length,
-        'ajax_action'               => $wptf_ajax_action,
+        'filter_box'                => $filter_box,
+        'description_type'          => $description_type,
+        'ajax_action'               => $ajax_action,
     );
     //var_dump($table_row_generator_array);
     echo wptf_table_row_generator( $table_row_generator_array );
@@ -149,6 +150,24 @@ function wptf_fragment_refresh(){
 }
 add_action('wp_ajax_wptf_fragment_refresh', 'wptf_fragment_refresh');
 add_action('wp_ajax_nopriv_wptf_fragment_refresh', 'wptf_fragment_refresh');
+
+/**
+ * Getting Image URL and with info for variation images
+ * 
+ * @Since 3.7
+ */
+function wptf_variation_image_load(){
+    $variation_id = isset( $_POST['variation_id'] ) ? $_POST['variation_id'] : false;
+    if( $variation_id ){
+        $img_src = wp_get_attachment_image_src( get_post_thumbnail_id( $variation_id ), 'full', false );   
+        echo $img_src[0] . ' ' . $img_src[1];//wp_json_encode($img_src);[]
+    }
+
+    die();
+}
+add_action('wp_ajax_wptf_variation_image_load', 'wptf_variation_image_load');
+add_action('wp_ajax_nopriv_wptf_variation_image_load', 'wptf_variation_image_load');
+
 
 /**
  * To use in Action Hook for Ajax
@@ -422,7 +441,7 @@ function wptf_get_cart_count(){
     $cartInfo = array(
         'cart_count'    =>  $woocommerce->cart->cart_contents_count,
         'cart_totals'    =>  WC()->cart->get_totals(),
-        'provider'      =>  'WOO_Product_table',
+        'provider'      =>  'WPTF_Product_table',
     );
     */
     echo $woocommerce->cart->cart_contents_count;

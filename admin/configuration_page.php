@@ -26,13 +26,12 @@ function wptf_configuration_page(){
     }else if( isset( $_POST['data'] ) && isset( $_POST['configure_submit'] ) ){
         //configure_submit
         $value = ( is_array( $_POST['data'] ) ? $_POST['data'] : false );
-        
          //Update Maintenace for Free Version, So that always keep default value
         //since 1.4 (04-12-18)
         $default = get_option('wptf_configure_options');
         $value['thumbs_image_size'] = $default['thumbs_image_size'];
         $value['all_selected_direct_checkout'] = $default['all_selected_direct_checkout'];
-        $value['all_selected_direct_checkout'] = $default['all_selected_direct_checkout'];
+        $value['product_direct_checkout'] = $default['product_direct_checkout'];
         $value['instant_search_filter'] = $default['instant_search_filter'];
         $value['instant_search_text'] = $default['instant_search_text'];
         $value['disable_cat_tag_link'] = $default['disable_cat_tag_link'];
@@ -68,21 +67,21 @@ function wptf_configuration_page(){
         $value['yith_add_to_quote_text'] = $default['yith_add_to_quote_text'];
         $value['yith_add_to_quote_adding'] = $default['yith_add_to_quote_adding'];
         $value['yith_add_to_quote_added'] = $default['yith_add_to_quote_added'];
+        $value['filter_reset_button'] = $default['filter_reset_button'];
         
         
         $value['table_out_of_stock'] = $default['table_out_of_stock'];
         $value['out_of_stock_message'] = $default['out_of_stock_message'];
         $value['sorry_out_of_stock'] = $default['sorry_out_of_stock'];
         $value['popup_notice'] = $default['popup_notice'];
-        
         update_option( 'wptf_configure_options', $value);
     }
     $current_config_value = get_option('wptf_configure_options');
 
     //var_dump($current_config_value);
     ?>
-    <div class="wrap wptf_wrap wptf_configure_page">
-        <h2 class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span> <a href="<?php echo admin_url('admin.php?page=wpt-shop'); ?>" style="font-size: 15px;">Go to <b>Shortcode Generator Page</b></a></h2>
+<div class="wrap wptf_wrap wptf_configure_page">
+        <h2 class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span> <a href="<?php echo admin_url('edit.php?post_type=wpt_product_table'); ?>" style="font-size: 15px;">Go to <b>All Shortcode Page</b></a></h2>
         <hr>
         <h1>Table Configuration</h1>
         <div id="wptf_configuration_form" class="wptf_leftside">
@@ -574,24 +573,8 @@ function wptf_configuration_page(){
         </div>
         <!-- Right Side start here -->
         <?php include __DIR__ . '/includes/right_side.php'; ?> 
-    </div>  
-<script>
-/* 
- * Only for Disabled options
- * @since 1.0.0
- */
+    </div>
 
-
-    (function($) {
-        $(document).ready(function() {
-            jQuery('.only_for_premium th label.wptf_label').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
-            jQuery('.wptf_disable_column label.wptf_label').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
-
-
-        });
-    })(jQuery);
-
-</script>
     <style>
         .tab-content{display: none;}
         .tab-content.tab-content-active{display: block;}
@@ -611,7 +594,6 @@ function wptf_configuration_page(){
         ul#wptf_column_sortable li>span.handle{
             background-image: url('<?php echo WPTF_BASE_URL . 'images/move.png'; ?>');
         }
-
     </style>
     <?php
 }

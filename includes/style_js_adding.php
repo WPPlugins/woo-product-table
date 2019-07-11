@@ -6,15 +6,15 @@
  */
 function wptf_style_js_adding(){
     //Custom CSS Style for Woo Product Table's Table (Universal-for all table) and (template-for defien-table)
-    wp_enqueue_style( 'wptf-universal', WPT_Product_Table::getPath('BASE_URL') . 'css/universal.css', __FILE__, WPT_Product_Table::getVersion() );
-    wp_enqueue_style( 'wptf-template-table', WPT_Product_Table::getPath('BASE_URL') . 'css/template.css', __FILE__, WPT_Product_Table::getVersion() );
+    wp_enqueue_style( 'wpt-universal', WPT_Product_Table::getPath('BASE_URL') . 'css/universal.css', __FILE__, WPT_Product_Table::getVersion() );
+    wp_enqueue_style( 'wpt-template-table', WPT_Product_Table::getPath('BASE_URL') . 'css/template.css', __FILE__, WPT_Product_Table::getVersion() );
     
     
     //jQuery file including. jQuery is a already registerd to WordPress
     wp_enqueue_script('jquery');
     
     ///custom JavaScript for Woo Product Table pro plugin
-    wp_enqueue_script( 'wptf-custom-js', WPT_Product_Table::getPath('BASE_URL') . 'js/custom.js', __FILE__, WPT_Product_Table::getVersion(), true );
+    wp_enqueue_script( 'wpt-custom-js', WPT_Product_Table::getPath('BASE_URL') . 'js/custom.js', __FILE__, WPT_Product_Table::getVersion(), true );
     
     
     /**

@@ -272,116 +272,139 @@ select.wptf_fullwidth{
     min-width: 100px;
 }
 
-/*added for disbling the column*/
+/*New style for Product Table Post Type : started at 4.1.1*/
+p.wptf_warning_message{
+    background: #f5e56f;
+    padding: 12px;
+    color: #000;
+    font-size: 30px;
+    border: 1px solid #d00;
+}
 
-/*New CSS in Version 1.3*/
-.wptf_disable_column,.only_for_premium{
+input.wptf_meta_box_shortcode {
+    font-size: 20px;
+    color: black;
+    min-width: 80%;
+}
+.wptf_copy_button_metabox{
+    font-size: 17px !important;
+    padding: inherit !important;
+    display: inline !important;
+}
+
+.tab-content{display: none;}
+.tab-content.tab-content-active{display: block;}
+.wptf_shortcode_gen_panel{
+    width: 100%;
+}
+.break_space_large{display: block;visibility: hidden;height: 25px;background: transparent;}
+.break_space,.break_space_medium{display: block;visibility: hidden;height: 15px;background: transparent;}
+.break_space_small{display: block;visibility: hidden;height: 5px;background: transparent;}
+@media only screen and (max-width: 800px){
+    .wptf_shortcode_gen_panel{width: 100%;}
+}
+body.post-type-wptf_product_table div#message p>a{display: none !important;}
+body.post-type-wptf_product_table .readonly{cursor: not-allowed;}
+input#wptf_column_hide_unhide {
+    background: #e9faff;
+    padding: 4px !important;
+    height: 25px !important;
+    width: 25px !important;
+    border: 1px solid #0e435d;
+    margin: 0 10px !important;
+}
+
+/*for Textnomy/Custom Field Adding Button*/
+.tax_cf_handle_wrapper {
+    background: #ecf4ff;
+    padding: 2px 11px;
+    display: block;
+    box-sizing: border-box;
+    border: 1px solid #bdcde2;
+}
+
+p.tax_cf_message {
+    color: #e62786;
+    font-size: 19px;
+    margin: 3px 0 1px 0;
+    font-weight: 300;
+    background: #e8ddff;
+    display: block;
+    padding: 0 5px;
+}
+
+div#tax_cf_manager {display: block;clear: both;padding-bottom: 10px;}
+
+.tax_cf_manager_column {
+    width: 31%;
+    display: inline-block;
+    height: 40px;
+    min-width: 281px;
+    margin-top: 7px;
+}
+
+.tax_cf_manager_column label {
+    font-weight: bold;
+    display: block;
+}
+
+.tax_cf_manager_column.tax_cf_manager_choose_column {}
+
+.tax_cf_manager_column select,.tax_cf_manager_column input {
+    width: 100% !important;
+}
+
+.tax_cf_manager_column.tax_cf_manager_choose_column {
+    width: 20% !important;
+}
+a#tax_cf_adding_button {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 3px 10px;
+    height: 37px !important;
+    font-size: 17px;
+    text-transform: uppercase;
+    background: #02a5f3;
+    box-shadow: 1px 2px 3px #006799;
+    border: 1px solid #32373c96;
+}
+a#tax_cf_adding_button:hover {
+    background: #04a8f7;
+    box-shadow: 1px 2px 3px #003c58;
+    border: 1px solid #158aff96;
+}
+p.tax_cf_suggesstion {
+    margin: 2px 0 -12px 0;
+}
+
+/*css for disabled options*/
+.wptf_disable_column, .wptf_disable_column *, .only_for_premium, .only_for_premium * {
+    cursor: not-allowed;
+}
+.wptf_disable_column, .only_for_premium {
     background: #ddd;
     padding: 10px;
     opacity: 0.5;
-}
-.wptf_disable_column,.wptf_disable_column *,.only_for_premium,.only_for_premium *{
     cursor: not-allowed;
 }
-li.wptf_free_sortable_peritem.deactive_in_free,li.wptf_free_sortable_peritem.deactive_in_free * {
-    color: #ff0000b3 !important;
-    cursor: not-allowed;
-}
-
-li.wptf_free_sortable_peritem.deactive_in_free {
-    border: 1px solid #dd00005e;
+li.wptf_sortable_peritem.only_premium_item{
     
 }
-/*added style for feature page*/
-.wptf_feature_heading h1 {
-    text-align: center;
-    color: #1c1748;
-    font-size: 4em;
-    margin-bottom: 65px;
+li.wptf_sortable_peritem.only_premium_item, li.wptf_sortable_peritem.only_premium_item * {
+    background: #e88c8c26;
+    color: #000000;
+    opacity: .8 !important;
 }
-
-
-.wptf_single_feature {
-        width: 44%;
-        float: left;
-        margin: 0px 1.5%;
+ul#wptf_column_sortable li.wptf_sortable_peritem.only_premium_item>span.handle.checkbox_handle>input.enabled, ul#wptf_keyword_hide_mobile li.wptf_sortable_peritem.only_premium_item>span.handle.checkbox_handle>input.enabled{
+    background: #9c9c9c;
 }
-
-.wptf_single_feature p {
-        color: #555;
-        font-size: 19px;
-        line-height: 24px;
-        padding-left: 15px;
+li.wptf_sortable_peritem.only_premium_item small{
+    color: #d00;
+    font-weight: bold;
+    display: inline-block;
+    position: absolute;
+    bottom: -2px;
+    right: 5px;
+    background: aliceblue;
 }
-
-.wptf_single_feature h3 {
-        font-size: 22px;
-        color: #646464;
-        margin: 3px;
-}
-
-.wptf_features {
-        width: 100%;
-}
-.wptf_single_feature {
-background: white;
-padding: 5px;
-height: 200px;
-margin-bottom: 10px;
-box-shadow: -4px 4px 6px 0px #00000047;
-}
-
-.wptf_single_feature h3 {
-color: #2b3fa2;
-background: #dddddd4d;
-display: block;
-padding: 10px;
-}
-
-.linking_to_plugin a {
-    background: #40bde2;
-    text-decoration: none;
-    color: white;
-    padding: 10px 15px;
-    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif;
-    font-size: 2em;
-    border-radius: 8px;
-    margin-right: 10px;
-    margin-top: 10px;
-}
-
-.linking_to_plugin {
-    display: block;
-    box-sizing: border-box;
-    margin-top: 30px;
-    text-align: center;
-}
-.linking_to_plugin a:hover {
-    background: #186177;
-}
-.pro_data img {
-    width: 100%;
-    height: auto;
-}
-
-.pro_data .linking_to_plugin a {
-    padding: 5px;
-    font-size: 1.3em;
-    margin-right: 1px;
-}
-
-.pro_data .linking_to_plugin {
-    display: block;
-    margin-bottom: 13px;
-    margin-top: 15px;
-}
-/*For small device*/
-@media only screen and (max-width: 600px){
-        .wptf_single_feature {
-                width: 100%;
-                float: left;
-        }
-}
-.wptf_feature_heading *,.wptf_features *{
-   font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif; 
-}
+#menu-posts-wpt_product_table strong{font-weight: bold !important;color: #0aff0a !important;}

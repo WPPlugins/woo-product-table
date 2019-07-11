@@ -6,6 +6,16 @@
 
 (function($) {
     $(document).ready(function() {
+        
+        /**
+         * Checking wptf_pro_table_body class available in body tag
+         * 
+         * @since 4.3 we have added this condition. 
+         */
+        if(!$('div.wptf_product_table_wrapper table').hasClass('wptf_product_table')){ //div wpt_product_table_wrapper 
+            return false; 
+        }         
+        
         var ajax_url,ajax_url_additional = '/wp-admin/admin-ajax.php';
 
         if ( typeof woocommerce_params === 'undefined' ){
@@ -92,10 +102,7 @@
          */
         function WPTF_MiniCart(){
             var minicart_type = $('div.tables_cart_message_box').attr('data-type');
-            if(typeof minicart_type === 'undefined'){
-                return false;
-            }
-            
+                        
             $.ajax({
                 type: 'POST',
                 url: ajax_url,
@@ -177,16 +184,66 @@
         if(config_json.thumbs_lightbox === '1' || config_json.thumbs_lightbox === 1){
             $('body').on('click', '.wptf_product_table_wrapper .wptf_thumbnails img', function() {
             //$('.wptf_product_table_wrapper .wptf_thumbnails img').click(function() {
-                var image_source, image_array_count, final_image_url, product_title;
-                image_source = $(this).attr('srcset');
-                image_source = image_source.split(' ');
-
-                image_array_count = image_source.length - 2;
-                final_image_url = image_source[image_array_count];
-                product_title = $(this).closest('tr').data('title');
-                //console.log(product_title);
-                var html = '<div id="wptf_thumbs_popup" class="wptf_thumbs_popup"><div class="wptf_popup_image_wrapper"><span title="Close" id="wptf_popup_close">&times;</span><h2 class="wptf_wrapper_title">' + product_title + '</h2><div class="wptf_thums_inside">';
+                var thisImg = $(this);
+                var image_width, final_image_url, variation_id,imgSize;
+                //For vatiation management
+                variation_id = $(this).attr('data-variation_id');
+                
+                
+                
+                if('undefined' !== typeof variation_id){
+                    $.ajax({
+                        type: 'POST',
+                        url: ajax_url,
+                        data: {
+                            action: 'wptf_variation_image_load',
+                            variation_id: variation_id,
+                        },
+                        success: function(result){
+                            imgSize = result.split(" ");
+                            final_image_url = imgSize[0];
+                            image_width = imgSize[1];
+                            IMG_Generator(thisImg,final_image_url, image_width);
+                        }
+                    });
+                    
+                }else{
+                    image_width = $(this).parent().data('width');
+                    final_image_url = $(this).parent().data('url');
+                    IMG_Generator(thisImg,final_image_url, image_width);
+                }
+                
+                
+            });
+            
+            /**
+             * Variation Wise Image Generator
+             * Added at 4.0.20
+             * 
+             * @param {type} thisImg Getting Current Image Event
+             * @param {type} final_image_url 
+             * @param {type} image_width
+             * @returns {undefined}
+             */
+            function IMG_Generator(thisImg,final_image_url, image_width){
+                
+                var image_height, product_title,placeholder_image,wrapper_style;
+                
+                image_height = 'auto';//$(this).parent().data('height')+30;
+                
+                if('undefined' === typeof final_image_url){
+                    placeholder_image = $(thisImg).attr('src');
+                    console.log("No Thumbnail Image founded");
+                    final_image_url = placeholder_image;//Set final image size to place holder image when not found
+                    wrapper_style = '';//Default blank value for style of wrapper, when not found any image
+                }else{
+                    //Setting style of height width
+                    wrapper_style = "style='width: " + image_width + "px; height:" + image_height + "px'";
+                }
+                product_title = $(thisImg).closest('tr').data('title');
+                var html = '<div id="wptf_thumbs_popup" class="wptf_thumbs_popup"><div class="wptf_popup_image_wrapper" ' + wrapper_style + '><span title="Close" id="wptf_popup_close">&times;</span><h2 class="wptf_wrapper_title">' + product_title + '</h2><div class="wptf_thums_inside">';
                 html += '<img class="wptf_popup_image" src="' + final_image_url + '">';
+                
                 html += '</div></div></div>';
                 if ($('body').append(html)) {
                     var PopUp = $('.wptf_thumbs_popup, #wptf_thumbs_popup');
@@ -199,7 +256,7 @@
                     */
                     Wrapper.fadeIn();
                 }
-            });
+            }
             
             
 
@@ -234,7 +291,11 @@
             var product_id = $(this).data('product_id');
             
             var temp_number = $(this).closest('.wptf_variation_' + product_id).data('temp_number');
-            
+            var qtyElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' input.input-text.qty.text');
+            var min_quantity = qtyElement.attr('min');//.val();
+            if(min_quantity === '0' || typeof min_quantity === 'undefined'){
+                min_quantity = 1;
+            }
             //For Direct Checkout page and Quick Button Features
             var checkoutURL = $('#table_id_' + temp_number).data('checkout_url');
 
@@ -289,6 +350,7 @@
                     thisButton.removeClass('disabled');
                     thisButton.removeClass('loading');
                     thisButton.addClass('added');
+                    qtyElement.val(min_quantity);
                     thisButton.html(added_to_cart_text);
                     if(config_json.popup_notice === '1'){
                         WPTF_NoticeBoard();//Gettince Notice
@@ -351,6 +413,19 @@
             //var targetPriceSelectorTd = $('#table_id_' + temp_number + ' #price_value_id_' + product_id);
 
             var targetThumbs = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' td.wptf_thumbnails img');
+            
+            var targetThumbsTd = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' td.wptf_thumbnails'); //Added at 4.0.21
+            
+            var htmlStored = targetThumbsTd.attr('data-html_stored');
+            var targetThumbsText;
+            if(htmlStored !== 'added'){
+               
+               targetThumbsText = targetThumbsTd.html(); //Added at 4.0.21 
+               targetThumbsTd.attr('data-html',targetThumbsText);
+            }
+            targetThumbsTd.attr('data-html_stored','added');
+            var targetThumbsHTML = targetThumbsTd.attr('data-html');
+            
             var variations_data = $(this).closest(target_class).data('product_variations');
             var messageSelector = $(this).children('div.wptf_message');
             var addToCartSelector = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' a.wptf_variation_product.single_add_to_cart_button');
@@ -580,9 +655,9 @@
                 setValueToTargetTD_IfAvailable('width', targetAttributeObject.dimensions.width);
                 
                 
-                //SEt Width height Live
-                //console.log(targetAttributeObject);
-
+                
+                //Set Variation ID at Thumbs's td   //Added at 4.0.20
+                targetThumbs.attr('data-variation_id', targetAttributeObject.variation_id);
 
             } else {
                 addToCartSelector.attr('data-variation', false);
@@ -623,8 +698,13 @@
                 getValueFromOldTD('length', 'length');
                 getValueFromOldTD('width', 'width');
                 getValueFromOldTD('height', 'height');
+                
+                //Return to Previous HTML Image
+                targetThumbsTd.html(targetThumbsHTML);
+                
+                //Unset variation ID data //Added at 4.0.20
+                targetThumbs.removeAttr('data-variation_id');
             }
-
             //Set HTML Message to define div/box
             messageSelector.html(wptMessageText);
 
@@ -697,8 +777,17 @@
             //Getting Data from all selected checkbox
             var products_data = {};
             var itemAmount = 0;
+            
             $('#table_id_' + temp_number + ' input.enabled.wptf_tabel_checkbox.wptf_td_checkbox:checked').each(function() {
                 var product_id = $(this).data('product_id');
+                
+                //added at 4
+                var qtyElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' input.input-text.qty.text');
+                var min_quantity = qtyElement.attr('min');
+                if(min_quantity === '0' || typeof min_quantity === 'undefined'){
+                    min_quantity = 1;
+                }
+                
                 var currentAddToCartSelector = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wptf_action a.wptf_woo_add_cart_button');
                 var currentCustomMessage = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wptf_Message input.message').val();
                 var currentVariaionId = currentAddToCartSelector.data('variation_id');
@@ -750,6 +839,19 @@
                         currentAllSelectedButtonSelector.removeClass('loading');
                     }
                      //$( document.body ).trigger( 'added_to_cart', [ response.fragments, response.cart_hash, $(this) ] );
+                    //Added at v4.0.11
+                    $('#table_id_' + temp_number + ' input.enabled.wptf_tabel_checkbox.wptf_td_checkbox:checked').each(function() {
+                        var product_id = $(this).data('product_id');
+                        var qtyElement,min_quantity;
+                        qtyElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' input.input-text.qty.text');
+                        min_quantity = qtyElement.attr('min');
+                        if(min_quantity === '0' || typeof min_quantity === 'undefined'){
+                            min_quantity = 1;
+                        }
+                        qtyElement.val(min_quantity);//Added at v4
+                    });
+                    uncheckAllCheck(temp_number);
+                    
                 },
                 error: function() {
                     alert('Failed');
@@ -799,6 +901,7 @@
                 },
             });
         }
+        
         
         
         
@@ -1079,6 +1182,7 @@
         //ywraq_frontend
         $('body').on('click','a.yith_add_to_quote_request.enabled',function(e){
             e.preventDefault();
+            var thisButton = $(this); //New added at 4.0.19 
             if ( typeof ywraq_frontend === 'undefined' ){
                 alert("Quote Request plugin is not installed.");
                 return false;
@@ -1161,8 +1265,8 @@
                     $('.' + selector).html(msg.text);
                     $('.' + selector).after( '<div class="yith_ywraq_add_item_response">' + response.message + '</div>');
                 }
-                
-                
+
+                thisButton.parent().show();  //New added at 4.0.19 
             }
         });
         });
@@ -1183,8 +1287,8 @@
             var target_table_wrapper_id = '#table_id_' + temp_number;
             
             console.log(target_class);
-            //for check box collumn //wptf_thumbnails
-            if(target_class !== '.wptf_thumbnails' && target_class !== '.wptf_quick' && target_class !== '.wptf_Message' && target_class !== '.wptf_serial_number' && target_class !== '.wptf_quoterequest' && target_class !== '.wptf_check' && target_class !== '.wptf_quantity' && target_class !== '.wptf_action'){
+            //for check box collumn //wptf_thumbnails //wptf_product_id
+            if(target_class !== '.wptf_product_id' && target_class !== '.wptf_thumbnails' && target_class !== '.wptf_quick' && target_class !== '.wptf_Message' && target_class !== '.wptf_serial_number' && target_class !== '.wptf_quoterequest' && target_class !== '.wptf_check' && target_class !== '.wptf_quantity' && target_class !== '.wptf_action'){
             //if(!$.inArray(target_class,inactivated_column)){
                 
                 $(target_table_wrapper_id + ' .' +class_for_sorted).removeClass(class_for_sorted);

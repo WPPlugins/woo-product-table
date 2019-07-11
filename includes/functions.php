@@ -1,5 +1,59 @@
 <?php
 
+/**
+ * Generate Product's Attribute
+ * 
+ * @global type $product Default global product variable, it will only work inside loop
+ * @param type $attributes Array
+ * @return string 
+ */
+function wptf_additions_data_attribute( $attributes = false ){
+    global $product;
+    $html = false;
+    if( $attributes && is_array( $attributes ) && count( $attributes ) > 0 ){
+        foreach ( $attributes as $attribute ) :
+        $html .= "<div class='wptf_each_attribute_wrapper'>";
+            $html .= "<label>" . wc_attribute_label( $attribute->get_name() ) . "</label>";
+            
+            $values = array();
+
+            if ( $attribute->is_taxonomy() ) {
+                    $attribute_taxonomy = $attribute->get_taxonomy_object();
+                    $attribute_values = wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'all' ) );
+
+                    foreach ( $attribute_values as $attribute_value ) {
+                            $value_name = esc_html( $attribute_value->name );
+
+                            if ( $attribute_taxonomy->attribute_public ) {
+                                    $values[] = '<a href="' . esc_url( get_term_link( $attribute_value->term_id, $attribute->get_name() ) ) . '" rel="tag">' . $value_name . '</a>';
+                            } else {
+                                    $values[] = $value_name;
+                            }
+                    }
+            } else {
+                    $values = $attribute->get_options();
+
+                    foreach ( $values as &$value ) {
+                            $value = make_clickable( esc_html( $value ) );
+                    }
+            }
+
+	$html .= apply_filters( 'woocommerce_attribute', wpautop( wptexturize( implode( ', ', $values ) ) ), $attribute, $values );
+            
+        $html .= '</div>';
+        endforeach;
+    }
+    return $html;
+}
+
+/**
+ * Checking Value for Select option tag
+ * Used in shortcode.php file actually
+ * 
+ * @param type $got_value
+ * @param type $this_value
+ * @return type String
+ */
 function wptf_check_sortOrder($got_value = false, $this_value = 'nothing'){
     return $got_value == $this_value ? 'selected' : ''; 
 }
@@ -114,18 +168,18 @@ function wptf_explode_string_to_array($string,$default_array = false) {
 /**
  * Generate each row data for product table. This function will only use for once place.
  * I mean: in shortcode.php file normally.
- * But if anybody want to use any others where, you have to know about $wptf_table_column_keywords and $wptf_each_row
+ * But if anybody want to use any others where, you have to know about $table_column_keywords and $wptf_each_row
  * both should be Array, Although I didn't used condition for $wptf_each_row Array to this function. 
  * So used: based on your own risk.
  * 
- * @param Array $wptf_table_column_keywords
+ * @param Array $table_column_keywords
  * @param Array $wptf_each_row
  * @return String_Variable
  */
-function wptf_generate_each_row_data($wptf_table_column_keywords = false, $wptf_each_row = false) {
+function wptf_generate_each_row_data($table_column_keywords = false, $wptf_each_row = false) {
     $final_row_data = false;
-    if (is_array($wptf_table_column_keywords) && count($wptf_table_column_keywords) > 0) {
-        foreach ($wptf_table_column_keywords as $each_keyword) {
+    if (is_array($table_column_keywords) && count($table_column_keywords) > 0) {
+        foreach ($table_column_keywords as $each_keyword) {
             $final_row_data .= ( isset($wptf_each_row[$each_keyword]) ? $wptf_each_row[$each_keyword] : false );
         }
     }
@@ -137,14 +191,14 @@ function wptf_generate_each_row_data($wptf_table_column_keywords = false, $wptf_
  * 
  * @since 1.0.4
  * @date 27/04/2018
- * @param Array $wptf_table_column_keywords
+ * @param Array $table_column_keywords
  * @return Array/False
  */
-function wptf_define_permitted_td_array( $wptf_table_column_keywords = false ){
+function wptf_define_permitted_td_array( $table_column_keywords = false ){
     
     $wptf_permitted_td = false;
-    if( $wptf_table_column_keywords && is_array( $wptf_table_column_keywords ) && count($wptf_table_column_keywords) > 0 ){
-        foreach($wptf_table_column_keywords as $each_keyword){
+    if( $table_column_keywords && is_array( $table_column_keywords ) && count($table_column_keywords) > 0 ){
+        foreach($table_column_keywords as $each_keyword){
             $wptf_permitted_td[$each_keyword] = true;
         }
     }

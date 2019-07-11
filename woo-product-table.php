@@ -1,19 +1,20 @@
 <?php
 /**
- * Plugin Name: WOO Product Table
+ * Plugin Name: WooCommerce Product Table - Super Fast
  * Plugin URI: https://codecanyon.net/item/woo-product-table-pro/20676867
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
- * Author: Saiful Islam
- * Author URI: https://profiles.wordpress.org/codersaiful
+ * Author: CodeAstrology
+ * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 1.4
+ * Version: 1.5
  * Requires at least:    4.0.0
- * Tested up to:         5.0.0
+ * Tested up to:         5.1
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.5.2
+ * WC tested up to: 	 3.5.6
  * 
  * Text Domain: wptf_pro
+ * Domain Path: /languages/
  */
 
 // don't load directly
@@ -36,7 +37,7 @@ define( "WPTF_BASE_DIR", str_replace( '\\', '/', wptf_dir_base ) );
  * 
  * @since 1.0.0 -5
  */
-$shortCodeText = 'WPT_SHOP';
+$shortCodeText = 'Product_Table';
 //$wptf_ajax_permission_for_plugin = false;  //Has removed.
 /**
 * Including Plugin file for security
@@ -45,12 +46,13 @@ $shortCodeText = 'WPT_SHOP';
 * @since 1.0.0
 */
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-$WOO_Table = WPT_Product_Table::getInstance();
+$WPTF_Table = WPT_Product_Table::getInstance();
 
 /**
  * @since 1.7
  */
 WPT_Product_Table::$columns_array =  array(
+    'product_id'    => 'ID',
     'serial_number' => 'SL',
     'thumbnails'    => 'Thumbnails',
     'product_title' => 'Product Title',
@@ -72,7 +74,8 @@ WPT_Product_Table::$columns_array =  array(
     'quick'         => 'Quick View',
     'date'          =>  'Date', //Added at 3.7 
     'modified_date' =>  'Modified Date', //Added at 3.7 
-    'attribute' =>  'Attributes', //Added at 3.9.1 
+    'attribute' =>  'Attributes', //Added at 3.9.1 Firrst time,, we use it for Variation, Now will use Real Attribute Updated at V4.0.14
+    'variations' =>  'Variations', //Added at 3.9.1 changed as real variations at V4.0.14
     'action'        => 'Action',
     'check'         => 'Check',
     'quoterequest'  => 'Quote Request', //Added at 2.6
@@ -82,6 +85,7 @@ WPT_Product_Table::$columns_array =  array(
  * @since 1.7
  */
 WPT_Product_Table::$colums_disable_array = array(
+    'product_id',
     'serial_number',
     'description',
     'tags',
@@ -91,22 +95,24 @@ WPT_Product_Table::$colums_disable_array = array(
     'height',
     'total',
     'quick',
+    'check',
     'date', //Added at 3.7 
     'modified_date', //Added at 3.7 
     'wishlist', //Added at 2.6
     'quoterequest', //Added at 2.6
-    'attribute', //Added at 2.6
+    'attribute', //Added at 3.9.1 Firrst time,, we use it for Variation, Now will use Real Attribute Updated at V4.0.14 
+    'variations', //Added at 3.9.1 changed as real variations at V4.0.14
     'Message', //Added at 1.9 date: 7.6.2018 d.m.y | To send custom Message to Client/Buyer
 );
 
 //Set Style Selection Options.
 WPT_Product_Table::$style_form_options = array(
     'default'       =>  'Default Style',
-    'blacky'       =>  'Beautifull Blacky',
-    'smart'       =>  'Smart Thin',
-    'none'             =>  'Select None',
+    'blacky'        =>  'Beautifull Blacky',
+    'smart'         =>  'Smart Thin',
+    'none'          =>  'Select None',
     'green'         =>  'Green Style',
-    'blue'         =>  'Blue Style',
+    'blue'          =>  'Blue Style',
     //'business'      =>  'Classical Business' //Deleted at 3.4 and replace with default template
 );
 /**
@@ -276,61 +282,79 @@ class WPT_Product_Table{
    
    
    public function __construct() {
+            $dir = dirname( __FILE__ ); //dirname( __FILE__ )
 
-       $dir = dirname( __FILE__ ); //dirname( __FILE__ )
-       
-       /**
-        * See $path_args for Set Path and set Constant
-        * 
-        * @since 1.0.0
-        */
-       $path_args = array(
-           'PLUGIN_BASE_FOLDER' =>  plugin_basename( $dir ),
-           'PLUGIN_BASE_FILE' =>  plugin_basename( __FILE__ ),
-           'BASE_URL' =>  WP_PLUGIN_URL. '/'. plugin_basename( $dir ) . '/',
-           'BASE_DIR' =>  str_replace( '\\', '/', $dir . '/' ),
-       );
-       /**
-        * Set Path Full with Constant as Array
-        * 
-        * @since 1.0.0
-        */
-       $this->setPath($path_args);
-       
-       /**
-        * Set Constant
-        * 
-        * @since 1.0.0
-        */
-       $this->setConstant($path_args);
-       
-       //Load File
-       if( is_admin() ){
-        require_once $this->path('BASE_DIR','admin/plugin_setting_link.php');
-        require_once $this->path('BASE_DIR','admin/menu.php');
-        require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
-        require_once $this->path('BASE_DIR','admin/forms_admin.php');
-        require_once $this->path('BASE_DIR','admin/configuration_page.php');
-        /**
-         * Currently Removed
-         * @since 1.7
-         */
-        //require_once $this->path('BASE_DIR','admin/ajax_table_preview.php');
-       }
-       
-       //Load these bellow file, Only woocommerce installed as well as Only for Front-End
-       if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-           require_once $this->path('BASE_DIR','includes/style_js_adding.php');
-           require_once $this->path('BASE_DIR','includes/functions.php');
-           require_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); //Added at V1.0.4 2/5/2018
-           require_once $this->path('BASE_DIR','includes/shortcode.php');
-           //require_once $this->path('BASE_DIR','includes/hide_on_mobile_css.php'); Removed at 1.0.4
-       }else{
-           require_once $this->path('BASE_DIR','includes/no_woocommerce.php');
-       }
+            /**
+             * See $path_args for Set Path and set Constant
+             * 
+             * @since 1.0.0
+             */
+            $path_args = array(
+                'PLUGIN_BASE_FOLDER' =>  plugin_basename( $dir ),
+                'PLUGIN_BASE_FILE' =>  plugin_basename( __FILE__ ),
+                'BASE_URL' =>  plugins_url() . '/'. plugin_basename( $dir ) . '/', //using plugins_url() instead of WP_PLUGIN_URL
+                'BASE_DIR' =>  str_replace( '\\', '/', $dir . '/' ),
+            );
+            /**
+             * Set Path Full with Constant as Array
+             * 
+             * @since 1.0.0
+             */
+            $this->setPath($path_args);
+
+            /**
+             * Set Constant
+             * 
+             * @since 1.0.0
+             */
+            $this->setConstant($path_args);
        
        
-        //WPT_Product_Table::$_instance;
+        if( !class_exists( 'WOO_Product_Table' ) ):
+
+            //Load File
+            if( is_admin() ){
+                 //wptf_product_table_post New added at 4.1 date: 19.01.2019 for making custom post type
+                 require_once $this->path('BASE_DIR','admin/wpt_product_table_post.php'); //New added at 4.1 date: 19.01.2019
+                 require_once $this->path('BASE_DIR','admin/post_metabox.php'); //New added at 4.1.1 date: 19.01.2019 for Metabox of our Product_Table post type
+
+                 require_once $this->path('BASE_DIR','admin/menu_plugin_setting_link.php'); //Two file merged to one
+                 //require_once $this->path('BASE_DIR','admin/plugin_setting_link.php');
+                 //require_once $this->path('BASE_DIR','admin/menu.php');
+                 require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
+                 require_once $this->path('BASE_DIR','admin/forms_admin.php'); //Temporary Hiding
+                 require_once $this->path('BASE_DIR','admin/fac_support_page.php');//New added at 4.1.25
+                 require_once $this->path('BASE_DIR','admin/configuration_page.php');
+
+
+                 /**
+                  * Currently Removed
+                  * @since 1.7
+                  */
+                 //require_once $this->path('BASE_DIR','admin/ajax_table_preview.php');
+            }
+
+            //Load these bellow file, Only woocommerce installed as well as Only for Front-End
+            if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+                require_once $this->path('BASE_DIR','includes/style_js_adding.php');
+                require_once $this->path('BASE_DIR','includes/functions.php');
+                require_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); //Added at V1.0.4 2/5/2018
+                require_once $this->path('BASE_DIR','includes/shortcode.php');
+                //require_once $this->path('BASE_DIR','includes/hide_on_mobile_css.php'); Removed at 1.0.4
+            }else{
+                require_once $this->path('BASE_DIR','includes/no_woocommerce.php');
+            }
+
+
+             //WPT_Product_Table::$_instance;
+        else:
+            if( is_admin() ){
+                 //wptf_product_table_post New added at 4.1 date: 19.01.2019 for making custom post type
+                require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
+                require_once $this->path('BASE_DIR','admin/menu_special_for_free.php'); //New added at 4.1 date: 19.01.2019
+
+            }
+        endif;
    }
    /**
     * Set Path
@@ -446,11 +470,10 @@ class WPT_Product_Table{
 
 }
 
-//   $WOO_Table = WPT_Product_Table::getInstance();
+//   $WPTF_Table = WPT_Product_Table::getInstance();
 
 /**
 * Plugin Install and Uninstall
 */
 register_activation_hook(__FILE__, array( 'WPT_Product_Table','install' ) );
 register_deactivation_hook( __FILE__, array( 'WPT_Product_Table','uninstall' ) );
-
