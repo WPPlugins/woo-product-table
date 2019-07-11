@@ -1,11 +1,11 @@
 <?php
 $meta_mobile =  get_post_meta( $post->ID, 'mobile', true );
 ?>
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label class="wptf_label" for="wptf_table_mobile_responsive"><?php esc_html_e( 'Mobile Responsive', 'wptf_pro' ); ?></label>
     <select name="mobile[mobile_responsive]" data-name='mobile_responsive' id="wptf_table_mobile_responsive" class="wptf_fullwidth wptf_data_filed_atts" >
         <option value="mobile_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'mobile_responsive' ? 'selected' : ''; ?>><?php esc_html_e( 'Default (Yes Responsive)', 'wptf_pro' ); ?></option>
-        <option value="no_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'no_responsive' ? 'selected' : 'selected'; ?>><?php esc_html_e( 'No Responsive', 'wptf_pro' ); ?></option>
+        <option value="no_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'no_responsive' ? 'selected' : ''; ?>><?php esc_html_e( 'No Responsive', 'wptf_pro' ); ?></option>
     </select>
     
 </div>

@@ -7,13 +7,13 @@ if( !$meta_column_array && empty( $meta_column_array ) ){
 }
 $deactivated_forFree = array(
     //'wishlist',
-    //'total',
+    'total',
     'Message',
     //'quick',
-    //'attribute',
-    //'variations',
+    'attribute',
+    'variations',
     'check',
-    'quoterequest',
+    //'quoterequest',
 );
 $meta_enable_column_array = get_post_meta( $post->ID, 'enabled_column_array', true );
 $column_settings = get_post_meta( $post->ID, 'column_settings', true ); 

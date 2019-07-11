@@ -7,13 +7,7 @@
         $('.wptf_wrap select,.wptf_shortcode_gen_panel select, select#wptf_product_ids,select#product_tag_ids').select2();
         
         //code for Sortable
-        $( "#wptf_column_sortable" ).sortable({
-            handle:'.handle',
-            stop: function(){
-                //alert("Table Column Move: only for Premium.");
-                //return false;
-            }
-        });
+        $( "#wptf_column_sortable" ).sortable({handle:'.handle'});
         $( "#wptf_column_sortable" ).disableSelection();
         
         $('.wptf_auto_select_n_copy').toggle(function() {
@@ -45,27 +39,26 @@
         }
         
         /**************Admin Panel's Setting Tab Start Here For Tab****************/
-        var selectLinkTabSelector = "body.post-type-wpt_product_table #wptf_configuration_form a.wpt_nav_tab";
-        var selectTabContentSelector = "body.post-type-wpt_product_table #wptf_configuration_form .wpt_tab_content";
+        var selectLinkTabSelector = "body.post-type-wpt_product_table .nav-tab-wrapper a.nav-tab";
+        var selectTabContentSelector = "body.post-type-wpt_product_table .tab-content";
         var selectLinkTab = $(selectLinkTabSelector);
         var selectTabContent = $(selectTabContentSelector);
         var tabName = window.location.hash.substr(1);
         if (tabName) {
             removingActiveClass();
-            $('body.post-type-wpt_product_table #wptf_configuration_form #' + tabName).addClass('tab-content-active');
-            $('body.post-type-wpt_product_table #wptf_configuration_form .nav-tab-wrapper a.wpt_nav_tab.wptf_nav_for_' + tabName).addClass('nav-tab-active');
+            $('body.post-type-wpt_product_table #' + tabName).addClass('tab-content-active');
+            $('body.post-type-wpt_product_table .nav-tab-wrapper a.wptf_nav_for_' + tabName).addClass('nav-tab-active');
             console.log(tabName);
         }
         
-        $('body.post-type-wpt_product_table').on('click',' #wptf_configuration_form a.wpt_nav_tab',function(e){
+        $('body.post-type-wpt_product_table').on('click','.nav-tab-wrapper a.nav-tab',function(e){
             var targetTabContent = $(this).data('tab');//getting data value from data-tab attribute
             window.location.hash = targetTabContent; //Set hash keywork in Address Bar 
+            e.preventDefault(); //Than prevent for click action of hash keyword
             removingActiveClass();
 
             $(this).addClass('nav-tab-active');
-            $('body.post-type-wpt_product_table  #wptf_configuration_form #' + targetTabContent).addClass('tab-content-active');
-            
-            e.preventDefault(); //Than prevent for click action of hash keyword
+            $('body.post-type-wpt_product_table #' + targetTabContent).addClass('tab-content-active');
         });
 
         /**
@@ -186,7 +179,16 @@
             }
         });
         
-        
+        $('body.post-type-wpt_product_table').on('change','select#wptf_table_mobile_responsive',function(){
+            var val = $(this).val();
+            var elementWrapper = $('#wptf_keyword_hide_mobile');
+            //alert(template);
+            if('mobile_responsive' === val){
+                elementWrapper.fadeIn('medium');
+            }else{
+                elementWrapper.fadeOut('medium');
+            }
+        });
         
         $('select#wptf_style_file_selection,select#wptf_table_mobile_responsive').trigger('change');
         

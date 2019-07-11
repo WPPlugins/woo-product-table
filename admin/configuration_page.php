@@ -74,19 +74,7 @@ function wptf_configuration_page(){
     <div class="wrap wptf_wrap wptf_configure_page">
         <h2 class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span></h2>
         <hr>
-        <!-- New Version's Warning. We will remove it from 5.00 | Start -->
-        <h3 style="color: #ffa600;font-weight: normal;padding: 0;margin: 0;"><span style="font-weight: bold;color: #d00;">[[ Warning for Old user ]]</span> Old shortcode System has been removed from V1.5. such: [Product_Table column_keywords='' column_title=''] or [WPT_SHOP]</h3>
-        <p style="padding: 0;margin: 0;">That's why, you have to create new shortcode: Dashboard->PRODUCT TABLE->Add new shortcode . Otherwise, you have to use old version. Old version plugin is available Main File folder.</p>
-        <h3 style="margin: 0">
-            <a target="_blank" href="https://codecanyon.net/item/woo-product-table-pro/20676867">Get The Pro Version</a> | 
-            <a target="_blank" href="https://codeastrology.com/woo-product-table-pro/">Pro Demo</a> | 
-            <a target="_blank" href="https://codeastrology.com/support/forums/forum/woo-product-table-pro-making-quick-order-table/">Forum</a> | 
-            <a target="_blank" href="https://codeastrology.com/support/">Get Support</a> |
-            <a target="_blank" href="http://doc.codeastrology.com/woo-product-table-pro/#intro">Documentation</a> | 
-            <a target="_blank" href="https://codeastrology.com/blog/">CodeAstrology Blog</a>
-
-        </h3>
-        <!-- New Version's Warning. We will remove it from 5.00 | End -->
+        <h3 style="color: #d00;">Old shortcode System has been removed. such: [Product_Table column_keywords='' column_title=''] or [WPT_SHOP]</h3>
         <hr>
         <h1><?php esc_html_e( 'Table Configuration', 'wptf_pro' );?></h1>
         <div id="wptf_configuration_form" class="wptf_leftside">

@@ -9,9 +9,9 @@
  * 
  * Version: 1.6
  * Requires at least:    4.0.0
- * Tested up to:         5.2
+ * Tested up to:         5.1.1
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.6.2
+ * WC tested up to: 	 3.5.7
  * 
  * Text Domain: wptf_pro
  * Domain Path: /languages/
@@ -138,7 +138,7 @@ WPT_Product_Table::$default = array(
     'thumbs_image_size'     =>  60,
     'thumbs_lightbox'       => '1',
     'popup_notice'          => '1',
-    'disable_product_link'  =>  '1',//0
+    'disable_product_link'  =>  '0',
     'disable_cat_tag_link'  =>  '0',
     'product_link_target'   =>  '_blank',
     'product_not_founded'   =>  __( 'Products Not founded!', 'wptf_pro' ),
