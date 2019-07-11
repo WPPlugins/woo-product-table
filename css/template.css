@@ -6,6 +6,52 @@ Green Template - green
 Blue Template - blue
 */
 
+/********************** Template: custom ************************************/
+.custom_table{
+	position: relative;
+	border-collapse: collapse;
+	width: 100%;
+	margin: 0 auto;
+	position: relative;
+}
+.custom_table thead{
+	border-bottom: 2px solid #36304a;
+}
+.custom_table thead .wptf_table_header_row th{
+	height: 50px;
+	color: #36304a;
+	background: #F8F8F8;
+}
+.custom_table td,
+.custom_table th {
+	padding: 10px;
+}
+.custom_table tbody tr td{
+	border: 1px solid #F6F6F6;
+}
+.custom_table .wptf_row td img{
+        height: auto;
+} 
+.custom_table tbody tr{
+	transition: all .5s;
+}
+
+.custom_table tbody tr:hover{
+	background: #f7faff;
+}
+.custom_table tbody tr a.button{
+	display: inline-block;
+    padding: 10px;
+    background: #36304a;
+    color: #fff;
+    font-size: 14px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+/*for hover of custom template*/
+table#wptf_table.wptf_product_table.custom_table thead>tr>th.this_column_sorted {
+    background-color: rgb(245, 245, 245);
+}
 
 
 /********************** Template: Default ************************************/
@@ -307,9 +353,7 @@ div.wptf_product_table_wrapper.smart_wrapper input[type=checkbox]+label {
     padding: 0 2px 0 0;
     margin-left: 0;
 }
-table.wptf_product_table.smart_table tr.wptf_row td.wptf_quantity div.quantity input.input-text.qty.text {
-    width: 33px !important;
-}
+
 table.wptf_product_table.smart_table thead tr {
     background: rgba(0, 0, 0, 0.02);
 }

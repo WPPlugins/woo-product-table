@@ -11,8 +11,8 @@ if ( ! function_exists('wptf_product_table_post') ) {
 function wptf_product_table_post() {
 
 	$labels = array(
-		'name'                  => _x( 'ALL SHORTCODES', 'Post Type General Name', 'wptf_pro' ),
-		'singular_name'         => _x( 'PRODUCT TABLE', 'Post Type Singular Name', 'wptf_pro' ),
+		'name'                  => _x( 'ALL SHORTCODES', 'ALL SHORTCODES', 'wptf_pro' ),
+		'singular_name'         => _x( 'PRODUCT TABLE', 'PRODUCT TABLE', 'wptf_pro' ),
 		'menu_name'             => __( 'PRODUCT TABLE', 'wptf_pro' ),
 		'name_admin_bar'        => __( 'Product Table', 'wptf_pro' ),
 		'archives'              => __( 'Shortcode Archives', 'wptf_pro' ),
@@ -43,7 +43,7 @@ function wptf_product_table_post() {
 		'label'                 => __( 'PRODUCT TABLE', 'wptf_pro' ),
 		'description'           => __( 'Generate your shortcode for Product Table.', 'wptf_pro' ),
 		'labels'                => $labels,
-		'supports'              => array('title'),//'title',//array( 'title' ),//array( 'title', 'custom-fields' ),
+		'supports'              => array('title'),
 		'hierarchical'          => false,
 		'public'                => true,
 		'show_ui'               => true,
@@ -56,8 +56,8 @@ function wptf_product_table_post() {
 		'has_archive'           => false,
 		'exclude_from_search'   => true,
 		'publicly_queryable'    => true,
-		'capability_type'       => 'post', //page //post
-                'register_meta_box_cb'  => 'wptf_shortcode_metabox', //wptf_shortcode_metabox() is a function available at post_metabox.php file inside admin folder
+		'capability_type'       => 'post',
+                'register_meta_box_cb'  => 'wptf_shortcode_metabox',
 	);
 	register_post_type( 'wpt_product_table', $args );
 
@@ -70,20 +70,20 @@ add_action( 'init', 'wptf_product_table_post', 0 );
 //Showing shortcode in All Shortcode page
 function wptf_shortcode_column_head($default){
     if ( 'wpt_product_table' == get_post_type() ){
-    $default['wpt_shortcode'] = "Shortcode";
+    $default['wptf_shortcode'] = "Shortcode";
     }
     return $default;
 }
 add_filter('manage_posts_columns', 'wptf_shortcode_column_head');
 
 function wptf_shortcode_column_content($column_name, $post_id){
-    if ($column_name == 'wpt_shortcode') {
+    if ($column_name == 'wptf_shortcode') {
         $post_title = get_the_title( $post_id );
-        $post_title = preg_replace('/[#$%^&*()+=\-\[\]\';,.\/{}|":<>?~\\\\]/',"$1", $post_title);
+        $post_title = preg_replace( '/[#$%^&*()+=\-\[\]\';,.\/{}|":<>?~\\\\]/',"$1", $post_title );
         echo "<input style='display: inline-block;width:300px;' class='wptf_auto_select_n_copy' type='text' value=\"[Product_Table id='{$post_id}' name='{$post_title}']\" id='wptf_shotcode_content_{$post_id}' readonly>";
-        echo '<a style="font-size: 12px !important;padding: 4px 13px !important" class="button button-primary wptf_copy_button_metabox" data-target_id="wptf_shotcode_content_' . $post_id . '">Copy</a>';
+        echo '<a style="font-size: 12px !important;padding: 4px 13px !important" class="button button-primary wptf_copy_button_metabox" data-target_id="wptf_shotcode_content_' . $post_id . '">'. esc_html__( 'Copy','wptf_pro' ).'</a>';
         echo '<p style="color: green;font-weight:bold;display:none; padding-left: 12px;" class="wptf_shotcode_content_' . $post_id . '"></p>';
-    }
+    }  
 }
 add_action('manage_posts_custom_column', 'wptf_shortcode_column_content', 2, 2);
 

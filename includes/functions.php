@@ -1,5 +1,82 @@
 <?php
 
+// Hook into Woocommerce when adding a product to the cart
+
+add_filter( 'woocommerce_add_to_cart_fragments', 'wptf_per_item_fragment', 999 , 1 );
+
+if( !function_exists( 'wptf_per_item_fragment' ) ) {
+	function wptf_per_item_fragment($fragments)
+	{
+		ob_start();
+                $Cart = WC()->cart->cart_contents;
+                $product_response = false;
+                if( is_array( $Cart ) && count( $Cart ) > 0 ){
+                    foreach($Cart as $perItem){
+                        //var_dump($perItem);
+                        $pr_id = (String) $perItem['product_id'];
+                        $pr_value = (String) $perItem['quantity'];
+                        $product_response[$pr_id] = (String)  (isset( $product_response[$pr_id] ) ? $product_response[$pr_id] + $pr_value : $pr_value);
+                        //$fragments["span.wptf_ccount.wptf_ccount_$pr_id"] = "<span class='wptf_ccount wptf_ccount_$pr_id'>$pr_value</span>";
+                    }
+                }
+                //$fragments["span.wptf_ccount"] = "";
+                if( is_array( $product_response ) && count( $product_response ) > 0 ){
+                    foreach( $product_response as $key=>$value ){
+                        //var_dump($perItem);
+                        $pr_id = (String) $key;
+                        $pr_value = (String) $value;
+                        $fragments["span.wptf_ccount.wptf_ccount_$pr_id"] = "<span class='wptf_ccount wptf_ccount_$pr_id'>$pr_value</span>";
+                    }
+                }
+                $fragments['.wpt-footer-cart-wrapper>a'] = '<a href="' . wc_get_cart_url() . '">' . WC()->cart->get_cart_subtotal() . '</a>';
+		echo wp_json_encode($product_response);
+		
+		$fragments["wptf_per_product"] = ob_get_clean();
+                //WC_AJAX::get_refreshed_fragments();
+		return $fragments;
+	}
+}
+
+/**
+ * Generate paginated links based on Args.
+ * 
+ * @param type $args Args of WP_Query's
+ * @return type String
+ */
+function wptf_paginate_links( $args = false ){
+    $html = false;
+    if( $args ){
+        $product_loop = new WP_Query($args);
+        $big = 99999999;
+        $paginate = paginate_links( array(
+            'base' => str_replace( $big, '%#%', esc_url( get_pagenum_link( $big ) ) ),
+            'format' => '?paged=%#%',
+            'mid_size'  =>  3,
+            'prev_next' =>  false,
+            'current' => max( 1, $args['paged'] ),
+            'total' => $product_loop->max_num_pages
+        ));
+        $html .= $paginate; 
+    }
+    return $html;
+}
+
+/**
+ * Generate full pagination based on Args.
+ * 
+ * @param type $args Args of WP_Query's
+ * @return type String
+ */
+function wptf_pagination_by_args( $args = false, $temp_number = false ){
+    $html = false;
+    if( $args ){
+        $html .= "<div class='wptf_table_pagination' data-temp_number='{$temp_number}'>";
+        $paginate = wptf_paginate_links( $args );
+        $html .= $paginate; 
+        $html .= "</div>";
+    }
+    return $html;
+}
 /**
  * Generate Product's Attribute
  * 
@@ -54,7 +131,7 @@ function wptf_additions_data_attribute( $attributes = false ){
  * @param type $this_value
  * @return type String
  */
-function wptf_check_sortOrder($got_value = false, $this_value = 'nothing'){
+function wptf_check_sortOrder( $got_value = false, $this_value = 'nothing' ){
     return $got_value == $this_value ? 'selected' : ''; 
 }
 
@@ -70,10 +147,10 @@ function wptf_default_columns_array(){
      * 
      */
     $disable_column_keyword = WPT_Product_Table::$colums_disable_array;
-    foreach($disable_column_keyword as $value){
-        unset($column_array[$value]);
+    foreach( $disable_column_keyword as $value ){
+        unset( $column_array[$value] );
     }
-    return $column_array;//array_keys( $column_keyword );
+    return $column_array;
 }
 
 /**
@@ -135,11 +212,11 @@ function wptf_customfileds_column_generator( $item_key ){
  * @param Integer $word_limit
  * @return String
  */
-function wptf_limit_words($string = '', $word_limit = 10){
-    $words = explode(" ",$string);
+function wptf_limit_words( $string = '', $word_limit = 10 ){
+    $words = explode( " ",$string );
     
-    $output = implode(" ",array_splice($words,0,$word_limit));
-    if( count($words) > $word_limit ){
+    $output = implode( " ",array_splice( $words,0,$word_limit ) );
+    if( count( $words ) > $word_limit ){
        $output .= $output . '...'; 
     }
     return $output;
@@ -152,13 +229,13 @@ function wptf_limit_words($string = '', $word_limit = 10){
  * @param Array $default_array Actually if not fount a real String, and if we want to return and default value, than we can set here. 
  * @return Array This function will generate comman string to Array
  */
-function wptf_explode_string_to_array($string,$default_array = false) {
+function wptf_explode_string_to_array( $string,$default_array = false ) {
     $final_array = false;
-    if ($string && is_string($string)) {
-        $string = rtrim($string, ', ');
-        $final_array = explode(',', $string);
+    if ( $string && is_string( $string ) ) {
+        $string = rtrim( $string, ', ' );
+        $final_array = explode( ',', $string );
     } else {
-        if(is_array( $default_array ) ){
+        if( is_array( $default_array ) ){
         $final_array = $default_array;
         }
     }
@@ -178,9 +255,9 @@ function wptf_explode_string_to_array($string,$default_array = false) {
  */
 function wptf_generate_each_row_data($table_column_keywords = false, $wptf_each_row = false) {
     $final_row_data = false;
-    if (is_array($table_column_keywords) && count($table_column_keywords) > 0) {
-        foreach ($table_column_keywords as $each_keyword) {
-            $final_row_data .= ( isset($wptf_each_row[$each_keyword]) ? $wptf_each_row[$each_keyword] : false );
+    if ( is_array( $table_column_keywords ) && count( $table_column_keywords ) > 0) {
+        foreach ( $table_column_keywords as $each_keyword ) {
+            $final_row_data .= ( isset( $wptf_each_row[$each_keyword] ) ? $wptf_each_row[$each_keyword] : false );
         }
     }
     return $final_row_data;
@@ -197,12 +274,11 @@ function wptf_generate_each_row_data($table_column_keywords = false, $wptf_each_
 function wptf_define_permitted_td_array( $table_column_keywords = false ){
     
     $wptf_permitted_td = false;
-    if( $table_column_keywords && is_array( $table_column_keywords ) && count($table_column_keywords) > 0 ){
-        foreach($table_column_keywords as $each_keyword){
+    if( $table_column_keywords && is_array( $table_column_keywords ) && count( $table_column_keywords ) > 0 ){
+        foreach( $table_column_keywords as $each_keyword ){
             $wptf_permitted_td[$each_keyword] = true;
         }
     }
-    //var_dump($wptf_permitted_td);
     return $wptf_permitted_td;
 }
 
@@ -214,10 +290,10 @@ function wptf_define_permitted_td_array( $table_column_keywords = false ){
  * @return string
  */
 function wptf_array_to_option_atrribute( $current_single_attribute = false ){
-    $html = '<option value>None</option>';
+    $html = '<option value>'.esc_html__( 'None', 'wptf_pro' ).'</option>';
     if( is_array( $current_single_attribute ) && count( $current_single_attribute ) ){
         foreach( $current_single_attribute as $wptf_pr_attributes ){
-        $html .= "<option value='{$wptf_pr_attributes}'>" . ucwords($wptf_pr_attributes) . "</option>";
+        $html .= "<option value='{$wptf_pr_attributes}'>" . ucwords( $wptf_pr_attributes ) . "</option>";
         }
     }
     return $html;
@@ -231,20 +307,14 @@ function wptf_array_to_option_atrribute( $current_single_attribute = false ){
  * @param Int $temp_number
  * @return string HTML Select tag will generate from Attribute
  */
-function wptf_variations_attribute_to_select( $attributes , $product_id = false, $default_attributes = false, $temp_number = false){
+function wptf_variations_attribute_to_select( $attributes , $product_id = false, $default_attributes = false, $temp_number = false ){
     $html = false;
-    
-    //var_dump($attributes);
-    //var_dump($default_attributes);
-    
     $html .= "<div class='wptf_varition_section' data-product_id='{$product_id}'  data-temp_number='{$temp_number}'>";
-    //var_dump($total_attributes);
     foreach( $attributes as $attribute_key_name=>$options ){
 
         $label = wc_attribute_label( $attribute_key_name );
         $attribute_name = wc_variation_attribute_name( $attribute_key_name );
         $only_attribute = str_replace( 'attribute_', '', $attribute_name);
-        
         $default_value = !isset( $default_attributes[$only_attribute] ) ? false : $default_attributes[$only_attribute]; //Set in 3.9.0
         
         $html .= "<select data-product_id='{$product_id}' data-attribute_name='{$attribute_name}' placeholder='{$label}'>";
@@ -261,21 +331,6 @@ function wptf_variations_attribute_to_select( $attributes , $product_id = false,
     return $html;
 }
 
-/**
- * Actually Its very simple function. If founded Variable - A Array, 
- * Than We want to return a class, Otherwise nothing.
- * V1.0.4 currently not used. Can be used later again.
- * 
- * @deprecated since 1.0.4 1.0.4_10_5.5.2018
- * @param Array $target_array
- * @param String $return_class
- * @return String
- */
-function wptf_is_array_class($target_array = false, $return_class = ''){
-    if( is_array( $target_array ) && count( $target_array ) > 0 ){
-        return $return_class;
-    }
-}
 
 /**
  * Getting unit amount with unint sign. Suppose: Kg, inc, cm etc
@@ -288,20 +343,27 @@ function wptf_is_array_class($target_array = false, $return_class = ''){
  */
 function wptf_get_value_with_woocommerce_unit( $target_unit, $value ){
     $get_unit = get_option( 'woocommerce_' . $target_unit . '_unit' );
-    //var_dump($get_unit);
     return ( is_numeric( $value ) && $value > 0 ? $value . ' ' . $get_unit : false );
 }
 
-
-function wptf_adding_body_class( $cass ) {
+/**
+ * Adding wptf_'s class at body tag, when Table will show.
+ * Only for frontEnd
+ * 
+ * @global type $post
+ * @global type $shortCodeText
+ * @param type $class
+ * @return string
+ */
+function wptf_adding_body_class( $class ) {
 
     global $post,$shortCodeText;
 
     if( isset($post->post_content) && has_shortcode( $post->post_content, $shortCodeText ) ) {
-        $cass[] = 'wptf_pro_table_body';
-        $cass[] = 'wptf_pro_table';
-        $cass[] = 'woocommerce';
+        $class[] = 'wptf_pro_table_body';
+        $class[] = 'wptf_pro_table';
+        $class[] = 'woocommerce';
     }
-    return $cass;
+    return $class;
 }
 add_filter( 'body_class', 'wptf_adding_body_class' );

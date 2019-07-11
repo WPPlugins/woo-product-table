@@ -1,18 +1,3 @@
-/* 
- * For any important
- * As $ already included to Admin Section of WordPress, So $ is not added again
- * Already Checked, $ working here properly
- * 
- * onclick="document.getElementById('wptf_form_submition_status').value = '0';
- document.getElementById('wptf_configuration_form').submit();"
- * 
- *  onclick="document.getElementById('wptf_form_submition_status').value = '1';
- document.getElementById('wptf_configuration_form').submit();"
- * @since 1.0.0
- * @update 1.0.3
- */
-
-
 (function($) {
     $(document).ready(function() {
         if(! $('body').hasClass('post-type-wpt_product_table')){
@@ -24,9 +9,9 @@
         //code for Sortable
         $( "#wptf_column_sortable" ).sortable({
             handle:'.handle',
-            beforeStop: function(){
-                alert("Not available in Free version!");
-                return false;
+            stop: function(){
+                //alert("Table Column Move: only for Premium.");
+                //return false;
             }
         });
         $( "#wptf_column_sortable" ).disableSelection();
@@ -49,7 +34,6 @@
           var copyText = document.getElementById(ID_SELECTOR);
           copyText.select();
           document.execCommand("copy");
-          //alert("Copied the text: " + copyText.value);
           $('.' + ID_SELECTOR).html("Copied");
           $('.' + ID_SELECTOR).fadeIn();
           
@@ -61,26 +45,27 @@
         }
         
         /**************Admin Panel's Setting Tab Start Here For Tab****************/
-        var selectLinkTab = $(".nav-tab-wrapper a.nav-tab");
-        var selectTabContent = $(".tab-content");
+        var selectLinkTabSelector = "body.post-type-wpt_product_table #wptf_configuration_form a.wpt_nav_tab";
+        var selectTabContentSelector = "body.post-type-wpt_product_table #wptf_configuration_form .wpt_tab_content";
+        var selectLinkTab = $(selectLinkTabSelector);
+        var selectTabContent = $(selectTabContentSelector);
         var tabName = window.location.hash.substr(1);
         if (tabName) {
             removingActiveClass();
-            $('#' + tabName).addClass('tab-content-active');
-            $('.nav-tab-wrapper a.wptf_nav_for_' + tabName).addClass('nav-tab-active');
-            //console.log(tabName);
+            $('body.post-type-wpt_product_table #wptf_configuration_form #' + tabName).addClass('tab-content-active');
+            $('body.post-type-wpt_product_table #wptf_configuration_form .nav-tab-wrapper a.wpt_nav_tab.wptf_nav_for_' + tabName).addClass('nav-tab-active');
+            console.log(tabName);
         }
-
-        selectLinkTab.click(function(e) {
+        
+        $('body.post-type-wpt_product_table').on('click',' #wptf_configuration_form a.wpt_nav_tab',function(e){
             var targetTabContent = $(this).data('tab');//getting data value from data-tab attribute
             window.location.hash = targetTabContent; //Set hash keywork in Address Bar 
-            e.preventDefault(); //Than prevent for click action of hash keyword
             removingActiveClass();
 
             $(this).addClass('nav-tab-active');
-            $('#' + targetTabContent).addClass('tab-content-active');
-            console.log(targetTabContent);
-            //window.location.hash = targetTabContent;
+            $('body.post-type-wpt_product_table  #wptf_configuration_form #' + targetTabContent).addClass('tab-content-active');
+            
+            e.preventDefault(); //Than prevent for click action of hash keyword
         });
 
         /**
@@ -96,14 +81,13 @@
 
         /**************Admin Panel's Setting Tab End Here****************/
         
-        
         /*********Columns , meta sorting orders and mobile checkbox controlling start here************/
         /**
          * If chose Custom Meta value than
          * Custom meta value's input field will be visible
          * Otherise, By default, It stay hidden
          */
-        $("#wptf_table_sort_order_by").change(function(){
+        $('body.post-type-wpt_product_table').on('change','#wptf_table_sort_order_by',function(){
             var current_val = $(this).val();
             console.log(current_val);
             if(current_val === 'meta_value' || current_val === 'meta_value_num'){
@@ -114,16 +98,13 @@
                 $("#wptf_product_meta_value_sort").val('');
             }
         });
-
         
         /**
          * Column Section Managing
          */
-
-        $('#wptf_column_sortable li.wptf_sortable_peritem input.checkbox_handle_input').click(function() {
+        $('body.post-type-wpt_product_table').on('click','#wptf_column_sortable li.wptf_sortable_peritem input.checkbox_handle_input',function(){
             var keyword = $(this).data('column_keyword');
             var targetLiSelector = $('#wptf_column_sortable li.wptf_sortable_peritem.column_keyword_' + keyword);
-            
             
             if ($(this).prop('checked')) {
                 $(this).addClass('enabled');
@@ -139,7 +120,6 @@
                     alert('Minimum 1 column is required!');
                     return false;
                 }
-
                 //Counting colum End here
                 
                 $(this).removeClass('enabled');
@@ -152,7 +132,7 @@
          * 
          * @param {type} param
          */
-        $('#wptf_keyword_hide_mobile li.hide_on_mobile_permits input.checkbox_handle_input').click(function() {
+        $('body.post-type-wpt_product_table').on('click','#wptf_keyword_hide_mobile li.hide_on_mobile_permits input.checkbox_handle_input',function(){
             var keyword = $(this).data('column_keyword');
             var targetLiSelector = $('#wptf_keyword_hide_mobile li.hide_on_mobile_permits.column_keyword_' + keyword);
             if ($(this).prop('checked')) {
@@ -167,7 +147,7 @@
         /*********Columns , meta sorting orders and mobile checkbox controlling end here************/
         
         //Adding Texonomy or Custom Field Button
-        $('body').on('click','#tax_cf_adding_button',function(){
+        $('body.post-type-wpt_product_table').on('click','#tax_cf_adding_button',function(){
             var taxt_cf_type,taxt_cf_input,taxt_cf_title,keyword,html;
             taxt_cf_type = $('.taxt_cf_type').val();
             taxt_cf_input = $('.taxt_cf_input').val();
@@ -193,18 +173,33 @@
             
         });
         
+        //Design Style part JS
+        $('.wptf_color_picker').wpColorPicker();
+        
+        $('body.post-type-wpt_product_table').on('change','select#wptf_style_file_selection',function(){
+            var template = $(this).val();
+            var elementWrapper = $('div.wptf_customized_style_box_wrapper');
+            if('custom' === template){
+                elementWrapper.fadeIn('medium');
+            }else{
+                elementWrapper.fadeOut('medium');
+            }
+        });
+        
+        
+        
+        $('select#wptf_style_file_selection,select#wptf_table_mobile_responsive').trigger('change');
+        
         //Deactivating Checkbox
         $('li.wptf_sortable_peritem.only_premium_item .checkbox_handle,.wptf_disable_column a#tax_cf_adding_button,.wptf_disable_column input#wptf_column_hide_unhide').click(function(e){
             e.preventDefault();
             alert("Only for Premium");
             return false;
         });
-        $('.wptf_disable_column input,.wptf_disable_column select').attr('disabled','disabled');
+        $('.wptf_disable_column input,.wptf_disable_column select').attr('readonly','readonly');
         
         $('.only_for_premium th label.wptf_label,.wptf_disable_column label.wptf_label,li.wptf_sortable_peritem.only_premium_item').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
-        //$('').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
-        
-        
+       
         if(! $('body').hasClass('post-type-wpt_product_table_disable_for_free_version')){
             return false;
         }

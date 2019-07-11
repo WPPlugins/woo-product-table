@@ -1,28 +1,19 @@
 <?php
 
-/**
-  // This section will be add for Future, when want to add custom Shortcode
-  $wptf_wptf_shortcode_text = get_option('wptf_wptf_shortcode_text');
-  if($wptf_wptf_shortcode_text && !empty($wptf_wptf_shortcode_text)){
-  add_shortcode($wptf_wptf_shortcode_text, 'wptf_shortcode_menu');
-  }
- */
 global $shortCodeText;
-add_shortcode($shortCodeText, 'wptf_shortcode_generator');
-add_shortcode('WPT_SHOP', 'wptf_shortcode_generator');
+add_shortcode( $shortCodeText, 'wptf_shortcode_generator' );
 
 /**
  * Shortcode Generator for WPT Plugin
- * https://codersaiful.net/woo-product-table-pro?add-to-cart=72&attribute_pa_size=l&attribute_pa_color=blue&quantity=1
  * 
  * @param array $atts
  * @return string
  * 
  * @since 1.0
  */
-function wptf_shortcode_generator($atts = false) {
+function wptf_shortcode_generator( $atts = false ) {
     //Getting WooProductTable Pro
-    $config_value = get_option('wptf_configure_options');
+    $config_value = get_option( 'wptf_configure_options' );
     $html = '';
 
     /**
@@ -31,7 +22,7 @@ function wptf_shortcode_generator($atts = false) {
      * @since 1.1
      */
     
-    $pairs = array('exclude' => false);
+    $pairs = array( 'exclude' => false );
     extract( shortcode_atts( $pairs, $atts ) );
     
     if( isset( $atts['id'] ) && !empty( $atts['id'] ) && is_numeric( $atts['id'] ) && get_post_type( (int) $atts['id'] ) == 'wpt_product_table' ){
@@ -41,34 +32,58 @@ function wptf_shortcode_generator($atts = false) {
         $enabled_column_array = get_post_meta( $ID, 'enabled_column_array', true );
         $column_settings = get_post_meta( $ID, 'column_settings', true);
         $basics = get_post_meta( $ID, 'basics', true );
+        $table_style = get_post_meta( $ID, 'table_style', true );
         $conditions = get_post_meta( $ID, 'conditions', true );
         $mobile = get_post_meta( $ID, 'mobile', true );
         $search_n_filter = get_post_meta( $ID, 'search_n_filter', true );
-        //var_dump($column_array,$enabled_column_array,$basics,$conditions,$mobile,$search_n_filter);
-        
+        $pagination = get_post_meta( $ID, 'pagination', true );
+
         //Collumn Setting part
         $table_column_title = !isset( $column_settings['table_head'] ) ? array_values( $enabled_column_array ) : false; //Table head availabe or not
         $table_column_keywords = array_keys( $enabled_column_array );
         
+        $product_cat_id_single = ( isset($atts['product_cat_ids']) && !empty( $atts['product_cat_ids'] ) ? $atts['product_cat_ids'] : false );
         //Basics Part
-        $product_cat_ids = isset( $basics['product_cat_ids'] ) ? $basics['product_cat_ids'] : false;
+        $product_cat_ids = isset( $basics['product_cat_ids'] ) ? $basics['product_cat_ids'] : $product_cat_id_single;
         $post_exclude = wptf_explode_string_to_array($basics['post_exclude']);
         $cat_explude = isset( $basics['cat_explude'] ) ? $basics['cat_explude'] : false;
         $product_tag_ids = isset( $basics['product_tag_ids'] ) ? $basics['product_tag_ids'] : false;
         $ajax_action = $basics['ajax_action'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
-
         $minicart_position = $basics['minicart_position'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
-        $template = $basics['template'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
         $table_class = $basics['table_class'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
         $temp_number = $basics['temp_number'] + $ID;
         $add_to_cart_text = $basics['add_to_cart_text'];
-        $added_to_cart_text = $basics['added_to_cart_text'];
-        $adding_to_cart_text = $basics['adding_to_cart_text'];
+
+        
         $add_to_cart_selected_text = $basics['add_to_cart_selected_text'];
         $check_uncheck_text = $basics['check_uncheck_text'];
         $author = !empty( $basics['author'] ) ? $basics['author'] : false;
-        $author_name = !empty( $basics['author_name'] ) ? $basics['author_name'] : false;
+        $author_name = !empty( $basics['author_name'] ) ? $basics['author_name'] : false; 
         
+        
+        
+        //Design Tab part and generat CSS in html as <style> tag
+        $template = isset( $table_style['template'] ) ? $table_style['template'] : 'default'; //Default value for old version is 'default'
+        $custom_css_code = false;
+        if( $template == 'custom' ){
+            $custom_style = $table_style;
+            unset($custom_style['template']);
+            $custom_css_code .= '<style>';
+            foreach($custom_style as $selector=>$properties){
+                $selector = str_replace('{', '[', $selector); //third bracket is not supported in array key
+                $selector = str_replace('}', ']', $selector);  //third bracket is not supported in array key
+                $selector = str_replace('%', '+', $selector);  //third bracket is not supported in array key
+                $full_selector = '#table_id_'.$temp_number . ' ' . $selector .'{';
+                $full_selector = str_replace( ',', ',#table_id_'.$temp_number . ' ', $full_selector );
+                $custom_css_code .= $full_selector;
+                foreach( $properties as $property=>$value ){
+                    $custom_css_code .= !empty( $value ) ? $property . ': ' . $value . ' !important;' : '';
+                }
+                $custom_css_code .= '} ';
+            }
+            $custom_css_code .= '</style>';
+        }
+
         //Conditions Tab Part
         $sort = $conditions['sort'];
         $sort_order_by = $conditions['sort_order_by'];
@@ -84,150 +99,24 @@ function wptf_shortcode_generator($atts = false) {
         $table_mobileHide_keywords = isset( $mobile['disable'] ) ? $mobile['disable'] : false;
         
         //Search and Filter
-        $search_box = false;//$search_n_filter['search_box'] == 'no' ? false : true;
+        $search_box = $search_n_filter['search_box'] == 'no' ? false : true;
         $texonomiy_keywords = wptf_explode_string_to_array( $search_n_filter['taxonomy_keywords'] ); 
         
-        $filter_box = false;//$search_n_filter['filter_box'] == 'no' ? false : true;
+        $filter_box = $search_n_filter['filter_box'] == 'no' ? false : true;
         $filter_keywords = wptf_explode_string_to_array( $search_n_filter['filter'] );
         
-    }else{
-            //$html .= '<p class="wptf_error">POST ID of your shortcode is not exist for post_type = wptf_product_table.</p>';
-        $table_class = ( isset($atts['table_class']) && !empty($atts['table_class']) ? $atts['table_class'] : false );
-    
-        /**
-         * Cart count Select, If any theme, doesn't work to display Cart count, use selection here
-         * 
-         * @since 1.9
-         * @date 8.6.2018 d.m.y
-         * @deprecated since version 3.7.10
-         */
-        //$cart_count_selector = ( isset($atts['cart_count_selector']) && !empty($atts['cart_count_selector']) ? $atts['cart_count_selector'] : false );
-        $temp_number = ( isset($atts['temp_number']) && !empty($atts['temp_number']) ? $atts['temp_number'] : random_int(10, 300) ); 
-        /**
-         * @reference https://codex.wordpress.org/Class_Reference/WP_Query#Order_.26_Orderby_Parameters
-         */
-        $sort_order_by = ( isset($atts['sort_order_by']) && !empty($atts['sort_order_by']) ? $atts['sort_order_by'] : 'name' );  //4.0 default value is name: name//Removed date at V2.9 and Added menu_order as default
-        $sort = ( isset($atts['sort']) && !empty($atts['sort']) && in_array($atts['sort'], array('ASC', 'DESC')) ? $atts['sort'] : 'ASC' ); //Setting Default value ASC, Becuause added Randomize Option for Default at Bellow After Query
-        //New Meta value of Custom Meta value of Order By @Since 3.4
-        $meta_value_sort = ( isset($atts['meta_value_sort']) && !empty($atts['meta_value_sort']) ? $atts['meta_value_sort'] : '_sku' ); //Default Falue is _sku, I mean: if not set any value. than it will be '_sku'
-
-        //New for Author: User id and username. added at 3.4
-        $author = ( isset( $atts['author'] ) && !empty( $atts['author'] ) && is_numeric( $atts['author'] ) ? $atts['author'] : false ); 
-        $author_name = ( isset( $atts['author_name'] ) && !empty( $atts['author_name'] ) ? $atts['author_name'] : false ); 
-
-        $search_box = ( isset($atts['search_box']) && !empty($atts['search_box']) && $atts['search_box'] =='no' ? false : true ); //Set Search box Permission for now.
-
-        $texonomiy_keywords_string = ( isset($atts['texonomiy_keywords']) && !empty($atts['texonomiy_keywords']) ? $atts['texonomiy_keywords'] : false );
-        $texonomiy_keywords_string = ( isset($atts['taxonomy_keywords']) && !empty($atts['taxonomy_keywords']) ? $atts['taxonomy_keywords'] : $texonomiy_keywords_string );
-        $texonomiy_keywords = wptf_explode_string_to_array($texonomiy_keywords_string, array('product_cat','product_tag')); //Set Default Taxonomy array
-
-        $filter_box = ( isset($atts['filter_box']) && !empty($atts['filter_box']) && $atts['filter_box'] =='no' ? false : true ); //Set Search box Permission for now.
-
-        $filter_keywords_string = ( isset($atts['filter']) && !empty($atts['filter']) ? $atts['filter'] : false );
-        $filter_keywords = wptf_explode_string_to_array($filter_keywords_string, array('product_cat','product_tag') ); //Set Default Taxonomy array
-
-        $product_cat_ids_string = ( isset($atts['product_cat_ids']) && !empty($atts['product_cat_ids']) ? $atts['product_cat_ids'] : false );
-        $product_cat_ids = wptf_explode_string_to_array($product_cat_ids_string);
-
-
-        $product_tag_ids_string = ( isset($atts['product_tag_ids']) && !empty($atts['product_tag_ids']) ? $atts['product_tag_ids'] : false );
-        $product_tag_ids = wptf_explode_string_to_array($product_tag_ids_string);
-
-
-        $cat_explude_string = ( isset($atts['cat_explude']) && !empty($atts['cat_explude']) ? $atts['cat_explude'] : false );
-        $cat_explude = wptf_explode_string_to_array($cat_explude_string);
-
-        $post_exclude_string = ( isset($atts['post_exclude']) && !empty($atts['post_exclude']) ? $atts['post_exclude'] : false );
-        $post_exclude = wptf_explode_string_to_array($post_exclude_string);
-
-        $only_stock = ( isset($atts['only_stock']) && !empty($atts['only_stock']) && $atts['only_stock'] == 'yes' ? true : false );
-        /**
-         * Minicart Feature for top or bottom
-         * minicart_position is attribute name
-         * @since 1.9
-         */
-        $minicart_position = ( isset($atts['minicart_position']) && !empty($atts['minicart_position']) ? $atts['minicart_position'] : 'top' );
-
-        /**
-         * New Classing system for Advance Mobile Responsive System
-         * Added at 1.5
-         * date: 12.5.2018 d/m/y
-         */
-        $mobile_responsive = ( isset($atts['mobile_responsive']) && $atts['mobile_responsive'] == 'no_responsive' ? false : 'mobile_responsive' );
+        //Pagination Start
+        $pagination_start = isset( $pagination['start'] ) ? $pagination['start'] : '1'; //1 FOR ENABLE, AND 0 FOR DISABLE //Default value 1 - Enable
         
-        $table_mobileHide_keywords_string = ( isset($atts['mobile_hide']) && !empty($atts['mobile_hide']) ? $atts['mobile_hide'] : false );
-        $table_mobileHide_keywords = wptf_explode_string_to_array($table_mobileHide_keywords_string);
-
-
-        //Added at 3.0.4 date: 17.8.2018 | d.m.y
-        $ajax_action = ( isset($atts['ajax_action']) && $atts['ajax_action'] == 'no' ? 'no_ajax_action' : 'ajax_active' );
-
-        $add_to_cart_text = ( isset($atts['add_to_cart_text']) && !empty($atts['add_to_cart_text']) ? $atts['add_to_cart_text'] : __( 'Add to cart', 'wptf_pro' ) );
-        $added_to_cart_text = ( isset($atts['added_to_cart_text']) && !empty($atts['added_to_cart_text']) ? $atts['added_to_cart_text'] : __( 'Added', 'wptf_pro' ) );
-        $adding_to_cart_text = ( isset($atts['adding_to_cart_text']) && !empty($atts['adding_to_cart_text']) ? $atts['adding_to_cart_text'] : __( 'Adding..', 'wptf_pro' ) );
-        $add_to_cart_selected_text = ( isset($atts['add_to_cart_selected_text']) && !empty($atts['add_to_cart_selected_text']) ? $atts['add_to_cart_selected_text'] : __( 'Add to Cart [Selected]', 'wptf_pro' ) );
-        $check_uncheck_text = ( isset($atts['check_uncheck_text']) && !empty($atts['check_uncheck_text']) ? $atts['check_uncheck_text'] : __( 'All Check/Uncheck','wptf_pro' ) );
-
-        /**
-         * Variations Added to V1.0.4
-         * 
-         * Again Deprecitated at V1.0.4 1/5/2018
-         */
-        //$wptf_variations_string = ( isset($atts['variations']) && !empty($atts['variations']) ? $atts['variations'] : false );
-
-        //$wptf_variations = wptf_explode_string_to_array($wptf_variations_string);
-
-
-
-        $min_price = ( isset($atts['min_price']) && !empty($atts['min_price']) ? $atts['min_price'] : false );
-        $max_price = ( isset($atts['max_price']) && !empty($atts['max_price']) ? $atts['max_price'] : false );
-
-
-        /**
-         * For Product Description Type
-         * Here was Description lenght, Now here Description Type
-         * @keyword description_type
-         * @since 3.6
-         */
-        $description_type = ( isset($atts['description_type']) && !empty($atts['description_type']) && $atts['description_type'] != 'short_description' ? 'description'  : 'short_description' );
-        /**
-         * Table Template Selection Variable
-         */
-        $template = ( isset($atts['template']) && !empty($atts['template']) ? $atts['template'] : 'default' );
-
-        /**
-         * sET posts_per_page 
-         * @since v 1.5
-         */
-       $posts_per_page = ( isset($atts['posts_per_page']) && !empty($atts['posts_per_page']) ? $atts['posts_per_page'] : 20 );
-
-       //Table Column Title
-        $table_column_title_string = ( isset($atts['column_title']) && !empty($atts['column_title']) ? $atts['column_title'] : false );
-        $table_column_title = wptf_explode_string_to_array($table_column_title_string);
-
-        //if( !$table_column_title ){ //This part has removed at 4.1.22 
-            //$table_column_title = wptf_default_columns_values_array();
-        //}
-
-        //Table Keywords
-        $table_column_keywords_string = ( isset($atts['column_keyword']) && !empty($atts['column_keyword']) ? $atts['column_keyword'] : false );
-        $table_column_keywords = wptf_explode_string_to_array($table_column_keywords_string);
-        if( !$table_column_keywords ){
-            $table_column_keywords = wptf_default_columns_keys_array();
-
-        }
+    }else{
+        
+        return false;
     }
-    
     /***************This will be out of If condition of ID's************************/ 
-    
-    
-    
+
     $taxonomy_column_keywords = array_filter( $table_column_keywords,'wptf_taxonomy_column_generator' );
     $customfileds_column_keywords = array_filter( $table_column_keywords,'wptf_customfileds_column_generator' );
-    //var_dump( $customfileds_column_keywords );
-    //var_dump($taxonomy_column_keywords);
-   
-   
+
     /**
      * Define permitted TD inside of Table, Not for Table head
      * Only for Table Body
@@ -237,48 +126,13 @@ function wptf_shortcode_generator($atts = false) {
     $wptf_permitted_td = wptf_define_permitted_td_array( $table_column_keywords );
     
     /**
-     * Args
+     * Args for wp_query()
      */
     $args = array(
-        
-        'posts_per_page' => $posts_per_page,//-1, //Permanent value -1 has removed from version 1.5
+        'posts_per_page' => $posts_per_page,
         'post_type' => array('product'), //, 'product_variation','product'
-        'post_status'   =>  'publish', //Added at version 3.1 date: 6 sept, 2018
-        /*
-          'orderby'   => 'post_title',
-          'order' => $sort,
-         */
-        'meta_query' => array(
-            /*
-              array(
-              'key' => '_price',
-              'value' => 11,
-              'compare' => '>',
-              'type' => 'NUMERIC'
-              ),
-
-              array(
-              'key' => '_price',
-              'value' => 13,
-              'compare' => '<',
-              'type' => 'NUMERIC'
-              ),
-             
-            array(//For Available product online
-                'key' => '_stock_status',
-                'value' => 'instock'
-            )
-            */
-        ),
-            /*
-              'tax_query' => array(
-              array(
-              'taxonomy' => 'product_cat',
-              'field' => 'id',
-              'terms' => array(19),
-              )
-              ),
-             */
+        'post_status'   =>  'publish',
+        'meta_query' => array(),
     );
     
     /**
@@ -289,11 +143,6 @@ function wptf_shortcode_generator($atts = false) {
     }else{
         unset( $args['s'] );
     }
-    /*
-    if( isset( $args['s'] ) && empty( $args['s'] ) ){
-        unset( $args['s'] );
-    }
-    */
     //Final Sku Start
     if($meta_value_sort && ( $sort_order_by == 'meta_value' || $sort_order_by == 'meta_value_num' ) ){
         $args['meta_query'][] = array(
@@ -302,18 +151,15 @@ function wptf_shortcode_generator($atts = false) {
             );
     }
     //Final Sku end
-    //Author inof with Condition added 3.4
+    //Author or Vendor with Condition added 3.4
     if( $author ){
         $args['author'] = $author;
     }
-    
     if( $author_name ){
         $args['author_name'] = $author_name;
     }
-    
-    //Author inof with Condition added 3.4  - End Here
-    
-    
+    //Author info with Condition added 3.4  - End Here
+
     if($only_stock){
         $args['meta_query'][] = array(//For Available product online
                 'key' => '_stock_status',
@@ -321,9 +167,9 @@ function wptf_shortcode_generator($atts = false) {
             );
     }
     /**
-     * Mordnanize Shorting Option
+     * Modernize Shorting Option
      * Actually Default Value  will be RANDOM, So If not set ASC or DESC, Than Sorting 
-     * willbe Random by default. Althoug Just aftet WP_Query
+     * will be Random by default. Although Just after WP_Query
      * 
      * @since 1.0.0 -9
      */
@@ -387,7 +233,7 @@ function wptf_shortcode_generator($atts = false) {
 
     }
     $args['tax_query']['relation'] = 'AND';
-    //'operator' => 'IN'
+
     /**
      * Category Excluding System
      * 
@@ -414,27 +260,13 @@ function wptf_shortcode_generator($atts = false) {
     }
     
     /**
-     * Args Set for tax_query if available $product_cat_ids
-     * 
-     * @since 1.0
-     * removed from @ 4.1.2
-     *
-    if ($product_cat_slugs) {
-        $args['tax_query'][] = array(
-                'taxonomy' => 'product_cat',
-                'field' => 'slug',
-                'terms' => $product_cat_slugs,
-            );
-    }
-    */
-    
-    /**
      * Initialize Page Number
      */
-    $args['paged'] =1;
+    $page_number = ( get_query_var( 'page' ) ) ? get_query_var( 'page' ) : 1;
+    $args['paged'] =( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : $page_number;
     $html .= '<br class="wptf_clear">';
     /**
-     * Add to cart Check Select /check/unchech Section
+     * Add to cart Check Select /check/un-check Section
      * 
      * @version V1.0.4 
      * @date 2/5/2018
@@ -450,15 +282,15 @@ function wptf_shortcode_generator($atts = false) {
         
         $html_check .= "<span><input data-type='universal_checkbox' data-temp_number='{$temp_number}' class='wptf_check_universal wptf_check_universal_header' id='wptf_check_uncheck_button_{$temp_number}' type='checkbox'><label for='wptf_check_uncheck_button_{$temp_number}'>{$check_uncheck_text}</lable></span>";
         
-        $html_check .= "<a data-add_to_cart='{$add_to_cart_text}' data-temp_number='{$temp_number}' class='button add_to_cart_all_selected'>$add_to_cart_selected_text</a>";
-        $html_check_footer .= "<a data-add_to_cart='{$add_to_cart_text}' data-temp_number='{$temp_number}' class='button add_to_cart_all_selected'>$add_to_cart_selected_text</a>";
+        $html_check .= "<a data-add_to_cart='{$add_to_cart_text}' data-temp_number='{$temp_number}' class='button add_to_cart_all_selected add2c_selected'>$add_to_cart_selected_text</a>";
+        $html_check_footer .= "<a data-add_to_cart='{$add_to_cart_text}' data-temp_number='{$temp_number}' class='button add_to_cart_all_selected add2c_selected'>$add_to_cart_selected_text</a>";
         
         $html_check .= "</div>";
         $html_check_footer .= "</div>";
     }
     
     /**
-     * Maintenace Filter
+     * Maintenance Filter
      * Mainly Mini Filter
      */
     $filter_html = false;
@@ -476,16 +308,11 @@ function wptf_shortcode_generator($atts = false) {
      * @since 1.9
      */
     $table_minicart_message_box = "<div class='tables_cart_message_box tables_cart_message_box_{$temp_number}' data-type='load'></div>";
-    
-    //var_dump(the_widget( 'WC_Widget_Cart', 'title=' ));
 
     $html .= apply_filters('wptf_before_table_wrapper', ''); //Apply Filter Just Before Table Wrapper div tag
 
-    $html .= "<div data-checkout_url='" . esc_attr( wc_get_checkout_url() ) . "' data-add_to_cart='" . esc_attr( $add_to_cart_text ) . "'  data-adding_to_cart='" . esc_attr( $adding_to_cart_text ) . "' data-added_to_cart='" . esc_attr( $added_to_cart_text ) . "' data-add_to_cart='{$add_to_cart_text}' data-site_url='" . site_url() . "' id='table_id_" . $temp_number . "' class='wptf_temporary_wrapper_" . $temp_number . " wptf_product_table_wrapper " . $template . "_wrapper woocommerce'>"; //Table Wrapper Div start here with class. //Added woocommerce class at wrapper div in V1.0.4
-    //Notice Board Added at Version 3.8
-    //$html .= "<div id='wptf_notice_table_id_" . $temp_number . "' class='wptf_notice_board'></div>"; //Removed Again
+    $html .= "<div data-checkout_url='" . esc_attr( wc_get_checkout_url() ) . "' data-add_to_cart='" . esc_attr( $add_to_cart_text ) . "' data-add_to_cart='{$add_to_cart_text}' data-site_url='" . site_url() . "' id='table_id_" . $temp_number . "' class='wptf_temporary_wrapper_" . $temp_number . " wptf_product_table_wrapper " . $template . "_wrapper woocommerce'>"; //Table Wrapper Div start here with class. //Added woocommerce class at wrapper div in V1.0.4
     
-    //$html .= "<div data-add_to_cart='" . esc_attr( $add_to_cart_text ) . "'  data-adding_to_cart='" . esc_attr( $adding_to_cart_text ) . "' data-added_to_cart='" . esc_attr( $added_to_cart_text ) . "' data-out_of_stock_message='" . esc_attr( __( 'Out of Stock', 'wptf_pro' ) ) . "' data-select_all_items_message='" . esc_attr( __( 'Please select all items.', 'wptf_pro' ) ) . "' data-right_combination_message='" . esc_attr( __( 'Not available', 'wptf_pro' ) ) . "' data-add_to_cart='{$add_to_cart_text}' data-site_url='" . site_url() . "' id='table_id_" . $temp_number . "' class='wptf_temporary_wrapper_" . $temp_number . " wptf_product_table_wrapper " . $template . "_wrapper woocommerce'>"; //Table Wrapper Div start here with class. //Added woocommerce class at wrapper div in V1.0.4
     $html .= ($minicart_position == 'top' ? $table_minicart_message_box : false);//$minicart_position //"<div class='tables_cart_message_box_{$temp_number}'></div>";
     
     //Search Box Hander Here
@@ -506,7 +333,6 @@ function wptf_shortcode_generator($atts = false) {
     if( $config_value['instant_search_filter'] == 1 ){
         $instance_search .= "<div class='instance_search_wrapper'>";
         $instance_search .= "<input data-temp_number='{$temp_number}' placeholder='{$config_value['instant_search_text']}' class='instance_search_input'>";
-        //<input data-key="s" class="query_box_direct_value" id="single_keyword_57" value="" placeholder="Search keyword">
         $instance_search .= "</div>";
     }
     
@@ -516,10 +342,8 @@ function wptf_shortcode_generator($atts = false) {
     $html .= '<br class="wptf_clear">'; //Added @Version 2.0
     $html .= apply_filters('wptf_before_table', ''); //Apply Filter Jese Before Table Tag
     
-    
-    
     /**
-     * Why this array here, Actuall we will send this data as dataAttribute of Table's tag.
+     * Why this array here, Actually we will send this data as dataAttribute of table 's tag.
      * although function has called at bellow where this array need.
      */
     $table_row_generator_array = array(
@@ -536,8 +360,8 @@ function wptf_shortcode_generator($atts = false) {
         'description_type'        => $description_type,
         'ajax_action'               => $ajax_action,
     );
-    //var_dump($table_row_generator_array);
-    $html .= "<table data-page_number='2' data-config_json='" . esc_attr( wp_json_encode( $config_value ) ) . "' data-data_json='" . esc_attr( wp_json_encode( $table_row_generator_array ) ) . "' id='" . apply_filters('wptf_change_table_id', 'wptf_table') . "' class='{$mobile_responsive} wptf_temporary_table_" . $temp_number . " wptf_product_table " . $template . "_table $table_class " . $config_value['custom_add_to_cart'] . "'>"; //Table Tag start here.
+    $page_number_1plugs = $args['paged'] + 1;
+    $html .= "<table data-page_number='{$page_number_1plugs}' data-config_json='" . esc_attr( wp_json_encode( $config_value ) ) . "' data-data_json='" . esc_attr( wp_json_encode( $table_row_generator_array ) ) . "' id='" . apply_filters('wptf_change_table_id', 'wptf_table') . "' class='{$mobile_responsive} wptf_temporary_table_" . $temp_number . " wptf_product_table " . $template . "_table $table_class " . $config_value['custom_add_to_cart'] . "'>"; //Table Tag start here.
 
     /**
      * this $responsive_table will use for responsive table css Selector.
@@ -554,7 +378,7 @@ function wptf_shortcode_generator($atts = false) {
      * @since 1.0.04
      */
     $column_title_html = $responsiveTableLabelData = false;
-    if ( $table_column_title && is_array($table_column_title) && count($table_column_title) >= 1) {
+    if ( $table_column_title && is_array( $table_column_title ) && count( $table_column_title ) >= 1) {
         $column_title_html .= '<thead><tr data-temp_number="' . $temp_number . '" class="wptf_table_header_row wptf_table_head">';
         foreach ( $table_column_title as $key=>$colunt_title ) {
 
@@ -566,7 +390,7 @@ function wptf_shortcode_generator($atts = false) {
             
             /**
              * Modified Table colum, Mainly for CheckBox Button's column.
-             * Fron this 1.9 version, We will only show All check - checkbox here.
+             * From this 1.9 version, We will only show All check - checkbox here.
              * 
              * @since 1.9
              * @date: 10.6.2018 d.m.y
@@ -580,30 +404,18 @@ function wptf_shortcode_generator($atts = false) {
     }
     $html .= $column_title_html;
 
-    
-
-    //var_dump($product_loop->posts); //Development Perpose.
-    //var_dump($args); //Development Perpose.
-
-
-
     $html .= '<tbody>'; //Starting TBody here
     
-    
-    
-    
-    
-    
     $html .= wptf_table_row_generator( $table_row_generator_array );
-    
-    
-    
-    
-    
     
     $html .= '</tbody>'; //Tbody End here
     $html .= "</table>"; //Table tag end here.
     $Load_More_Text = $config_value['load_more_text'];
+
+    //pagination
+    if( $pagination_start && $pagination_start == '1' ){
+        $html .= wptf_pagination_by_args( $args , $temp_number);
+    }
     $Load_More = '<div id="wptf_load_more_wrapper_' . $temp_number . '" class="wptf_load_more_wrapper ' . $config_value['disable_loading_more'] . '"><button data-temp_number="' . $temp_number . '" data-load_type="current_page" data-type="load_more" class="button wptf_load_more">' . $Load_More_Text . '</button></div>';
     $html .= ( $posts_per_page != -1 ? $Load_More : '' );//$Load_More;
     
@@ -621,6 +433,7 @@ function wptf_shortcode_generator($atts = false) {
     $html .= "</div>"; //End of Table wrapper.
     $html .= apply_filters('wptf_after_table_wrapper', ''); //Apply Filter Just After Table Wrapper div tag
     
+    $html .= isset( $custom_css_code ) ? $custom_css_code : '';
     
     /**
      * Extra content for Mobile Hide content Issue
@@ -784,10 +597,10 @@ EOF;
 }
 
 /**
- * Generate Table's Rot html based on Query args
+ * Generate Table 's Root html based on Query args
  * 
- * @param type $args Query's args
- * @param type $table_column_keywords table's column
+ * @param type $args Query 's args
+ * @param type $table_column_keywords table 's column
  * @param type $sort Its actually for Product Sorting
  * @param type $wptf_permitted_td Permission or each td
  * @param type $add_to_cart_text add_to_cart text
@@ -798,7 +611,6 @@ function wptf_table_row_generator( $table_row_generator_array ){
     //Getting WooProductTable Pro
     $config_value = get_option('wptf_configure_options');
     
-    //var_dump($table_row_generator_array);
     $args                   = $table_row_generator_array['args'];
     $table_column_keywords = $table_row_generator_array['wptf_table_column_keywords'];
     $sort      = $table_row_generator_array['wptf_product_short'];
@@ -815,7 +627,6 @@ function wptf_table_row_generator( $table_row_generator_array ){
     if( $args == false || $table_column_keywords == false ){
         return false;
     }
-    //var_dump($args);
     $product_loop = new WP_Query($args);
     /**
      * If not set any Shorting (ASC/DESC) than Post loop will Random by Shuffle()
@@ -825,41 +636,23 @@ function wptf_table_row_generator( $table_row_generator_array ){
         shuffle($product_loop->posts);
     }
 
-    
     $wptf_table_row_serial = (( $args['paged'] - 1) * $args['posts_per_page']) + 1; //For giving class id for each Row as well
     if ($product_loop->have_posts()) : while ($product_loop->have_posts()): $product_loop->the_post();
             global $product;
-            /**
-             * Product Opject Define for get Important infomation for Each Product
-             * 
-             * @since 1.1
-             */
-            //$product = wc_get_product( get_the_ID() );
+            
             $data = $product->get_data();
             
-            //var_dump($product);
-            //var_dump($data);
-
-            
             $product_type = $product->get_type();
-            (Int) $id = $data['id']; //Added at Version 3.3      
+            (Int) $id = $data['id'];     
             
-            if( $product_type == 'variable' ){
-                $ajax_action = 'no_ajax_action';
-            }else{
-                $ajax_action = 'ajax_active';
-            }
             $taxonomy_class = 'filter_row ';
             if( $filter_box && is_array( $filter_key ) && count( $filter_key ) > 0 ){
                 foreach( $filter_key as $tax_keyword){
-                    $terms = wp_get_post_terms($data['id'], $tax_keyword  );
-                    
+                    $terms = wp_get_post_terms( $data['id'], $tax_keyword  );
                     if( is_array( $terms ) && count( $terms ) > 0 ){
                         foreach( $terms as $term ){
                             $taxonomy_class .= $tax_keyword . '_' . $temp_number . '_' . $term->term_id . ' ';
                         }
-                    
-                    //var_dump( $terms );
                     }
                 }
             }else{
@@ -890,7 +683,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                    $wptf_each_row[$keyword] = "<td class='wptf_{$keyword}'>" . $texonomy_content . "</td>";  
                 }
             }
-            //var_dump(get_post_meta($data['id'],'ffff'));
+
             /**
              * Texonomy Handaler
              * 
@@ -911,16 +704,13 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 }
             }
             
-            
-            //$wptf_each_row['tax_name'] = "<td class='wptf_tax_name'> tax_name </td>"; 
-            
             /**
              * Define Serial Number for Each Row
              * 
              * @since 1.0
              */
             if ( isset( $wptf_permitted_td['product_id'] ) ) {
-                $wptf_each_row['product_id'] = "<td class='wptf_product_idr'> {$id} </td>";
+                $wptf_each_row['product_id'] = "<td class='wptf_product_id'> {$id} </td>";
             }
             
             /**
@@ -933,13 +723,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
             }
             
             $variable_class = $product_type.'_product';//$product->get_type();
-            /*
-             * This part also removed
-            if( $product->get_type() == 'variable' ){
-                $variable_class = 'variable_product';
-            }
-            */
-            
+
             /**
              * Define Custom Message to send Customer
              * 
@@ -950,8 +734,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_each_row['Message'] = "<td  class='wptf_Message'><input type='text' class='message message_{$temp_number}' id='message' placeholder='" . $config_value['type_your_message'] . "'></td>";
                 //$wptf_each_row['Message'] = "<td  class='wptf_Message'><input type='text' class='message message_{$temp_number}' id='message' placeholder='" . __('Type your Message.') . "'></td>";
             }
-                
-                
+             
             /**
              * Define Weight for Each Row
              * 
@@ -961,8 +744,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
             if ( isset( $wptf_permitted_td['weight'] ) ) {
                 $wptf_each_row['weight'] = "<td data-weight_backup='" . $data['weight'] . "' data-weight='" . $data['weight'] . "' class='wptf_weight {$variable_class}'> " . $data['weight'] . " </td>";
             }
-                
-                
+               
             /**
              * Define Length for Each Row
              * 
@@ -1017,11 +799,8 @@ function wptf_table_row_generator( $table_row_generator_array ){
                     $stock_status_message = $config_value['table_on_back_order'];//'On Back Order';
                 }
                 $wptf_each_row['stock'] = "<td class='wptf_stock'> <span class='{$data['stock_status']}'>" . $stock_status_message . " </span></td>";
-                //$wptf_each_row['stock'] = "<td class='wptf_stock'> <span class='{$data['stock_status']}'>" . ( $data['stock_status'] != 'instock' ? 'Out of Stock' : $data['stock_quantity'] . ' ' . 'In Stock' ) . " </span></td>";
             }
-            //var_dump($data);
-            
-                
+               
             /**
              * Product Title Display with Condition
              *  valign="middle"
@@ -1031,8 +810,8 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $img_src = wp_get_attachment_image_src( get_post_thumbnail_id( $id ), 'full', false );   
                 $img_attr = $img_src ? " data-url='{$img_src[0]}' data-width='{$img_src[1]}' data-height='{$img_src[2]}' " : '';
                 $wptf_single_thumbnails .= "<td valign='middle' class='wptf_thumbnails' {$img_attr}>";
-                //$config_value['thumbs_image_size'] Getting data from my plugins get_options()
-                $wptf_single_thumbnails .= woocommerce_get_product_thumbnail(array( $config_value['thumbs_image_size'], $config_value['thumbs_image_size']));
+                
+                $wptf_single_thumbnails .= woocommerce_get_product_thumbnail( array( $config_value['thumbs_image_size'], $config_value['thumbs_image_size'] ) );
                 $wptf_single_thumbnails .= "</td>";
                 $wptf_each_row['thumbnails'] = $wptf_single_thumbnails;
             }
@@ -1044,7 +823,6 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_single_product_title = false;
                 $wptf_single_product_title .= "<td class='wptf_product_title'>";
                 if( $config_value['disable_product_link'] == '0' ){
-                    //$config_value['product_link_target'] for $config value
                     $wptf_single_product_title .= "<a target='{$config_value['product_link_target']}' href='" . esc_url(get_the_permalink()) . "'>" . get_the_title() . "</a>";
                 }else{
                     $wptf_single_product_title .= get_the_title();
@@ -1060,7 +838,6 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 //Generated Description @Since Version: 3.4
                 $desc = $data[$description_type];
 
-                //$desc = substr(get_the_content(), 0, $description_type);
                 $desc_attr = strip_tags($desc);
                 $wptf_each_row['description'] = "<td class='wptf_description'  data-product_description='" . esc_attr( $desc_attr ) . "'><p>" .  $desc . "</p></td>";
             }
@@ -1070,10 +847,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              */
             if ( isset( $wptf_permitted_td['category'] ) ) {
                 $wptf_single_category = false;
-                /**
-                 * $wptf_cotegory_col Define at before of TR (Table Row)
-                 * $wptf_cotegory_col = wc_get_product_category_list(get_the_ID());
-                 */
+  
                 $wptf_cotegory_col = wc_get_product_category_list( $data['id'] );
                 $wptf_single_category .= "<td class='wptf_category'>";
                 $wptf_single_category .= $wptf_cotegory_col;
@@ -1094,14 +868,12 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_each_row['tags'] = $wptf_single_tags;
             }
 
-
             /**
              * Product SKU Dispaly
              */
             if ( isset( $wptf_permitted_td['sku'] ) ) {
                 $wptf_each_row['sku'] = "<td data-sku='" . $product->get_sku() . "' class='wptf_sku'><p>" . $product->get_sku() . "</p></td>";
             }
-
 
             /**
              * Product Rating Dispaly
@@ -1110,8 +882,6 @@ function wptf_table_row_generator( $table_row_generator_array ){
             //Add here @version 1.0.4
             $wptf_average = $data['average_rating'];
             $wptf_product_rating = '<div class="star-rating" title="' . sprintf(__('Rated %s out of 5', 'woocommerce'), $wptf_average) . '"><span style="width:' . ( ( $wptf_average / 5 ) * 100 ) . '%"><strong itemprop="ratingValue" class="rating">' . $wptf_average . '</strong> ' . __('out of 5', 'woocommerce') . '</span></div>';
-
-
                 $wptf_each_row['rating'] = "<td class='wptf_rating woocommerce'><p>" . $wptf_product_rating . "</p></td>";
             }
 
@@ -1156,7 +926,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_single_check .= "<input data-product_type='" . $product->get_type() . "' id='check_id_{$temp_number}_" . $data['id'] . "' data-temp_number='{$temp_number}' data-product_id='" . $data['id'] . "' class='" . ( $product_type == 'grouped' || $product_type == 'variable' || $product_type == 'external' || ( $data['stock_status'] != 'instock' && $data['stock_status'] != 'onbackorder' ) ? 'disabled' : 'enabled' ) . " wptf_tabel_checkbox wptf_td_checkbox wptf_check_temp_{$temp_number}_pr_" . $data['id'] . " wptf_check_{$temp_number} wptf_inside_check_{$temp_number}' type='checkbox' value='0'><label for='check_id_{$temp_number}_" . $data['id'] . "'></label>";
                 $wptf_single_check .= " </td>";
                 $wptf_each_row['check'] = $wptf_single_check;
-            } //check   
+            }   
                 
             /**
              * For Variable Product
@@ -1172,7 +942,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $variable_for_total = true;
                 $row_class = 'data_product_variations woocommerce-variation-add-to-cart variations_button woocommerce-variation-add-to-cart-disabled';
                 $quote_class = 'variations_button disabled';
-                $variable = new WC_Product_Variable($data['id']);
+                $variable = new WC_Product_Variable( $data['id'] );
                 
                 $available_variations = $variable->get_available_variations();
                 $data_product_variations = htmlspecialchars( wp_json_encode( $available_variations ) );
@@ -1180,7 +950,10 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 
                 $attributes = $variable->get_variation_attributes();
                 $default_attributes = $variable->get_default_attributes(); //Added at 3.9.0
-                $variation_html = wptf_variations_attribute_to_select( $attributes, $data['id'], $default_attributes, $temp_number );                 
+                $variation_html = wptf_variations_attribute_to_select( $attributes, $data['id'], $default_attributes, $temp_number );      
+                $ajax_action = 'no_ajax_action';
+            }else{
+                $ajax_action = 'ajax_active';
             }
             
             
@@ -1198,18 +971,13 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $thousand_separator = wc_get_price_thousand_separator();
                 $number_of_decimal = wc_get_price_decimals();
                 $wptf_display_total = $data['price'] * $default_quantity;
-                $wptf_each_row['total'] = "<td data-number_of_decimal='" . esc_attr( $number_of_decimal ) . "' data-thousand_separator='" . esc_attr( $thousand_separator ) . "' data-price_decimal_separator='" . esc_attr( $price_decimal_separator ) . "' data-price='" . $data['price'] . "' data-currency='" . esc_attr( get_woocommerce_currency_symbol() ) . "' class='wptf_total " . ( $variable_for_total || !$data['price'] ? 'total_variaion' : 'total_general' ) . "'><strong>" . ( !$variable_for_total ? get_woocommerce_currency_symbol() . number_format( $wptf_display_total, $number_of_decimal, $price_decimal_separator, $thousand_separator ) : false ) . "</strong></td>"; // && $data['price']
+                $wptf_each_row['total'] = "<td data-number_of_decimal='" . esc_attr( $number_of_decimal ) . "' data-thousand_separator='" . esc_attr( $thousand_separator ) . "' data-price_decimal_separator='" . esc_attr( $price_decimal_separator ) . "' data-price='" . $data['price'] . "' data-currency='" . esc_attr( get_woocommerce_currency_symbol() ) . "' class='wptf_total " . ( $variable_for_total || !$data['price'] ? 'total_variaion' : 'total_general' ) . "'><strong>" . ( !$variable_for_total ? get_woocommerce_currency_symbol() . number_format( $wptf_display_total, $number_of_decimal, $price_decimal_separator, $thousand_separator ) : false ) . "</strong></td>";
             }
 
-
-            
-            
             //Out_of_stock class Variable
             $stock_status = $data['stock_status'];
             $stock_status_class = ( $stock_status == 'onbackorder' || $stock_status == 'instock' ? 'add_to_cart_button' : $stock_status . '_add_to_cart_button disabled' );
 
-            
-            
             /**
              * For WishList
              * @since 2.6
@@ -1217,30 +985,23 @@ function wptf_table_row_generator( $table_row_generator_array ){
             if ( isset( $wptf_permitted_td['wishlist'] ) ) {
                 $wptf_wishlist = false;
                 $wptf_wishlist .= "<td class='wptf_wishlist'  data-product_id='" . $data['id'] . "'> ";
-                $wptf_wishlist .= do_shortcode('[yith_wcwl_add_to_wishlist product_id='. $data['id'] .' icon="'. (get_option('yith_wcwl_add_to_wishlist_icon') != '' && get_option('yith_wcwl_use_button') == 'yes' ? get_option('yith_wcwl_add_to_wishlist_icon') : 'fa-heart') .'"]');
-        
+                $wptf_wishlist .= do_shortcode( '[yith_wcwl_add_to_wishlist product_id='. $data['id'] .' icon="'. (get_option( 'yith_wcwl_add_to_wishlist_icon' ) != '' && get_option( 'yith_wcwl_use_button' ) == 'yes' ? get_option( 'yith_wcwl_add_to_wishlist_icon' ) : 'fa-heart') .'"]' );
                 $wptf_wishlist .= "</td>";
                 $wptf_each_row['wishlist'] = $wptf_wishlist;
             }    
-            
-            
-                
+              
             /**
              * For Quote Request
              * @since 2.6
              */
             if ( isset( $wptf_permitted_td['quoterequest'] ) ) {
                 $wptf_nonce = wp_create_nonce( 'add-request-quote-' . $data['id'] );
-                //var_dump($wptf_nonce);
-                
+
                 $wptf_quoterequest = false;
-                $wptf_quoterequest .= "<td class='wptf_quoterequest'  data-product_id='" . $data['id'] . "'> ";
+                $wptf_quoterequest .= "<td class='wptf_quoterequest yith_request_temp_{$temp_number}_id_{$data['id']}_td'  data-product_id='" . $data['id'] . "'> ";
                 $Add_to_Quote = $config_value['yith_add_to_quote_text'];//'Add to Quote';
                 $data_message = '{"text":"'. $Add_to_Quote .'","adding":"' . $config_value['yith_add_to_quote_adding'] . '","added":"' . $config_value['yith_add_to_quote_added'] . '"}';
-                $wptf_quoterequest .= "<a data-yith_browse_list='{$config_value['yith_browse_list']}' data-yith_product_type='{$config_value['yith_product_type']}' data-response_msg='' data-msg='{$data_message}' data-wp_nonce='{$wptf_nonce}' data-quote_data='' data-variation='' data-variation_id='' data-product_id='{$data['id']}' class='{$quote_class} yith_request_temp_{$temp_number}_id_{$data['id']} yith_add_to_quote_request add-request-quote-button button' href='#' data-quantity='{$default_quantity}' data-selector='yith_request_temp_{$temp_number}_id_{$data['id']}'>{$Add_to_Quote}</a>";
-                //data-variation="{&quot;attribute_pa_color&quot;:&quot;red&quot;,&quot;attribute_logo&quot;:&quot;No&quot;}" data-variation_id="26"
-    
-                //$wptf_quoterequest .= do_action('woocommerce_after_add_to_cart_button', $data['id'], $product);;
+                $wptf_quoterequest .= "<a data-yith_browse_list='{$config_value['yith_browse_list']}' data-response_msg='' data-msg='{$data_message}' data-wp_nonce='{$wptf_nonce}' data-quote_data='' data-variation='' data-variation_id='' data-product_id='{$data['id']}' class='{$quote_class} yith_request_temp_{$temp_number}_id_{$data['id']} yith_add_to_quote_request add-request-quote-button button' href='#' data-quantity='{$default_quantity}' data-selector='yith_request_temp_{$temp_number}_id_{$data['id']}'>{$Add_to_Quote}</a>";
                 $wptf_quoterequest .= "</td>";
 
                 $wptf_each_row['quoterequest'] = $wptf_quoterequest;
@@ -1268,17 +1029,10 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @date 10.11.2018 d.m.y
              */
             if ( isset( $wptf_permitted_td['modified_date'] ) ) {
-                //$date = $data['date_created'];
-            $date_modified = $data['date_modified'];
-            //var_dump($date_modified);
-
-            //var_dump($date->date( get_option( 'date_format' ) ) );
-
-
+                $date_modified = $data['date_modified'];
                 $wptf_modified_date = false;
                 $wptf_modified_date .= "<td class='wptf_modified_date'> ";
                 $wptf_modified_date .= $date_modified->date( get_option( 'date_format' ) );
-        
                 $wptf_modified_date .= "</td>";
                 $wptf_each_row['modified_date'] = $wptf_modified_date;
             }  
@@ -1296,9 +1050,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
             if ( isset( $wptf_permitted_td['variations'] ) ) {
                 $wptf_variations = false;$wptf_varitions_col = true;
                 $wptf_variations .= "<td data-temp_number='{$temp_number}' class='{$row_class} wptf_variations wptf_variation_" . $data['id'] . "' data-quantity='1' data-product_id='" . $data['id'] . "' data-product_variations = '" . esc_attr( $data_product_variations ) . "'> ";
-            
                 $wptf_variations .= $variation_html;
-                
                 $wptf_variations .= "</td>";
                 $wptf_each_row['variations'] = $wptf_variations;
             }
@@ -1312,61 +1064,29 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 if( !$wptf_varitions_col ){
                     $wptf_single_action .= $variation_html;
                 }
-                //$wptf_single_action .= '<span class="wptf_product_price">';
-                /*
-                $wptf_single_action .= sprintf('<a rel="nofollow" href="%s" data-quantity="%s" data-product_id="%s" data-product_sku="%s" class="%s">%s</a>', 
-                        esc_url($product->add_to_cart_url()), 
-                        esc_attr(1), esc_attr($product->get_id()), 
-                        esc_attr($product->get_sku()), 
-                        esc_attr('button product_type_simple add_to_cart_button ajax_add_to_cart'), 
-                        esc_html($product->add_to_cart_text())
-                );
-                */
+                
                 $ajax_action_final = ( $product_type == 'grouped' || $product_type == 'external' ? 'no_ajax_action ' : $ajax_action . ' ' );//$ajax_action;
-               //var_dump($product->get_type());//external
                 if( $product_type == 'grouped' || $product_type == 'external' ){
                     $add_to_cart_url = $product->add_to_cart_url();
-                    
                 }else{
                     $add_to_cart_url = ( $ajax_action == 'no_ajax_action' ? get_the_permalink() : '?add-to-cart=' .  $data['id'] );// '?add-to-cart=' .  $data['id'];
-                    
                 }
-                //$add_to_cart_url = ( $product_type != 'external' ? '?add-to-cart=' .  $data['id'] : $product->add_to_cart_url() );//'?add-to-cart=' .  $data['id']; //home_url() . 
+                
                 $add_to_cart_text_final = ( $product_type == 'grouped' || $product_type == 'external' || $add_to_cart_text == ' ' ? $product->add_to_cart_text() : $add_to_cart_text );//'?add-to-cart=' .  $data['id']; //home_url() . 
                 $wptf_single_action .= apply_filters('woocommerce_loop_add_to_cart_link', 
                         sprintf('<a rel="nofollow" data-add_to_cart_url="%s" href="%s" data-quantity="%s" data-product_id="%s" data-product_sku="%s" class="%s">%s</a>', 
                                 esc_attr( $add_to_cart_url ),
-                                //'http://localhost/practice-wp/product-table/?add-to-cart=' . $data['id'] . '&attribute_borno=ETC&quantity=10', 
                                 esc_url( $add_to_cart_url ), 
-                                //esc_url( $product->add_to_cart_url() ), 
                                 esc_attr( $default_quantity ), //1 here was 1 before 2.8
                                 esc_attr($product->get_id()), 
                                 esc_attr($product->get_sku()), 
                                 esc_attr( $ajax_action_final . ( $row_class ? 'wptf_variation_product single_add_to_cart_button button alt disabled wc-variation-selection-needed wptf_woo_add_cart_button' : 'button wptf_woo_add_cart_button ' . $stock_status_class ) ), //ajax_add_to_cart  //|| !$data['price']
                                 esc_html( $add_to_cart_text_final )
-                                //esc_html($product->add_to_cart_text())
                         ), $product);
-
-
-                //woocommerce_template_loop_add_to_cart();
-                //$wptf_single_action .= '</span>';
                 $wptf_single_action .= " </td>";
-
                 $wptf_each_row['action'] = $wptf_single_action;
             }
-            
-            
-            //var_dump($table_column_keywords);
-            //var_dump($wptf_each_row);
-            /**
-            if(is_array($table_column_keywords) && count($table_column_keywords) > 0){
-                $final_row_data = false;
-                foreach($table_column_keywords as $each_keyword){
-                    $final_row_data .= ( isset($wptf_each_row[$each_keyword]) ? $wptf_each_row[$each_keyword] : false );
-                }
-            }
-             */
-            
+
             $html .= wptf_generate_each_row_data($table_column_keywords, $wptf_each_row);
             $html .= "</tr>"; //End of Table row
 
@@ -1375,7 +1095,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
         endwhile;
         //Moved reset query from here to end of table at version 4.3
     else:
-        $html .= apply_filters('wptf_product_not_found', 'Product Not found');
+        $html .= $config_value['product_not_founded'];
     endif;
     
     wp_reset_query(); //Added reset query before end Table just at Version 4.3
@@ -1419,7 +1139,6 @@ function wptf_texonomy_search_generator( $texonomy_keyword, $temp_number){
                 //Search box's Filter Sorting Added at Version 3.1
                 $customized_texonomy_boj = false;
                 foreach( $texonomy_boj as $item ){
-                    //
                     $name = $item->name;
                     $customized_texonomy_boj[$name] = $item;
                     
@@ -1427,13 +1146,10 @@ function wptf_texonomy_search_generator( $texonomy_keyword, $temp_number){
                 $customized_texonomy_boj = wptf_sorting_array( $customized_texonomy_boj, $config_value['sort_searchbox_filter'] );
                 
                 foreach( $customized_texonomy_boj as $item ){
-                    //$html .= "<label class='texonomy_label taxonomy_label_{$texonomy_keyword}'><input value='{$item->term_id}' name='texonomy_{$texonomy_keyword}' type='checkbox'>  {$item->name} ({$item->count})</label>";
-                    //$html .= "<label class='texonomy_label taxonomy_label_{$texonomy_keyword}'><input value='{$item->term_id}' name='texonomy_{$texonomy_keyword}' type='checkbox'>  {$item->name} ({$item->count})</label>";
                     $html .= "<span class='texonomy_checkbox_single'>";
                     $html .= "<input value='{$item->term_id}' id='{$texonomy_keyword}_{$temp_number}_{$item->term_id}'  class='texonomy_check_box texonomy_{$texonomy_keyword}' name='texonomy_{$texonomy_keyword}' type='checkbox'>";
                     $html .= "<label class='texonomy_label taxonomy_label_{$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}_{$item->term_id}'>{$item->name} <strong>({$item->count})</strong></label>";
                     $html .= "</span>";
-
                     //$html .= "<option value='{$item->term_id}' " . ( is_array($current_select_texonomies) && in_array($item->term_id, $current_select_texonomies) ? 'selected' : false ) . ">{$item->name} ({$item->count}) </option>";
                 }
             }
@@ -1489,19 +1205,14 @@ function wptf_texonomy_filter_generator( $texonomy_keyword, $temp_number ){
         }
         
         $label = $taxonomy_details->labels->singular_name;
-        //$label = $taxonomy_details->label;
-        //$label_all_items = $taxonomy_details->labels->all_items;
-        //$html .= "<div class='search_single search_single_texonomy search_single_{$texonomy_keyword}'>";
-        //$html .= "<label class='search_keyword_label {$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}'>" . __( 'Choose', 'wptf_pro' ) . " {$label}</label>";
         $html .= "<select data-temp_number='{$temp_number}' data-key='{$texonomy_keyword}' class='filter_select select2 filter filter_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}'>";
             $html .= "<option style='color:#aaa !important;' value=''>{$label}</option>";
             $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
-            //var_dump($texonomy_boj);
+
             if( count( $texonomy_boj ) > 0 ){
-                //var_dump($texonomy_boj);
+
                 $customized_texonomy_boj = false;
                 foreach( $texonomy_boj as $item ){
-                    //
                     $name = $item->name;
                     $customized_texonomy_boj[$name] = $item;
                     
@@ -1513,9 +1224,6 @@ function wptf_texonomy_filter_generator( $texonomy_keyword, $temp_number ){
                 }
             }
         $html .= "</select>";
-        //$html .= "</div>"; //End of .search_single
-    
-    
     return $html;
 }
 
@@ -1532,15 +1240,12 @@ function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'p
     $html .= "<div id='search_box_{$temp_number}' class='wptf_search_box search_box_{$temp_number}'>";
     $html .= '<div class="search_box_fixer">'; //Search_box inside fixer
     $html .= '<h3 class="search_box_label">' . $config_value['search_box_title'] . '</h3>';
-    //$html .= '<h3 class="search_box_label">' . __( 'Search Box (<small>All Fields Optional</small>)', 'wptf_pro' ) . '</h3>'; //Changed at Version 3.3
-    
     $html .= "<div class='search_box_wrapper'>";
     
     /**
      * Search Input Box
      * At Version 3.3, we have changed few features
      */
-    
     $html .= "<div class='search_single search_single_direct'>";
         
         $single_keyword = $config_value['search_box_searchkeyword'];//__( 'Search keyword', 'wptf_pro' );
@@ -1559,18 +1264,7 @@ function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'p
         $html .= '<option value="type" '. wptf_check_sortOrder( $order_by, 'type' ) .'>Type</option>';
         $html .= '<option value="comment_count" '. wptf_check_sortOrder( $order_by, 'comment_count' ) .'>Reviews</option>';
         $html .= '</select>';
-        /*
-        $html .= <<<EOF
 
-        <option value="name" selected>Name(Default)</option>
-        <option value="menu_order">Menu Order</option>
-        <option value="date">Date</option>
-        <option value="type">Type</option>
-        <option value="comment_count">Reviews</option>
-
-    </select>    
-EOF;
-*/
         $html .= "</div>";// End of .search_single_column
 
         $single_keyword = $config_value['search_box_order']; //__( 'Order', 'wptf_pro' );
@@ -1581,15 +1275,7 @@ EOF;
         $html .= '<option value="DESC" '. wptf_check_sortOrder( $order, 'DESC' ) .'>DESCENDING</option>';
         $html .= '<option value="random" '. wptf_check_sortOrder( $order, 'random' ) .'>Random</option>';
         $html .= '</select>';
-        /*
-$html .= <<<EOF
-<select data-key="order" id="order_{$temp_number}" class="query_box_direct_value select2" >  
-    <option value="ASC" selected>ASCENDING (Default)</option>
-    <option value="DESC">DESCENDING</option>
-    <option value="random">Random</option>
-</select>  
-EOF;
-*/
+
         $html .= "</div>";// End of .search_single_column
         
         
@@ -1608,13 +1294,7 @@ EOF;
            $html .= wptf_texonomy_search_generator( $texonomy_name,$temp_number ); 
         }
     }
-    /* This section has removed on update
-    // $current_select_texonomy : used as $product_cat_ids
-    $html .= wptf_texonomy_search_generator( 'product_cat',$temp_number );
-    $html .= wptf_texonomy_search_generator( 'product_tag',$temp_number );
-    $html .= wptf_texonomy_search_generator( 'size',$temp_number );
-    */
-    
+
     $html .= '</div>'; //End of .search_box_singles
     
     $html .= '<button data-type="query" data-temp_number="' . $temp_number . '" id="wptf_query_search_button_' . $temp_number . '" class="button wptf_search_button query_button wptf_query_search_button wptf_query_search_button_' . $temp_number . '">' . $config_value['search_button_text'] . '</button>';
@@ -1622,6 +1302,7 @@ EOF;
     $html .= '</div>';//End of .wptf_search_box
     return $html;
 }
+
 /**
  * Total Search box Generator
  * 
@@ -1647,7 +1328,6 @@ function wptf_filter_box($temp_number, $filter_keywords = false ){
     }
     if( $html_select ){
         $html .= "<label>" . __( $config_value['filter_text'], 'wptf_pro' ) . "</label>" . $html_select;
-        //$html .= "<label>" . __( 'Filter:', 'wptf_pro' ) . "</label>" . $html_select;
         $html .= '<a href="#" data-type="reset " data-temp_number="' . $temp_number . '" id="wptf_filter_reset_' . $temp_number . '" class="wptf_filter_reset wptf_filter_reset_' . $temp_number . '">' . __( $config_value['filter_reset_button'], 'wptf_pro' ) . '</a>';
     }
     return $html;

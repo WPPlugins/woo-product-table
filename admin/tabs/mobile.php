@@ -1,11 +1,11 @@
 <?php
-$meta_mobile =  get_post_meta($post->ID, 'mobile', true);
+$meta_mobile =  get_post_meta( $post->ID, 'mobile', true );
 ?>
-<div class="wptf_column">
-    <label class="wptf_label" for="wptf_table_mobile_responsive">Mobile Responsive</label>
+<div class="wptf_column wptf_disable_column">
+    <label class="wptf_label" for="wptf_table_mobile_responsive"><?php esc_html_e( 'Mobile Responsive', 'wptf_pro' ); ?></label>
     <select name="mobile[mobile_responsive]" data-name='mobile_responsive' id="wptf_table_mobile_responsive" class="wptf_fullwidth wptf_data_filed_atts" >
-        <option value="mobile_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'mobile_responsive' ? 'selected' : ''; ?>>Default (Yes Responsive)</option>
-        <option value="no_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'no_responsive' ? 'selected' : ''; ?>>No Responsive</option>
+        <option value="mobile_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'mobile_responsive' ? 'selected' : ''; ?>><?php esc_html_e( 'Default (Yes Responsive)', 'wptf_pro' ); ?></option>
+        <option value="no_responsive" <?php echo isset( $meta_mobile['mobile_responsive'] ) && $meta_mobile['mobile_responsive'] == 'no_responsive' ? 'selected' : 'selected'; ?>><?php esc_html_e( 'No Responsive', 'wptf_pro' ); ?></option>
     </select>
     
 </div>
@@ -13,9 +13,7 @@ $meta_mobile =  get_post_meta($post->ID, 'mobile', true);
 <?php
 $colums_disable_array = WPT_Product_Table::$colums_disable_array;
 $colums_disable_array = array_map(function($value){
-   $minus_from_disabledArray = array(
-        //'thumbnails',
-        //'description',
+    $minus_from_disabledArray = array(
         'quick',
         'wishlist',
         'quoterequest',
@@ -26,9 +24,9 @@ $colums_disable_array = array_map(function($value){
        'quoterequest',
         //'ssss',
     );
-    return !in_array($value, $minus_from_disabledArray) ? $value : false;
+    return !in_array( $value, $minus_from_disabledArray ) ? $value : false;
 }, $colums_disable_array);
-$colums_disable_array = array_filter($colums_disable_array);
+$colums_disable_array = array_filter( $colums_disable_array );
 $colums_disable_array[] = 'thumbnails';
 
 if( isset( $meta_mobile['disable'] ) && is_array( $meta_mobile['disable'] ) ){
@@ -37,21 +35,19 @@ if( isset( $meta_mobile['disable'] ) && is_array( $meta_mobile['disable'] ) ){
     $colums_disable_array = array();
 }
 
-$meta_column_array = $columns_array = get_post_meta($post->ID, 'column_array', true); //Getting value from updated column tab
+$meta_column_array = $columns_array = get_post_meta( $post->ID, 'column_array', true ); //Getting value from updated column tab
 if( !$meta_column_array && empty( $meta_column_array ) ){
     $columns_array = WPT_Product_Table::$columns_array;
 }
-unset($columns_array['product_title']);
-unset($columns_array['price']);
+unset( $columns_array['product_title'] );
+unset( $columns_array['price'] );
 
-unset($columns_array['action']);
-unset($columns_array['check']);
-
-//var_dump($meta_mobile['disable'],$colums_disable_array,$columns_array);
+unset( $columns_array['action'] );
+unset( $columns_array['check'] );
 ?>
 <ul id="wptf_keyword_hide_mobile">
-    <h1 style="color: #D01040;">Hide On Mobile</h1>
-    <p style="padding: 0;margin: 0;">Pleach check you column to hide from Mobile. For all type Table(Responsive or Non-Responsive).</p>
+    <h1 style="color: #D01040;"><?php esc_html_e( 'Hide On Mobile', 'wptf_pro' ); ?></h1>
+    <p style="padding: 0;margin: 0;"><?php esc_html_e( 'Pleach check you column to hide from Mobile. For all type Table(Responsive or Non-Responsive).', 'wptf_pro' ); ?></p>
     <hr>
         <?php
     foreach( $columns_array as $keyword => $title ){
@@ -61,13 +57,13 @@ unset($columns_array['check']);
             $enabled_class = $checked_attribute = '';
         }
     ?>
-    <li class="hide_on_mobile_permits <?php echo $enabled_class; ?> column_keyword_<?php echo $keyword; ?>">
+    <li class="hide_on_mobile_permits <?php echo $enabled_class; ?> column_keyword_<?php echo esc_attr( $keyword ); ?>">
         
         <div class="wptf_mobile_hide_keyword">
-            <b  data-column_title="<?php echo $title; ?>" data-keyword="<?php echo $keyword; ?>" class="mobile_issue_field <?php echo $keyword; ?>" type="text" ><?php echo $title; ?></b>
+            <b  data-column_title="<?php echo esc_attr( $title ); ?>" data-keyword="<?php echo esc_attr( $keyword ); ?>" class="mobile_issue_field <?php echo esc_attr( $keyword ); ?>" type="text" ><?php echo $title; ?></b>
         </div>
-        <span title="Move Handle" class="handle checkbox_handle">
-            <input  name="mobile[disable][]" value="<?php echo $keyword; ?>"  title="Active Inactive Column" class="checkbox_handle_input <?php echo $enabled_class; ?>" type="checkbox" data-column_keyword="<?php echo $keyword; ?>" <?php echo $checked_attribute; ?>>
+        <span title="<?php echo esc_attr( $keyword ); ?>"  title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' ); ?>" class="handle checkbox_handle">
+            <input  name="mobile[disable][]" value="<?php echo esc_attr( $keyword ); ?>"  title="<?php esc_attr_e( 'Active Inactive Column', 'wptf_pro' ); ?>" class="checkbox_handle_input <?php echo $enabled_class; ?>" type="checkbox" data-column_keyword="<?php echo esc_attr( $keyword ); ?>" <?php echo $checked_attribute; ?>>
         </span>
     </li>
     <?php
