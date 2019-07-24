@@ -5,19 +5,16 @@ $meta_column_array = $columns_array = get_post_meta( $post->ID, 'column_array', 
 if( !$meta_column_array && empty( $meta_column_array ) ){
     $columns_array = WPT_Product_Table::$columns_array;
 }
-$deactivated_forFree = array(
-    //'wishlist',
-    'total',
-    'Message',
-    //'quick',
-    'attribute',
-    'variations',
-    'check',
-    //'quoterequest',
-);
+
 $meta_enable_column_array = get_post_meta( $post->ID, 'enabled_column_array', true );
 $column_settings = get_post_meta( $post->ID, 'column_settings', true ); 
 
+$deactivated_forFree = array(
+    'quick',
+    'attribute',
+    'check',
+    'quoterequest',
+);
 ?>
 <ul id="wptf_column_sortable">
     <?php
@@ -36,7 +33,7 @@ $column_settings = get_post_meta( $post->ID, 'column_settings', true );
             }
         }
         $readOnly = ( $keyword == 'check' ? 'readonly' : false );
-        $only_premium_class = false;
+         $only_premium_class = false;
         if(in_array( $keyword,$deactivated_forFree )){
             $only_premium_class = 'only_premium_item';
         }
@@ -44,7 +41,7 @@ $column_settings = get_post_meta( $post->ID, 'column_settings', true );
     <li class="wptf_sortable_peritem <?php echo esc_attr( $enabled_class ); ?> column_keyword_<?php echo esc_attr( $keyword ); ?> <?php echo $only_premium_class; ?>">
         <span title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' );?>" class="handle"></span>
         <div class="wptf_shortable_data">
-            <input name="column_array[<?php echo $keyword; ?>]"  data-column_title="<?php echo esc_attr__( $title,'wptf_pro' ); ?>" data-keyword="<?php echo esc_attr( $keyword ); ?>" class="colum_data_input <?php echo esc_attr( $keyword ); ?>" type="text" value="<?php echo $title; ?>" <?php echo $readOnly; ?>>
+            <input placeholder="<?php echo $keyword; ?>" name="column_array[<?php echo $keyword; ?>]"  data-column_title="<?php echo esc_attr__( $title,'wptf_pro' ); ?>" data-keyword="<?php echo esc_attr( $keyword ); ?>" class="colum_data_input <?php echo esc_attr( $keyword ); ?>" type="text" value="<?php echo $title; ?>" <?php echo $readOnly; ?>>
         </div>
         <span title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' );?>" class="handle checkbox_handle">
             <input name="enabled_column_array[<?php echo $keyword; ?>]" value="<?php echo esc_attr__( $title ); ?>" title="<?php echo esc_html__( 'Active Inactive Column', 'wptf_pro' );?>" class="checkbox_handle_input <?php echo esc_attr( $enabled_class ); ?>" type="checkbox" data-column_keyword="<?php echo esc_attr( $keyword ); ?>" <?php echo $checked_attribute; ?>>
@@ -63,7 +60,7 @@ $column_settings = get_post_meta( $post->ID, 'column_settings', true );
         <div class="tax_cf_manager_column tax_cf_manager_choose_column">
             <label class="wptf_label"><?php esc_html_e( 'Choose Type', 'wptf_pro' );?></label>
             <select class="taxt_cf_type">
-                <option value="cf_"><?php esc_html_e( 'Custom Filed', 'wptf_pro' );?></option>
+                <option value="cf_"><?php esc_html_e( 'Custom Field', 'wptf_pro' );?></option>
                 <option value="tax_"><?php esc_html_e( 'Custom Taxonomy', 'wptf_pro' );?></option>
             </select>
         </div>
@@ -96,7 +93,7 @@ $column_settings = get_post_meta( $post->ID, 'column_settings', true );
     <br style="clear: both;">
 </div>
 <br>
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label style="display: inline;width: inherit;" class="wptf_label wptf_column_hide_unhide_tab" for="wptf_column_hide_unhide"><?php esc_html_e( 'Hide Table Head', 'wptf_pro' );?></label>
     <input style="width: 20px;height:20px;" name="column_settings[table_head]" type="checkbox" id="wptf_column_hide_unhide" <?php echo isset( $column_settings['table_head'] ) ? 'checked="checked"' : ''; ?>>
 </div>

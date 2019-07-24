@@ -1,17 +1,17 @@
 <?php
 /**
- * Plugin Name: WooCommerce Product Table - Super Fast
- * Plugin URI: https://codeastrology.com/woo-product-table-pro/free-woo-product-table/
+ * Plugin Name: Woo Product Table
+ * Plugin URI: http://wcproducttable.xyz/
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
  * Author: CodeAstrology
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 1.6
+ * Version: 1.7
  * Requires at least:    4.0.0
- * Tested up to:         5.1.1
+ * Tested up to:         5.2.2
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.5.7
+ * WC tested up to: 	 3.6.5
  * 
  * Text Domain: wptf_pro
  * Domain Path: /languages/
@@ -25,11 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Defining constant
  */
-define( 'WPTF_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
-define( 'WPTF_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
-define( "WPTF_BASE_URL", WP_PLUGIN_URL . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
-define( "WPTF_DIR_BASE", dirname( __FILE__ ) . '/' );
-define( "WPTF_BASE_DIR", str_replace( '\\', '/', WPTF_DIR_BASE ) );
+define( 'WPT_FREE_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
+define( 'WPT_FREE_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
+define( "WPT_FREE_BASE_URL", plugins_url() . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
+define( "WPT_FREE_DIR_BASE", dirname( __FILE__ ) . '/' );
+define( "WPT_FREE_BASE_DIR", str_replace( '\\', '/', WPT_FREE_DIR_BASE ) );
 
 /**
  * Default Configuration for WOO Product Table Pro
@@ -100,20 +100,17 @@ WPT_Product_Table::$colums_disable_array = array(
     'attribute',
     'variations',
     'Message',
-    'check',
 );
 
 //Set Style Selection Options.
 WPT_Product_Table::$style_form_options = array(
-    
-    'default'       =>  __( 'Default Style', 'wptf_pro' ),
     'custom'       =>  __( 'Customized Design', 'wptf_pro' ),
+    'default'       =>  __( 'Default Style', 'wptf_pro' ),
     'blacky'        =>  __( 'Beautifull Blacky', 'wptf_pro' ),
     'smart'         =>  __( 'Smart Thin', 'wptf_pro' ),
     'none'          =>  __( 'Select None', 'wptf_pro' ),
     'green'         =>  __( 'Green Style', 'wptf_pro' ),
     'blue'          =>  __( 'Blue Style', 'wptf_pro' ),
-    
 );
 /**
  * Set ShortCode text as Static Properties
@@ -132,6 +129,9 @@ WPT_Product_Table::$default = array(
     'plugin_name'           =>  WPT_Product_Table::getName(),
     'plugin_version'        =>  WPT_Product_Table::getVersion(),
     'footer_cart'           =>  'always_show', //hide_for_zerro
+    'footer_cart_size'           =>  '74',
+    'footer_bg_color'           =>  '#82bc08',
+    'footer_possition'           =>  'footer_possition',
     'sort_mini_filter'      =>  'ASC',
     'sort_searchbox_filter' =>  'ASC',
     'custom_add_to_cart'    =>  'add_cart_left_icon',
@@ -294,7 +294,7 @@ class WPT_Product_Table{
         * @since 1.0.0
         */
        $this->setPath($path_args);
-       
+
        /**
         * Set Constant
         * 
@@ -302,9 +302,9 @@ class WPT_Product_Table{
         */
        $this->setConstant($path_args);
         if( !class_exists( 'WOO_Product_Table' ) ):
-            //Load File
+        //Load File
             if( is_admin() ){
-                 require_once $this->path('BASE_DIR','admin/wpt_product_table_post.php');
+                 require_once $this->path('BASE_DIR','admin/wptf_product_table_post.php');
                  require_once $this->path('BASE_DIR','admin/post_metabox.php');
 
                  require_once $this->path('BASE_DIR','admin/menu_plugin_setting_link.php');
@@ -321,13 +321,6 @@ class WPT_Product_Table{
                 require_once $this->path('BASE_DIR','includes/shortcode.php');
             }else{
                 require_once $this->path('BASE_DIR','includes/no_woocommerce.php');
-            }
-        else:
-            if( is_admin() ){
-                 //wptf_product_table_post New added at 4.1 date: 19.01.2019 for making custom post type
-                require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
-                require_once $this->path('BASE_DIR','admin/menu_special_for_free.php'); //New added at 4.1 date: 19.01.2019
-
             }
         endif;
    }

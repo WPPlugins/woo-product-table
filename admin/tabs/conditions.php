@@ -12,7 +12,7 @@ $meta_conditions =  get_post_meta( $post->ID, 'conditions', true );
 </div>
 
 
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label class="wptf_label" for="wptf_table_sort_order_by"><?php esc_html_e( 'Order By', 'wptf_pro' ); ?></label>
     <select name="conditions[sort_order_by]" data-name='sort_order_by' id="wptf_table_sort_order_by" class="wptf_fullwidth wptf_data_filed_atts" >
         <option value="name" <?php echo isset( $meta_conditions['sort_order_by'] ) && $meta_conditions['sort_order_by'] == 'name' ? 'selected' : ''; ?>><?php esc_html_e( 'Name (Default)', 'wptf_pro' ); ?></option>
@@ -35,22 +35,23 @@ $meta_conditions =  get_post_meta( $post->ID, 'conditions', true );
         <option value="relevance" <?php echo isset( $meta_conditions['sort_order_by'] ) && $meta_conditions['sort_order_by'] == 'relevance' ? 'selected' : ''; ?>><?php esc_html_e( 'Relevance', 'wptf_pro' ); ?></option> 
         <option value="none" <?php echo isset( $meta_conditions['sort_order_by'] ) && $meta_conditions['sort_order_by'] == 'none' ? 'selected' : ''; ?>><?php esc_html_e( 'None', 'wptf_pro' ); ?></option>
     </select>
+    <p>Chose 'Custom_meta or custom_meta_value' - if you want to sort by price, model, sku, color itc. <b>For price or any number, Please chose <span>Custom Meta value(if number)</span></b></p>
 </div>
-<div style="display: none;" class="wptf_column" id="wptf_meta_value_wrapper">
+<div style="display: none;" class="wptf_column wptf_disable_column" id="wptf_meta_value_wrapper">
     <label class="wptf_label" for="wptf_product_meta_value_sort"><?php echo sprintf( esc_html__( 'Meta Value for [Custom Meta Value] of %s Custom Meta Value %s', 'wptf_pro' ),'<b>','</b>' ); ?></label>
-    <input name="conditions[meta_value_sort]" value="<?php echo isset( $meta_conditions['meta_value_sort'] ) ?$meta_conditions['meta_value_sort'] : ''; ?>" data-name='meta_value_sort' id="wptf_product_meta_value_sort" class="wptf_fullwidth wptf_data_filed_atts" type="text"  name="wptf_form_array[meta_value_sort]">
-    <p style="color: #00aef0;"><?php esc_html_e( 'Type your Right meta value here. EG: "_sku", there should now and space', 'wptf_pro' ); ?></p>
+    <input name="conditions[meta_value_sort]" value="<?php echo isset( $meta_conditions['meta_value_sort'] ) ? $meta_conditions['meta_value_sort'] : ''; ?>" data-name='meta_value_sort' id="wptf_product_meta_value_sort" class="wptf_fullwidth wptf_data_filed_atts" type="text">
+    <p style="color: #00aef0;"><?php esc_html_e( 'Type your Right meta value here. EG: "_sku,_price,_customNumber" - use any one only, there should now and space', 'wptf_pro' ); ?></p>
 </div>
 
 
 
-<div class="wptf_column">
+<div class="wptf_column wptf_disable_column">
     <label class="wptf_label" for="wptf_product_min_price"><?php esc_html_e( 'Set Minimum Price', 'wptf_pro' ); ?></label>
-    <input name="conditions[min_price]" data-name='min_price' value="<?php echo isset( $meta_conditions['min_price'] ) ?$meta_conditions['min_price'] : ''; ?>" id="wptf_product_min_price" class="wptf_fullwidth wptf_data_filed_atts" type="number"  name="wptf_form_array[wptf_product_min_price]" pattern="[0-9]*">
+    <input name="conditions[min_price]" data-name='min_price' value="<?php echo isset( $meta_conditions['min_price'] ) ?$meta_conditions['min_price'] : ''; ?>" id="wptf_product_min_price" class="wptf_fullwidth wptf_data_filed_atts" type="number" pattern="[0-9]*">
 </div>
-<div class="wptf_column">
+<div class="wptf_column wptf_disable_column">
     <label class="wptf_label" for="wptf_product_max_price"><?php esc_html_e( 'Set Maximum Price', 'wptf_pro' ); ?></label>
-    <input name="conditions[max_price]" data-name='max_price' value="<?php echo isset( $meta_conditions['max_price'] ) ?$meta_conditions['max_price'] : ''; ?>" id="wptf_product_max_price" class="wptf_fullwidth wptf_data_filed_atts" type="number"  name="wptf_form_array[wptf_product_max_price]" pattern="[0-9]*">
+    <input name="conditions[max_price]" data-name='max_price' value="<?php echo isset( $meta_conditions['max_price'] ) ?$meta_conditions['max_price'] : ''; ?>" id="wptf_product_max_price" class="wptf_fullwidth wptf_data_filed_atts" type="number" pattern="[0-9]*">
 </div>
 <div class="wptf_column">
     <label class="wptf_label" for="wptf_table_description_type"><?php esc_html_e( 'Description Type', 'wptf_pro' ); ?></label>
@@ -61,7 +62,7 @@ $meta_conditions =  get_post_meta( $post->ID, 'conditions', true );
     <p style="color: #0087be;"><?php echo sprintf( esc_html__( 'Here was %sdescription_lenght%s, But from 3.6, We have removed %sdescription_lenght%s', 'wptf_pro' ),'<b>','</b>','<b>','</b>' ); ?>.</p>
 </div>
 
-<div class="wptf_column">
+<div class="wptf_column wptf_disable_column">
     <label class="wptf_label" for="wptf_table_only_stock"><?php esc_html_e( 'Only Stock Product', 'wptf_pro' ); ?></label>
     <select name="conditions[only_stock]" data-name='only_stock' id="wptf_table_only_stock" class="wptf_fullwidth wptf_data_filed_atts" >
         <option value="no" <?php echo isset( $meta_conditions['only_stock'] ) && $meta_conditions['only_stock'] == 'no' ? 'selected' : ''; ?>><?php esc_html_e( 'All Product', 'wptf_pro' ); ?></option>
@@ -72,5 +73,5 @@ $meta_conditions =  get_post_meta( $post->ID, 'conditions', true );
 
 <div class="wptf_column">
     <label class="wptf_label" for="wptf_posts_per_page"><?php esc_html_e( 'Post Limit/Per Load Limit', 'wptf_pro' ); ?></label>
-    <input name="conditions[posts_per_page]" data-name='posts_per_page' value="<?php echo isset( $meta_conditions['posts_per_page'] ) ?$meta_conditions['posts_per_page'] : '20'; ?>" id="wptf_posts_per_page" class="wptf_fullwidth wptf_data_filed_atts" type="number"  name="" pattern="[0-9]*" placeholder="<?php esc_attr_e( 'Eg: 50 (for display 20 products', 'wptf_pro' ); ?>" value="20">
+    <input name="conditions[posts_per_page]" data-name='posts_per_page' value="<?php echo isset( $meta_conditions['posts_per_page'] ) ?$meta_conditions['posts_per_page'] : '20'; ?>" id="wptf_posts_per_page" class="wptf_fullwidth wptf_data_filed_atts" type="number" pattern="[0-9]*" placeholder="<?php esc_attr_e( 'Eg: 50 (for display 20 products', 'wptf_pro' ); ?>" value="20">
 </div>

@@ -26,7 +26,7 @@ function wptf_shortcode_generator( $atts = false ) {
     extract( shortcode_atts( $pairs, $atts ) );
     
     if( isset( $atts['id'] ) && !empty( $atts['id'] ) && is_numeric( $atts['id'] ) && get_post_type( (int) $atts['id'] ) == 'wpt_product_table' ){
-        $ID = (int) $atts['id'];
+        $ID = $table_ID = (int) $atts['id']; //Table ID added at V5.0. And as this part is already encapsule with if and return is false, so no need previous declearation
         //Used meta_key column_array, enabled_column_array, basics, conditions, mobile, search_n_filter, 
         $column_array = get_post_meta( $ID, 'column_array', true );
         $enabled_column_array = get_post_meta( $ID, 'enabled_column_array', true );
@@ -37,6 +37,8 @@ function wptf_shortcode_generator( $atts = false ) {
         $mobile = get_post_meta( $ID, 'mobile', true );
         $search_n_filter = get_post_meta( $ID, 'search_n_filter', true );
         $pagination = get_post_meta( $ID, 'pagination', true );
+        $config_value = wptf_get_config_value( $table_ID ); //Added at V5.0
+        array_unshift( $config_value, get_the_title( $ID ) ); //Added at V5.0
 
         //Collumn Setting part
         $table_column_title = !isset( $column_settings['table_head'] ) ? array_values( $enabled_column_array ) : false; //Table head availabe or not
@@ -45,22 +47,21 @@ function wptf_shortcode_generator( $atts = false ) {
         $product_cat_id_single = ( isset($atts['product_cat_ids']) && !empty( $atts['product_cat_ids'] ) ? $atts['product_cat_ids'] : false );
         //Basics Part
         $product_cat_ids = isset( $basics['product_cat_ids'] ) ? $basics['product_cat_ids'] : $product_cat_id_single;
+        $post_include = wptf_explode_string_to_array($basics['post_include']);
         $post_exclude = wptf_explode_string_to_array($basics['post_exclude']);
         $cat_explude = isset( $basics['cat_explude'] ) ? $basics['cat_explude'] : false;
         $product_tag_ids = isset( $basics['product_tag_ids'] ) ? $basics['product_tag_ids'] : false;
-        $ajax_action = $basics['ajax_action'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
-        $minicart_position = $basics['minicart_position'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
+        $ajax_action = 'ajax_active';//$basics['ajax_action'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
+        $minicart_position = 'top';//$basics['minicart_position'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
         $table_class = $basics['table_class'];//isset( $basics['ajax_action'] ) ? $basics['ajax_action'] : false;
-        $temp_number = $basics['temp_number'] + $ID;
+        $temp_number = $basics['temp_number'];// + $ID; //$ID has removed from temp_number
         $add_to_cart_text = $basics['add_to_cart_text'];
 
         
         $add_to_cart_selected_text = $basics['add_to_cart_selected_text'];
         $check_uncheck_text = $basics['check_uncheck_text'];
         $author = !empty( $basics['author'] ) ? $basics['author'] : false;
-        $author_name = !empty( $basics['author_name'] ) ? $basics['author_name'] : false; 
-        
-        
+        $author_name = !empty( $basics['author_name'] ) ? $basics['author_name'] : false;
         
         //Design Tab part and generat CSS in html as <style> tag
         $template = isset( $table_style['template'] ) ? $table_style['template'] : 'default'; //Default value for old version is 'default'
@@ -106,10 +107,9 @@ function wptf_shortcode_generator( $atts = false ) {
         $filter_keywords = wptf_explode_string_to_array( $search_n_filter['filter'] );
         
         //Pagination Start
-        $pagination_start = isset( $pagination['start'] ) ? $pagination['start'] : '1'; //1 FOR ENABLE, AND 0 FOR DISABLE //Default value 1 - Enable
+        $pagination_start = '0'; //isset( $pagination['start'] ) ? $pagination['start'] : '1'; //1 FOR ENABLE, AND 0 FOR DISABLE //Default value 1 - Enable
         
     }else{
-        
         return false;
     }
     /***************This will be out of If condition of ID's************************/ 
@@ -250,6 +250,18 @@ function wptf_shortcode_generator( $atts = false ) {
     }
     
     /**
+     * Post Include
+     * 
+     * @since 4.9
+     * @date 22/06/2019
+     */
+    if($post_include){
+        $args['post__in'] = $post_include;
+        $args['orderby'] = 'post__in';
+    }
+    
+    
+    /**
      * Post Exlucde
      * 
      * @since 1.0.4
@@ -258,6 +270,9 @@ function wptf_shortcode_generator( $atts = false ) {
     if($post_exclude){
         $args['post__not_in'] = $post_exclude;
     }
+    
+    //Table ID added to Args 
+    $args['table_ID'] = $table_ID; //Added at V5.0
     
     /**
      * Initialize Page Number
@@ -323,7 +338,7 @@ function wptf_shortcode_generator( $atts = false ) {
          * @since 1.9
          * @date 9.6.2018 d.m.y
          */
-        $html .= wptf_search_box( $temp_number, $texonomiy_keywords, $sort_order_by, $sort );
+        $html .= wptf_search_box( $temp_number, $texonomiy_keywords, $sort_order_by, $sort, $search_n_filter );
     }
     
     /**
@@ -609,7 +624,9 @@ EOF;
 function wptf_table_row_generator( $table_row_generator_array ){
     $html = false;
     //Getting WooProductTable Pro
-    $config_value = get_option('wptf_configure_options');
+    
+    $table_ID = $table_row_generator_array['args']['table_ID'];
+    $config_value = wptf_get_config_value( $table_ID );
     
     $args                   = $table_row_generator_array['args'];
     $table_column_keywords = $table_row_generator_array['wptf_table_column_keywords'];
@@ -623,7 +640,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
     $filter_box             = $table_row_generator_array['filter_box'];//Taxonomy Yes, or No
     $description_type = $table_row_generator_array['description_type'];
     $ajax_action            = $table_row_generator_array['ajax_action'];
-    
+
     if( $args == false || $table_column_keywords == false ){
         return false;
     }
@@ -646,26 +663,33 @@ function wptf_table_row_generator( $table_row_generator_array ){
             (Int) $id = $data['id'];     
             
             $taxonomy_class = 'filter_row ';
+            $data_tax = false;
             if( $filter_box && is_array( $filter_key ) && count( $filter_key ) > 0 ){
                 foreach( $filter_key as $tax_keyword){
                     $terms = wp_get_post_terms( $data['id'], $tax_keyword  );
+                    //var_dump($terms);
+                    $attr = "data-{$tax_keyword}=";
+                    //var_dump($tax_keyword);
+                    $attr_value = false;
                     if( is_array( $terms ) && count( $terms ) > 0 ){
                         foreach( $terms as $term ){
                             $taxonomy_class .= $tax_keyword . '_' . $temp_number . '_' . $term->term_id . ' ';
+                            $attr_value .= $term->term_id . ':' . $term->name . ', ';
                         }
                     }
+                    $data_tax .= $attr . '"' . $attr_value . '" ';
                 }
             }else{
                $taxonomy_class = 'no_filter'; 
             }
-            
+
             /**
              * Table Row and
              * And Table Data filed here will display
              * Based on Query
              */
             $wptf_each_row = false;
-            $html .= "<tr role='row' data-title='" . esc_attr( $data['name'] ) . "' data-product_id='" . $data['id'] . "' id='product_id_" . $data['id'] . "' class='visible_row wptf_row wptf_row_serial_$wptf_table_row_serial wptf_row_product_id_" . get_the_ID() . ' ' . $taxonomy_class . "'>";
+            $html .= "<tr role='row' data-title='" . esc_attr( $data['name'] ) . "' data-product_id='" . $data['id'] . "' id='product_id_" . $data['id'] . "' class='visible_row wptf_row wptf_row_serial_$wptf_table_row_serial wptf_row_product_id_" . get_the_ID() . ' ' . $taxonomy_class . "' {$data_tax}>";
             
             /**
              * Texonomy Handaler
@@ -693,14 +717,23 @@ function wptf_table_row_generator( $table_row_generator_array ){
             if(is_array( $customfield_key ) && count( $customfield_key ) > 0 ){
                 foreach( $customfield_key as $keyword ){
                    $generated_keyword = substr( $keyword, 3 );
-                    $customfield_content = '';
+                    $customfield_content = false;
                     $custom_meta = get_post_meta( $data['id'],$generated_keyword );
-                    //var_dump($generated_keyword);
-                    //var_dump($custom_meta);
-                    if( is_array( $custom_meta ) && isset( $custom_meta[0] ) ){
+                    if( function_exists( 'get_field' ) ){
+                        $acf_content = get_field( $generated_keyword );
+                        $customfield_content = !$acf_content ? false : $acf_content;
+                    }
+
+                    if( !$customfield_content && is_array( $custom_meta ) && isset( $custom_meta[0] ) ){
                         $customfield_content = $custom_meta[0];
                     }  
-                   $wptf_each_row[$keyword] = "<td class='wptf_{$keyword}'>" . do_shortcode( $customfield_content ) . "</td>";  
+                    
+                    if( is_string( $customfield_content ) ){
+                        $customfield_content == do_shortcode( $customfield_content );
+                    }else{
+                        $customfield_content = "";
+                    }
+                   $wptf_each_row[$keyword] = "<td class='wptf_{$keyword}'>" . $customfield_content . "</td>";  
                 }
             }
             
@@ -950,10 +983,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 
                 $attributes = $variable->get_variation_attributes();
                 $default_attributes = $variable->get_default_attributes(); //Added at 3.9.0
-                $variation_html = wptf_variations_attribute_to_select( $attributes, $data['id'], $default_attributes, $temp_number );      
-                $ajax_action = 'no_ajax_action';
-            }else{
-                $ajax_action = 'ajax_active';
+                $variation_html = wptf_variations_attribute_to_select( $attributes, $data['id'], $default_attributes, $temp_number );                 
             }
             
             
@@ -1110,9 +1140,12 @@ function wptf_table_row_generator( $table_row_generator_array ){
  * @param type $current_select_texonomies
  * @return string|boolean
  */
-function wptf_texonomy_search_generator( $texonomy_keyword, $temp_number){
+function wptf_texonomy_search_generator( $texonomy_keyword, $temp_number , $search_n_filter = false){
+    
+    $selected_taxs = isset( $search_n_filter[$texonomy_keyword] ) ? $search_n_filter[$texonomy_keyword] : false;
     //Added at 3.1 date: 10.9.2018
-    $config_value = get_option('wptf_configure_options');
+    //$config_value = get_option('wptf_configure_options');
+    $config_value = wptf_get_config_value( $temp_number ); //V5.0 temp number is post_ID , $table_ID
     $html = false;
     if( !$texonomy_keyword || is_array( $texonomy_keyword )){
         return false;
@@ -1123,38 +1156,52 @@ function wptf_texonomy_search_generator( $texonomy_keyword, $temp_number){
      */
     $texonomy_sarch_args = array('hide_empty' => true,'orderby' => 'count','order' => 'DESC');
     
-        $taxonomy_details = get_taxonomy( $texonomy_keyword );
-        if( !$taxonomy_details ){
-            return false;
-        }
-        $label = $taxonomy_details->label;
-        $label_all_items = $taxonomy_details->labels->all_items;
-        $html .= "<div class='search_single search_single_texonomy search_single_{$texonomy_keyword}'>";
-        $html .= "<label class='search_keyword_label {$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}'>" . __( 'Choose', 'wptf_pro' ) . " {$label}</label>";
-        $html .= "<p data-key='{$texonomy_keyword}' class='search_select query search_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}' multiple>";
-            //$html .= "<option value=''>{$label_all_items}</option>";
-            $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
-            if( count( $texonomy_boj ) > 0 ){
-                
-                //Search box's Filter Sorting Added at Version 3.1
-                $customized_texonomy_boj = false;
-                foreach( $texonomy_boj as $item ){
-                    $name = $item->name;
-                    $customized_texonomy_boj[$name] = $item;
-                    
-                }
-                $customized_texonomy_boj = wptf_sorting_array( $customized_texonomy_boj, $config_value['sort_searchbox_filter'] );
-                
-                foreach( $customized_texonomy_boj as $item ){
-                    $html .= "<span class='texonomy_checkbox_single'>";
-                    $html .= "<input value='{$item->term_id}' id='{$texonomy_keyword}_{$temp_number}_{$item->term_id}'  class='texonomy_check_box texonomy_{$texonomy_keyword}' name='texonomy_{$texonomy_keyword}' type='checkbox'>";
-                    $html .= "<label class='texonomy_label taxonomy_label_{$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}_{$item->term_id}'>{$item->name} <strong>({$item->count})</strong></label>";
-                    $html .= "</span>";
-                    //$html .= "<option value='{$item->term_id}' " . ( is_array($current_select_texonomies) && in_array($item->term_id, $current_select_texonomies) ? 'selected' : false ) . ">{$item->name} ({$item->count}) </option>";
-                }
+    $taxonomy_details = get_taxonomy( $texonomy_keyword );
+
+    if( !$taxonomy_details ){
+        return false;
+    }
+    $label = $taxonomy_details->labels->menu_name;//label;
+    $label_all_items = $taxonomy_details->labels->all_items;
+    $html .= "<div class='search_single search_single_texonomy search_single_{$texonomy_keyword}'>";
+    $html .= "<label class='search_keyword_label {$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}'>{$label}</label>";
+    
+
+    $html .= "<select data-key='{$texonomy_keyword}' class='search_select query search_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}' multiple>";
+    //$html .= "<option value=''>{$label_all_items}</option>";
+    $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
+    if( count( $texonomy_boj ) > 0 ){
+        //Search box's Filter Sorting Added at Version 3.1
+        $customized_texonomy_boj = false;
+
+        if( $selected_taxs && is_array( $selected_taxs ) && count( $selected_taxs ) > 0 ){
+            foreach( $selected_taxs as $termID ){
+                $singleTerm = get_term( $termID );
+                $name = $singleTerm->name;
+                $customized_texonomy_boj[$name] = $singleTerm;
             }
-        $html .= "</p>";
-        $html .= "</div>"; //End of .search_single
+        }else{
+            foreach( $texonomy_boj as $item ){
+                $name = $item->name;
+                $customized_texonomy_boj[$name] = $item;
+
+            }
+            $customized_texonomy_boj = wptf_sorting_array( $customized_texonomy_boj, $config_value['sort_searchbox_filter'] );
+        }
+        
+
+        foreach( $customized_texonomy_boj as $item ){
+            $html .= "<option value='{$item->term_id}'>{$item->name} ({$item->count}) </option>";
+        }
+    }
+    $html .= "</select>";
+
+        
+        
+        
+        
+        
+    $html .= "</div>"; //End of .search_single
     
     
     return $html;
@@ -1187,8 +1234,8 @@ function wptf_sorting_array( $array, $sorting_type ){
  */
 function wptf_texonomy_filter_generator( $texonomy_keyword, $temp_number ){
     //Getting data from options
-    $config_value = get_option('wptf_configure_options');
-    
+    //$config_value = get_option('wptf_configure_options');
+    $config_value = wptf_get_config_value( $temp_number ); //V5.0 temp number is post_ID , $table_ID
     $html = false;
     if( !$texonomy_keyword || is_array( $texonomy_keyword )){
         return false;
@@ -1205,10 +1252,10 @@ function wptf_texonomy_filter_generator( $texonomy_keyword, $temp_number ){
         }
         
         $label = $taxonomy_details->labels->singular_name;
-        $html .= "<select data-temp_number='{$temp_number}' data-key='{$texonomy_keyword}' class='filter_select select2 filter filter_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}'>";
-            $html .= "<option style='color:#aaa !important;' value=''>{$label}</option>";
-            $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
+        $html .= "<select data-temp_number='{$temp_number}' data-key='{$texonomy_keyword}' data-label='{$label}' class='filter_select select2 filter filter_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}'>";
 
+            $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
+            /*
             if( count( $texonomy_boj ) > 0 ){
 
                 $customized_texonomy_boj = false;
@@ -1223,6 +1270,7 @@ function wptf_texonomy_filter_generator( $texonomy_keyword, $temp_number ){
                     //$html .= "<option value='{$item->term_id}' " . ( is_array($current_select_texonomies) && in_array($item->term_id, $current_select_texonomies) ? 'selected' : false ) . ">{$item->name} ({$item->count}) </option>";
                 }
             }
+            */
         $html .= "</select>";
     return $html;
 }
@@ -1232,10 +1280,12 @@ function wptf_texonomy_filter_generator( $texonomy_keyword, $temp_number ){
  * 
  * @param type $temp_number It's a Temporay Number for each Table,
  * @param type $search_box_texonomiy_keyword Obviously should be a Array, for product_cat tag etc
+ * @param int $search_n_filter getting search and fileter meta
  * @return string
  */
-function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'product_cat', 'product_tag' ), $order_by = false, $order = false ){
-    $config_value = get_option('wptf_configure_options');
+function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'product_cat', 'product_tag' ), $order_by = false, $order = false, $search_n_filter = false ){
+    //$config_value = get_option('wptf_configure_options');
+    $config_value = wptf_get_config_value( $temp_number ); //V5.0 temp number is post_ID , $table_ID
     $html = false;
     $html .= "<div id='search_box_{$temp_number}' class='wptf_search_box search_box_{$temp_number}'>";
     $html .= '<div class="search_box_fixer">'; //Search_box inside fixer
@@ -1291,7 +1341,7 @@ function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'p
      */
     if( is_array( $search_box_texonomiy_keyword ) && count( $search_box_texonomiy_keyword ) > 0 ){
         foreach( $search_box_texonomiy_keyword as $texonomy_name ){
-           $html .= wptf_texonomy_search_generator( $texonomy_name,$temp_number ); 
+           $html .= wptf_texonomy_search_generator( $texonomy_name,$temp_number, $search_n_filter ); 
         }
     }
 
@@ -1312,8 +1362,8 @@ function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'p
  */
 function wptf_filter_box($temp_number, $filter_keywords = false ){
     $html = $html_select = false;
-    $config_value = get_option('wptf_configure_options');
-    
+    //$config_value = get_option('wptf_configure_options');
+    $config_value = wptf_get_config_value( $temp_number ); //V5.0 temp number is post_ID , $table_ID
     /**
      * Texonomies Handle based on $search_box_texonomiy_keyword
      * Default cat and tag for product

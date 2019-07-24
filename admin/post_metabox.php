@@ -22,7 +22,7 @@ function wptf_shortcode_metabox_render(){
     global $post;
     $curent_post_id = $post->ID;
     $post_title = preg_replace( '/[#$%^&*()+=\-\[\]\';,.\/{}|":<>?~\\\\]/',"$1", $post->post_title );
-    echo '<input type="text" value="[Product_Table ID=\'' . $curent_post_id . '\' name=\'' . $post_title . '\']" class="wptf_auto_select_n_copy wptf_meta_box_shortcode mb-text-input mb-field" id="wptf_metabox_copy_content" readonly>'; // class='wptf_auto_select_n_copy'
+    echo '<input type="text" value="[Product_Table id=\'' . $curent_post_id . '\' name=\'' . $post_title . '\']" class="wptf_auto_select_n_copy wptf_meta_box_shortcode mb-text-input mb-field" id="wptf_metabox_copy_content" readonly>'; // class='wptf_auto_select_n_copy'
     echo '<a style="display:none;"  class="button button-primary wptf_copy_button_metabox" data-target_id="wptf_metabox_copy_content">Copy</a>';
     echo '<p style="color: green;font-weight:bold;display:none; padding-left: 12px;" class="wptf_metabox_copy_content"></p>';
   
@@ -76,6 +76,9 @@ function wptf_shortcode_configuration_metabox_save_meta( $post_id, $post ) { // 
     
     //Pagination
     update_post_meta( $post_id, 'pagination', $_POST['pagination'] );
+    
+    //Pagination
+    update_post_meta( $post_id, 'config', $_POST['config'] );
     
     
     

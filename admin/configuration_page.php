@@ -16,7 +16,7 @@ function wptf_selected(  $keyword, $gotten_value ){
  * @since 2.4
  */
 function wptf_configuration_page(){
-    
+
     if( isset( $_POST['data'] ) && isset( $_POST['reset_button'] ) ){
         //Reset 
         $value = WPT_Product_Table::$default;
@@ -25,60 +25,42 @@ function wptf_configuration_page(){
     }else if( isset( $_POST['data'] ) && isset( $_POST['configure_submit'] ) ){
         //configure_submit
         $value = ( is_array( $_POST['data'] ) ? $_POST['data'] : false  );
-        
          //Update Maintenace for Free Version, So that always keep default value
         //since 1.4 (04-12-18)
         $default = get_option('wptf_configure_options');
-        $value['sort_searchbox_filter'] = $default['sort_searchbox_filter'];
+        
+          
+        $value['footer_bg_color'] = $default['footer_bg_color'];
+        $value['footer_possition'] = $default['footer_possition'];
+        $value['footer_cart_size'] = $default['footer_cart_size'];
+        
         $value['thumbs_image_size'] = $default['thumbs_image_size'];
         $value['all_selected_direct_checkout'] = $default['all_selected_direct_checkout'];
         $value['product_direct_checkout'] = $default['product_direct_checkout'];
         $value['instant_search_filter'] = $default['instant_search_filter'];
-        $value['instant_search_text'] = $default['instant_search_text'];
         $value['disable_cat_tag_link'] = $default['disable_cat_tag_link'];
         $value['disable_product_link'] = $default['disable_product_link'];
-        $value['load_more_text'] = $default['load_more_text'];
-        $value['search_keyword_text'] = $default['search_keyword_text'];
-        $value['quick_view_btn_text'] = $default['quick_view_btn_text'];
-        $value['search_button_text'] = $default['search_button_text'];
-        $value['item'] = $default['item'];
-        $value['items'] = $default['items'];
-        $value['search_box_title'] = $default['search_box_title'];
-        $value['search_box_searchkeyword'] = $default['search_box_searchkeyword'];
-        $value['search_box_orderby'] = $default['search_box_orderby'];
-        $value['search_box_order'] = $default['search_box_order'];
-
-        $value['right_combination_message'] = $default['right_combination_message'];
-        $value['right_combination_message_alt'] = $default['right_combination_message_alt'];
-        $value['select_all_items_message'] = $default['select_all_items_message'];
-        $value['no_more_query_message'] = $default['no_more_query_message'];
-        $value['adding_in_progress'] = $default['adding_in_progress'];
-        $value['no_right_combination'] = $default['no_right_combination'];
-        $value['type_your_message'] = $default['type_your_message'];
-        $value['loading_more_text'] = $default['loading_more_text'];
-        $value['yith_browse_list'] = $default['yith_browse_list'];
-        $value['yith_add_to_quote_text'] = $default['yith_add_to_quote_text'];
-        $value['yith_add_to_quote_adding'] = $default['yith_add_to_quote_adding'];
-        $value['yith_add_to_quote_added'] = $default['yith_add_to_quote_added'];
-        $value['filter_reset_button'] = $default['filter_reset_button'];
         
-        
-
-        $value['out_of_stock_message'] = $default['out_of_stock_message'];
-        $value['sorry_out_of_stock'] = $default['sorry_out_of_stock'];
+        $value['table_in_stock'] = $default['table_in_stock'];
+        $value['table_out_of_stock'] = $default['table_out_of_stock'];
+        $value['table_on_back_order'] = $default['table_on_back_order'];
         $value['popup_notice'] = $default['popup_notice'];
+        
         update_option( 'wptf_configure_options',  $value );
     }
     $current_config_value = get_option( 'wptf_configure_options' );
     ?>
     <div class="wrap wptf_wrap wptf_configure_page">
-        <h2 class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span></h2>
-        <hr>
-        <h3 style="color: #d00;">Old shortcode System has been removed. such: [Product_Table column_keywords='' column_title=''] or [WPT_SHOP]</h3>
-        <hr>
-        <h1><?php esc_html_e( 'Table Configuration', 'wptf_pro' );?></h1>
+        <h2></h2>
         <div id="wptf_configuration_form" class="wptf_leftside">
+            
+            <h2 style="padding-left: 15px;" class="plugin_name"><?php echo WPT_Product_Table::getName(); ?> <span class="plugin_version">v <?php echo WPT_Product_Table::getVersion(); ?></span></h2>
+        
             <div style="padding-top: 15px;padding-bottom: 15px;" class="fieldwrap wptf_result_footer">
+                <br style="clear: both;">
+            <h1 style="padding-left: 15px;"><?php esc_html_e( 'Common Configuration', 'wptf_pro' );?></h1>
+            <p style="padding-left: 10px;"><?php esc_html_e( 'Remember: Each product table has individual configuration, which will be considered as first priority. But this configuration has no "First Priority".', 'wptf_pro' );?></p>
+            <br>
                 <form action="" method="POST">
                     <input name="data[plugin_version]" type="hidden" value="<?php echo WPT_Product_Table::getVersion(); ?>" style="">
                     <input name="data[plugin_name]" type="hidden" value="<?php echo WPT_Product_Table::getName(); ?>" style="">
@@ -101,17 +83,49 @@ function wptf_configuration_page(){
                             </tr>
                             <tr>
                                 <div class="wptf_column">
-                                    <th><label class="wptf_label" for="wpt_table_hide_for_zerro"><?php esc_html_e( 'Footer Cart Option', 'wpt_pro' );?></label></th>
+                                    <th><label class="wptf_label" for="wptf_table_footer_cart"><?php esc_html_e( 'Footer Cart Option', 'wptf_pro' );?></label></th>
                                     <td>
-                                        <select name="data[footer_cart]" id="wpt_table_hide_for_zerro" class="wpt_fullwidth" >
-                                            <option value="hide_for_zerro" <?php wptf_selected( 'footer_cart',  'hide_for_zerro' );?>><?php esc_html_e( 'Hide for Zeor', 'wpt_pro' );?></option>
-                                            <option value="always_show" <?php wptf_selected( 'footer_cart',  'always_show' );?>><?php esc_html_e( 'Always Show', 'wpt_pro' );?></option>
-                                            <option value="always_hide" <?php wptf_selected( 'footer_cart',  'always_hide' );?>><?php esc_html_e( 'Always Hide', 'wpt_pro' );?></option>
+                                        <select name="data[footer_cart]" id="wptf_table_footer_cart" class="wptf_fullwidth" >
+                                            <option value="hide_for_zerro" <?php wptf_selected( 'footer_cart',  'hide_for_zerro' );?>><?php esc_html_e( 'Hide for Zero', 'wptf_pro' );?></option>
+                                            <option value="always_show" <?php wptf_selected( 'footer_cart',  'always_show' );?>><?php esc_html_e( 'Always Show', 'wptf_pro' );?></option>
+                                            <option value="always_hide" <?php wptf_selected( 'footer_cart',  'always_hide' );?>><?php esc_html_e( 'Always Hide', 'wptf_pro' );?></option>
                                         </select>
 
                                     </td>
                                  </div>
                             </tr>
+                            <tr class="only_for_premium"> 
+                                <div class="wptf_column">
+                                    <th> <label for="wptf_table_footer_bg_color" class="wptf_label"><?php esc_html_e( 'Footer Cart BG Color', 'wptf_pro' );?></label></th>
+                                    <td>
+                                      <input name="data[footer_bg_color]" class="wptf_data_filed_atts wptf_color_picker" value="<?php echo $current_config_value['footer_bg_color']; ?>" id="wptf_table_footer_bg_colort" type="text" placeholder="<?php esc_attr_e( 'BG Color', 'wptf_pro' );?>">
+                                    </td>
+                                 </div>
+                            </tr>
+                            <tr class="only_for_premium">
+                                <div class="wptf_column">
+                                    <th><label class="wptf_label" for="wptf_table_footer_possition"><?php esc_html_e( 'Footer Cart Position', 'wptf_pro' );?></label></th>
+                                    <td>
+                                        <select name="data[footer_possition]" id="wptf_table_footer_possition" class="wptf_fullwidth" >
+                                            <option value="bottom_right" <?php wptf_selected( 'footer_possition',  'bottom_right' );?>><?php esc_html_e( 'Bottom Right', 'wptf_pro' );?></option>
+                                            <option value="bottom_left" <?php wptf_selected( 'footer_possition',  'bottom_left' );?>><?php esc_html_e( 'Bottom Left', 'wptf_pro' );?></option>
+                                            <option value="top_right" <?php wptf_selected( 'footer_possition',  'top_right' );?>><?php esc_html_e( 'Top Right', 'wptf_pro' );?></option>
+                                            <option value="top_left" <?php wptf_selected( 'footer_possition',  'top_left' );?>><?php esc_html_e( 'Top Left', 'wptf_pro' );?></option>
+                                        </select>
+
+                                    </td>
+                                 </div>
+                            </tr>
+                            
+                            <tr class="only_for_premium">
+                                <div class="wptf_column">
+                                    <th><label class="wptf_label" for="wptf_table_footer_cart_size"><?php echo sprintf( esc_html__('Footer Cart Size %s[Only Int]%s', 'wptf_pro'),'<small>', '</small>' );?></label></th>
+                                    <td>
+                                        <input name="data[footer_cart_size]" class="wptf_data_filed_atts" value="<?php echo $current_config_value['footer_cart_size']; ?>" id="wptf_table_thumbs_image_size" type="number" placeholder="<?php esc_attr_e( 'Default Size. eg: 70', 'wptf_pro' );?>" min="50" max="" pattern="[0-9]*" inputmode="numeric">
+                                    </td>
+                                 </div>
+                            </tr>
+                            
                             
                             <tr>
                                 <div class="wptf_column">
@@ -126,7 +140,8 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label class="wptf_label" for="wptf_table_sort_searchbox_filter"><?php esc_html_e( 'Search Box Taxonomy Sorting', 'wptf_pro' );?></label></th>
                                     <td>
@@ -161,7 +176,7 @@ function wptf_configuration_page(){
                             </tr>
                             
                             
-                            <tr> 
+                            <tr class="only_for_premium"> 
                                 <!-- New at Version: 3.1 -->
                                 <div class="wptf_column">
                                     <th><label class="wptf_label" for="wptf_table_thumbs_lightbox"><?php esc_html_e( 'Thumbs Image LightBox', 'wptf_pro' );?></label></th>
@@ -184,7 +199,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr> 
+                            <tr class="only_for_premium"> 
                                 <div class="wptf_column">
                                     <th>  <label class="wptf_label" for="wptf_table_product_link_target"><?php esc_html_e( 'Product Link Open Type', 'wptf_pro' );?></label>
                                     <td>
@@ -229,7 +244,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr> 
+                            <tr class="only_for_premium"> 
                                 <div class="wptf_column">
                                     <th> <label class="wptf_label" for="wptf_table_disable_loading_more"><?php echo sprintf( esc_html__('Disable %s[Load More]%s Button', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -257,7 +272,7 @@ function wptf_configuration_page(){
                     <span class="configure_section_title"><?php esc_html_e( 'Label Text', 'wptf_pro' );?></span>
                     <table class="wptf_config_form">
                         <tbody>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_product_not_founded" class="wptf_label"><?php echo sprintf( esc_html__('%s[Products Not founded!]%s - Message Text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -266,7 +281,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                             
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_load_more_text" class="wptf_label"><?php echo sprintf( esc_html__('%s[Load More]%s - Button Text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -275,7 +290,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                             
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th>   <label for="wptf_table_search_button_text" class="wptf_label"><?php echo sprintf( esc_html__('%s[Search]%s - Button Text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -283,7 +298,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_search_keyword_text" class="wptf_label"><?php echo sprintf( esc_html__( '%s[Search Keyword]%s - Text',  'wptf_pro' ), '<b>',  '</b>'  );?></label></th>
                                     <td>
@@ -292,7 +307,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                             
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_loading_more_text" class="wptf_label"><?php  echo sprintf( esc_html__('%s[Loading..]%s - Button Text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -300,7 +315,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_instant_search_textt" class="wptf_label"><?php echo sprintf( esc_html__('%s[Instance Search]%s - Text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -325,7 +340,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                            
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_item" class="wptf_label"><?php esc_html_e( 'Item [for Singular]', 'wptf_pro' );?></label></th>
                                     <td>
@@ -333,7 +348,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_item" class="wptf_label"><?php esc_html_e( 'Item [for Plural]', 'wptf_pro' );?></label></th>
                                     <td>
@@ -342,7 +357,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                             
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_item" class="wptf_label"><?php esc_html_e( 'Add to Cart all selected [Added] Text', 'wptf_pro' );?></label></th>
                                     <td>
@@ -352,7 +367,7 @@ function wptf_configuration_page(){
 
                             </tr>
                             
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_search_box_title" class="wptf_label"><?php esc_html_e( 'Search Box title', 'wptf_pro' );?></label></th>
                                     <td>
@@ -360,7 +375,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_search_box_searchkeyword" class="wptf_label"><?php esc_html_e( 'Search Keyword text', 'wptf_pro' );?></label></th>
                                     <td>
@@ -368,7 +383,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_search_box_orderby" class="wptf_label"><?php esc_html_e( 'SearchBox Order By text', 'wptf_pro' );?></label></label></th>
                                     <td>
@@ -376,7 +391,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_search_box_order" class="wptf_label"><?php esc_html_e( 'SearchBox Order text', 'wptf_pro' );?></label></label></th>
                                     <td>
@@ -389,7 +404,7 @@ function wptf_configuration_page(){
                     <span class="configure_section_title"><?php echo sprintf( esc_html__('External Plugin\'s %s[YITH]%s ', 'wptf_pro'),'<span style="color: orange; font-size: 18px;">', '</span>' );?></span>
                     <table class="wptf_config_form external_plugin">
                         <tbody>
-                             <tr class="only_for_premium"> 
+                             <tr> 
                                 <!-- Quick View Button Text -->
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_quick_view_btn_text" class="wptf_label"><?php echo sprintf( esc_html__('%s[Quick View]%s - Button Text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
@@ -400,7 +415,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                             
-                             <tr class="only_for_premium"> 
+                             <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_yith_browse_list" class="wptf_label"><?php echo sprintf( esc_html__('%s[Browse Quote list]%s - text ', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -408,7 +423,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_yith_add_to_quote_text" class="wptf_label"><?php echo sprintf( esc_html__('%s[Add to Quote]%s - button text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -416,7 +431,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_yith_add_to_quote_adding" class="wptf_label"><?php echo sprintf( esc_html__('%s[Quote Adding]%s - text', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -424,7 +439,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label for="wptf_table_yith_add_to_quote_added" class="wptf_label"><?php echo sprintf( esc_html__('%s[Quote Added]%s - text ', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
@@ -438,7 +453,7 @@ function wptf_configuration_page(){
                     <span class="configure_section_title"><?php echo sprintf( esc_html__('Table\'s Default Content %sSince 3.3%s', 'wptf_pro'), '<small style="color: orange; font-size: 12px;">', '</small>' );?></span>
                     <table class="wptf_config_form">
                         <tbody>
-                            <tr>
+                            <tr class="only_for_premium">
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_table_in_stock" class="wptf_label"><?php esc_html_e( '[In Stock] for Table Column', 'wptf_pro' );?></label></th>
                                     <td>
@@ -446,7 +461,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr>
+                            <tr class="only_for_premium">
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_table_out_of_stock" class="wptf_label"><?php esc_html_e( '[Out of Stock] for Table Column', 'wptf_pro' );?></label></th>
                                     <td>
@@ -455,7 +470,7 @@ function wptf_configuration_page(){
                                  </div>
                             </tr>
                             
-                            <tr>
+                            <tr class="only_for_premium">
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_table_on_back_order" class="wptf_label"><?php esc_html_e( '[On Back Order] for Table Column', 'wptf_pro' );?></label></th>
                                     <td>
@@ -472,7 +487,7 @@ function wptf_configuration_page(){
                     <span class="configure_section_title"><?php esc_html_e( 'All Messages', 'wptf_pro' );?></span>
                     <table class="wptf_config_form wptf_all_messages">
                         <tbody>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_right_combination_message" class="wptf_label"><?php esc_html_e( 'Variations [Not available] Message', 'wptf_pro' );?></label></th>
                                     <td> 
@@ -480,7 +495,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_right_combination_message_alt" class="wptf_label"><?php esc_html_e( '[Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -488,7 +503,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_select_all_items_message" class="wptf_label"><?php esc_html_e( '[Please select all items.] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -496,7 +511,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_out_of_stock_message" class="wptf_label"><?php esc_html_e( '[Out of Stock] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -504,7 +519,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_no_more_query_message" class="wptf_label"><?php esc_html_e( '[There is no more products based on current Query.] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -512,7 +527,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_out_of_stock_message" class="wptf_label"><?php esc_html_e( '[ Adding in Progress ] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -520,7 +535,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_out_of_stock_message" class="wptf_label"><?php esc_html_e( '[ No Right Combination ] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -528,7 +543,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_sorry_plz_right_combination" class="wptf_label"><?php esc_html_e( '[ Sorry, Please choose right combination. ] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -536,7 +551,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_out_of_stock_message" class="wptf_label"><?php esc_html_e( '[ Sorry! Out of Stock! ] Message', 'wptf_pro' );?></label></th>
                                     <td>    
@@ -544,7 +559,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium">
+                            <tr>
                                  <!-- New Added at Version 3.1 -->
                                 <div class="wptf_column">
                                     <th><label for="wptf_table_type_your_message" class="wptf_label"><?php esc_html_e( '[Type your Message.] Message', 'wptf_pro' );?></label></th>
@@ -583,7 +598,7 @@ function wptf_configuration_page(){
         }
         /*****For Column Moveable Item*******/
         ul#wptf_column_sortable li>span.handle{
-            background-image: url('<?php echo WPTF_BASE_URL . 'images/move.png'; ?>' );
+            background-image: url('<?php echo WPT_FREE_BASE_URL . 'images/move.png'; ?>' );
         }
 
     </style>

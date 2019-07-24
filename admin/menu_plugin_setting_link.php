@@ -28,5 +28,6 @@ function wptf_admin_menu() {
     add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'Configuration WPTpro', 'wptf_pro' ),  esc_html__( 'Configure', 'wptf_pro' ), 'edit_theme_options', 'woo-product-table-config', 'wptf_configuration_page' );
     add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'FAQ & Support page - Contact With US', 'wptf_pro' ), sprintf( esc_html__( 'FAQ %s& Contact%s', 'wptf_pro' ), '<span style="color:#ff8921;">', '</span>'), 'edit_theme_options', 'wptf_fac_contact_page', 'wptf_fac_support_page' );
     add_submenu_page('edit.php?post_type=wpt_product_table', 'Get Pro - WPT Product Table', 'Get <strong>Pro</strong>', 'edit_theme_options', 'https://codecanyon.net/item/woo-product-table-pro/20676867');
+    
 }
 add_action( 'admin_menu', 'wptf_admin_menu' );

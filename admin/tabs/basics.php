@@ -31,10 +31,16 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
 
 
 <div class="wptf_column wptf_disable_column">
+    <label class="wptf_label"><?php esc_html_e( 'Product ID Include (Separate with comma)', 'wptf_pro' );?> <span style="color: #00B500;font-weight: normal;font-size: 80%; background-color: #ddd; padding: 0 5px;">New</span></label>
+    <input name="basics[post_include]" data-name="post_include" value="<?php echo isset( $meta_basics['post_include'] ) ? $meta_basics['post_include'] : ''; ?>" class="wptf_data_filed_atts" type="text" placeholder="Example: 1,2,3,4">
+    <p>To make table with specific product, Input product's ID - separate with comma.</p>
+</div>
+<div class="wptf_column">
     <label class="wptf_label"><?php esc_html_e( 'Product ID Exclude (Separate with comma)', 'wptf_pro' );?></label>
     <input name="basics[post_exclude]" data-name="post_exclude" value="<?php echo isset( $meta_basics['post_exclude'] ) ? $meta_basics['post_exclude'] : ''; ?>" class="wptf_data_filed_atts" type="text" placeholder="Example: 1,2,3,4">
 </div>
-<div class="wptf_column wptf_disable_column">
+
+<div class="wptf_column">
     <label class="wptf_label" for="wptf_product_slugs"><?php echo sprintf( esc_html__( 'Category Exclude %s (Click to choose Categories) %s', 'wptf_pro' ), '<small>', '</small>' );?></label>
     <select name="basics[cat_explude][]" data-name="cat_explude" id="wptf_product_ids" class="wptf_fullwidth wptf_data_filed_atts" multiple>
         <?php
@@ -74,16 +80,16 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
     </select>
 </div>
 
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column wptf_disable_column" style="border: 1px solid #5ccc7d;background: #ebffee;padding: 10px;">
     <label class="wptf_label wptf_table_ajax_action" for='wptf_table_minicart_position'><?php esc_html_e('Ajax Action (Enable/Disable)','wptf_pro');?></label>
     <select name="basics[ajax_action]" data-name='ajax_action' id="wptf_table_ajax_action" class="wptf_fullwidth wptf_data_filed_atts" >
-        <option value="ajax_active" <?php echo isset( $meta_basics['ajax_action'] ) && $meta_basics['ajax_action'] == 'ajax_active' ? 'selected' : false; ?>><?php esc_html_e('Active Ajax (Default)','wptf_pro');?></option>
-        <option value="no_ajax_action" <?php echo isset( $meta_basics['ajax_action'] ) && $meta_basics['ajax_action'] == 'no_ajax_action' ? 'selected' : false; ?>><?php esc_html_e('Disable Ajax Action','wptf_pro');?></option>
+        <option value="ajax_active" selected><?php esc_html_e('Active Ajax (Default)','wptf_pro');?></option>
+        <option value="ajax_active" ><?php esc_html_e('Disable Ajax Action','wptf_pro');?></option>
     </select>
 </div>
 
 
-<div class="wptf_column">
+<div class="wptf_column wptf_disable_column">
     <label class="wptf_label" for='wptf_table_minicart_position'><?php esc_html_e( 'Mini Cart Position', 'wptf_pro' );?></label>
     <select name="basics[minicart_position]" data-name='minicart_position' id="wptf_table_minicart_position" class="wptf_fullwidth wptf_data_filed_atts" >
         <option value="top" <?php echo isset( $meta_basics['minicart_position'] ) && $meta_basics['minicart_position'] == 'top' ? 'selected' : false; ?>><?php esc_html_e( 'Top (Default)', 'wptf_pro' );?></option>
@@ -94,7 +100,7 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
 
 
 
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label class="wptf_label" for='wptf_table_table_class'><?php esc_html_e( 'Set a Class name for Table', 'wptf_pro' );?></label>
     <input name="basics[table_class]" value="<?php echo isset( $meta_basics['table_class'] ) ? $meta_basics['table_class'] : ''; ?>" class="wptf_data_filed_atts" data-name="table_class" type="text" placeholder="<?php esc_attr_e( 'Product Table Class Name (Optional)', 'wptf_pro' ); ?>" id='wptf_table_table_class'>
 </div>
@@ -106,18 +112,18 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
 </div>
 
 
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label class="wptf_label" for="wptf_table_add_to_cart_text"><?php esc_html_e( '(Add to cart) Text', 'wptf_pro' );?></label>
     <input name="basics[add_to_cart_text]" class="wptf_data_filed_atts" data-name="add_to_cart_text" type="text" value="<?php echo isset( $meta_basics['add_to_cart_text'] ) ? $meta_basics['add_to_cart_text'] : __( 'Add to cart', 'wptf_pro' ); ?>" placeholder="<?php esc_attr_e( 'Example: Buy', 'wptf_pro' ); ?>" id="wptf_table_add_to_cart_text">
     <p><?php echo sprintf( esc_html__( 'Put a Space (" ") for getting default %s Add to Cart Text %s', 'wptf_pro' ), '<b>', '</b>' );?></p>
 </div>
 
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label class="wptf_label" for="wptf_table_add_to_cart_selected_text"><?php esc_html_e( '(Add to cart(Selected]) Text', 'wptf_pro' );?></label>
     <input name="basics[add_to_cart_selected_text]"  class="wptf_data_filed_atts" data-name="add_to_cart_selected_text" type="text" value="<?php echo isset( $meta_basics['add_to_cart_selected_text'] ) ? $meta_basics['add_to_cart_selected_text'] : __( 'Add to Cart (Selected)', 'wptf_pro' ); ?>" placeholder="<?php esc_attr_e( 'Example: Add to cart Selected', 'wptf_pro' ); ?>" id="wptf_table_add_to_cart_selected_text">
 </div>
 
-<div class="wptf_column wptf_disable_column">
+<div class="wptf_column">
     <label class="wptf_label" for="wptf_table_check_uncheck_text"><?php esc_html_e( '(All Check/Uncheck) Text', 'wptf_pro' );?></label>
     <input name="basics[check_uncheck_text]"  class="wptf_data_filed_atts" data-name="check_uncheck_text" type="text" value="<?php echo isset( $meta_basics['check_uncheck_text'] ) ? $meta_basics['check_uncheck_text'] : __( 'All Check/Uncheck','wptf_pro' ); ?>" placeholder="<?php esc_attr_e( 'Example: All Check/Uncheck', 'wptf_pro' );?>" id="wptf_table_check_uncheck_text">
 </div>
