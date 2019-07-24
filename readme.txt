@@ -102,6 +102,11 @@ You can easily show specific category products. While creating new table click o
 `/assets/screenshot-5.png`
 
 == Changelog ==
+
+= 1.8 =
+* YITH Quick View Added at Free
+* Attribute Collumn Added at Free
+
 = 1.7 =
 * Many pro feature in free now.
 * Translation issue fixed

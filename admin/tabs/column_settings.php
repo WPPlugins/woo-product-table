@@ -10,8 +10,8 @@ $meta_enable_column_array = get_post_meta( $post->ID, 'enabled_column_array', tr
 $column_settings = get_post_meta( $post->ID, 'column_settings', true ); 
 
 $deactivated_forFree = array(
-    'quick',
-    'attribute',
+    //'quick',
+    //'attribute',
     'check',
     'quoterequest',
 );
