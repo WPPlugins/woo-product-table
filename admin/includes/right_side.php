@@ -40,17 +40,14 @@
     <div class="wptf_right_side_in_wrapper" style="padding: 10px;">
         <div class="need_help_wrapper">
             <h1>Need Help?</h1>
-            <a style="display: block;text-align: left;" target="_blank" href="https://codeastrology.com/support/">
+            <a style="display: block;text-align: left;" target="_blank" href="https://wordpress.org/support/plugin/woo-product-table/#no-topic-0">
                 <img style="max-width: 100px" src="<?php echo WPT_FREE_BASE_URL; ?>images/customer_support.png">
                 <h3>Customer Support</h3>
             </a>
             <span>Email: <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&su=<?php echo urlencode("Need help for " . site_url()); ?>&body=<?php echo urlencode("Hey Saiful, I need help.\nNow I will explain my Issue.\n...________\n"); ?>&ui=2&tf=1&to=<?php echo urlencode("Saiful Islam<codersaiful@gmail.com>"); ?>" target="_top">Gmail Me <b>(codersaiful@gmail.com)</b></a></span>
-            <span>FB Group: <a target="_blank" href="https://www.facebook.com/groups/CodeAstrology/">Join to CodeAstrology Group</a></span>
+            
             <span>Skype: <a href="#">codersaiful</a></span>
             
-            <span>Facebook: <a target="_blank" href="https://www.facebook.com/messages/t/codersaiful" target="_blank">Message to CodeAstorlogy</a></span>
-            <span>Facebook: <a target="_blank" href="https://www.facebook.com/CodeAstrology" target="_blank">CodeAstrology Page</a></span>
-            <hr/>
             <span>Facebook: <a target="_blank" href="https://www.facebook.com/messages/t/codersaiful" target="_blank">Message to Author</a></span>
             <span>Facebook: <a target="_blank" href="https://www.facebook.com/codersaiful" target="_blank">Author Profile</a></span>
             

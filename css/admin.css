@@ -440,6 +440,12 @@ span.wptf_keyword {
 li.wptf_sortable_peritem.only_premium_item{
     
 }
+p.cf_tax_limit_warning_msg {
+    color: red;
+    background: wheat;
+    padding: 10px;
+    font-size: 17px;
+}
 li.wptf_sortable_peritem.only_premium_item, li.wptf_sortable_peritem.only_premium_item * {
     background: #e88c8c26;
     color: #000000;

@@ -5,9 +5,9 @@
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
  * Author: CodeAstrology
  * Author URI: https://codecanyon.net/user/codeastrology
- * Tags: woocommerce product,woocommerce product table, product table
+ * Tags: woocommerce product,woocommerce product table, product table, product list, product menu, Quick Order Table, Custom field table, Taxonomy table, table, wc product table, wc table, product table lite
  * 
- * Version: 1.8
+ * Version: 1.9
  * Requires at least:    4.0.0
  * Tested up to:         5.2.2
  * WC requires at least: 3.0.0

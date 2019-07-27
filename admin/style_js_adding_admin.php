@@ -35,12 +35,20 @@ function wptf_style_js_adding_admin(){
     wp_enqueue_script( 'wp-color-picker' );
     wp_enqueue_style( 'wp-color-picker' );
     
-    wp_enqueue_script( 'wptf-admin-js', WPT_Product_Table::getPath( 'BASE_URL' ) . 'js/admin.js', array( 'jquery' ), '1.0.0', true );
+    
     
     //WordPress Default Media Added only for addmin
     wp_enqueue_media();
 }
 add_action( 'admin_enqueue_scripts', 'wptf_style_js_adding_admin', 99 );
+
+/**
+ * For first load, It's specially loaded
+ */
+function wptf_admin_js_fast_load(){
+    wp_enqueue_script( 'wptf-admin-js', WPT_Product_Table::getPath( 'BASE_URL' ) . 'js/admin.js', array( 'jquery' ), '1.0.0', true );
+}
+add_action( 'admin_enqueue_scripts', 'wptf_admin_js_fast_load', 1 );
 
 function wptf_remove_wpseo_meta(){
     remove_meta_box('wpseo_meta', 'wpt_product_table', 'normal');

@@ -54,7 +54,7 @@ $deactivated_forFree = array(
 
 </ul>
 
-<div class="tax_cf_handle_wrapper wptf_disable_column">
+<div class="tax_cf_handle_wrapper">
     <p class="tax_cf_message"><?php echo sprintf( esc_html__( 'To add %sTaxonomy%s or %sCustom_Field%s as Table Column for your Table, try from following bottom section before [Publish/Update] your post.', 'wptf_pro' ), '<strong>', '</strong>', '<strong>', '</strong>' );?></p>
     <div id="tax_cf_manager">
         <div class="tax_cf_manager_column tax_cf_manager_choose_column">
@@ -66,7 +66,7 @@ $deactivated_forFree = array(
         </div>
         <div class="tax_cf_manager_column tax_cf_manager_keyword_column">
             <label class="wptf_label"><?php esc_html_e( 'Keyword (only keyword of you Taxonomy or CustomField', 'wptf_pro' );?></label>
-            <input type="text" class="taxt_cf_input" placeholder="<?php esc_attr_e( 'eg: Color', 'wptf_pro' );?>">
+            <input type="text" class="taxt_cf_input" placeholder="<?php esc_attr_e( 'eg: color', 'wptf_pro' );?>">
         </div>
         
         <div class="tax_cf_manager_column tax_cf_manager_title_column">

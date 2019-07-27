@@ -103,6 +103,14 @@ You can easily show specific category products. While creating new table click o
 
 == Changelog ==
 
+= 1.9 =
+* Fixed - javascript conflict issue of other cart plugin 
+* custom field supported
+* custom taxonomy supported
+* Undefine index issue fixed for free version
+* Pagination is free now
+* Column Move added in Free
+
 = 1.8 =
 * YITH Quick View Added at Free
 * Attribute Collumn Added at Free

@@ -65,8 +65,8 @@ $meta_conditions =  get_post_meta( $post->ID, 'conditions', true );
 <div class="wptf_column wptf_disable_column">
     <label class="wptf_label" for="wptf_table_only_stock"><?php esc_html_e( 'Only Stock Product', 'wptf_pro' ); ?></label>
     <select name="conditions[only_stock]" data-name='only_stock' id="wptf_table_only_stock" class="wptf_fullwidth wptf_data_filed_atts" >
-        <option value="no" <?php echo isset( $meta_conditions['only_stock'] ) && $meta_conditions['only_stock'] == 'no' ? 'selected' : ''; ?>><?php esc_html_e( 'All Product', 'wptf_pro' ); ?></option>
-        <option value="yes" <?php echo isset( $meta_conditions['only_stock'] ) && $meta_conditions['only_stock'] == 'yes' ? 'selected' : ''; ?>><?php esc_html_e( 'Yes (Only Stock)', 'wptf_pro' ); ?></option>
+        <option value="no" selected="selected"><?php esc_html_e( 'All Product', 'wptf_pro' ); ?></option>
+        <option value="no"><?php esc_html_e( 'Yes (Only Stock)', 'wptf_pro' ); ?></option>
     </select>
 </div>
 

@@ -20,10 +20,12 @@
          //code for Sortable
         $( "#wptf_column_sortable" ).sortable({
             handle:'.handle',
+            /*
             beforeStop: function(){
                 alert("Not available in Free version!");
                 return false;
             }
+            */
         });
         $( "#wptf_column_sortable" ).disableSelection();
         
@@ -161,22 +163,40 @@
         
         //Adding Texonomy or Custom Field Button
         $('body.post-type-wpt_product_table').on('click','#tax_cf_adding_button',function(){
-            var taxt_cf_type,taxt_cf_input,taxt_cf_title,keyword,html;
+            var taxt_cf_type,taxt_cf_input,taxt_cf_title,keyword,html,limit=3,serial=0;
             taxt_cf_type = $('.taxt_cf_type').val();
             taxt_cf_input = $('.taxt_cf_input').val();
             taxt_cf_title = $('.taxt_cf_title').val();
+            //console.log(taxt_cf_type);
+            $('#wptf_column_sortable input.colum_data_input').each(function(){
+                var myKeyword = $(this).data('keyword');
+                if(myKeyword.startsWith(taxt_cf_type)){
+                    console.log(myKeyword);
+                    serial++;
+                }
+            });
+            
             
             if(taxt_cf_input === '' || taxt_cf_title === ''){
                 alert("Keyword or Column Name can't be empty");
                 return false;
             }
+            //Set limit
+            if(serial >= limit){
+                var msg = "There is a Limit of Custom Field/Taxonomy in Free Version.";
+                msg+= "You only able to add 3 Custom Field and 3 Taxonomy. ";
+                msg+= " <a href='https://codecanyon.net/item/woo-product-table-pro/20676867' target='_blank'>Get Pro</a>";
+                $('.tax_cf_handle_wrapper').prepend("<p class='cf_tax_limit_warning_msg'>" + msg + "</p>");
+                $('.cf_tax_limit_warning_msg').fadeOut(11000);
+                return false;
+            }
+            
             keyword = taxt_cf_type + taxt_cf_input;
-            console.log(taxt_cf_input);
             
             html = '<li class="wptf_sortable_peritem  column_keyword_' + keyword + ' enabled">';
                 html += '<span title="Move Handle" class="handle ui-sortable-handle"></span>';
                 html += '<div class="wptf_shortable_data">';
-                    html += '<input name="column_array[' + keyword + ']" data-column_title="' + taxt_cf_title + '" data-keyword="' + keyword + '" class="colum_data_input product_id" type="text" value="' + taxt_cf_title + '">';
+                    html += '<input placeholder="' + keyword + '" name="column_array[' + keyword + ']" data-column_title="' + taxt_cf_title + '" data-keyword="' + keyword + '" class="colum_data_input product_id" type="text" value="' + taxt_cf_title + '">';
                 html += '</div>';
                 html += '<span title="Move Handle" class="handle checkbox_handle ui-sortable-handle">';
                     html += '<input name="enabled_column_array[' + keyword + ']" value="' + taxt_cf_title + '" title="Active Inactive Column" class="checkbox_handle_input  enabled" type="checkbox" data-column_keyword="' + keyword + '" checked="checked">';
@@ -207,7 +227,11 @@
             alert("Only for Premium");
             return false;
         });
-        $('.wptf_disable_column input,.wptf_disable_column select').attr('disabled','disabled');
+        $('.wptf_disable_column input,.wptf_disable_column select').attr('readonly','readonly');
+        $('.wptf_disable_column input,.wptf_disable_column select').click(function(e){
+            e.preventDefault();
+            return false;
+        });
         
         $('.only_for_premium th label.wptf_label,.wptf_disable_column label.wptf_label,li.wptf_sortable_peritem.only_premium_item').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
         //$('').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');

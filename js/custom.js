@@ -5,6 +5,7 @@
 
 
 (function($) {
+    'use strict';
     $(document).ready(function() {
         $('.wptf_product_table_wrapper .search_select').select2();
         /**
@@ -17,14 +18,8 @@
         }        
         
         var ajax_url,ajax_url_additional = '/wp-admin/admin-ajax.php';
-
-        if ( typeof woocommerce_params === 'undefined' ){
-            var site_url = $('div.wptf_product_table_wrapper').data('site_url');
+        var site_url = $('div.wptf_product_table_wrapper').data('site_url');
             ajax_url = site_url + ajax_url_additional;
-            //woocommerce_params //wc_add_to_cart_params
-        }else{
-            ajax_url = woocommerce_params.ajax_url;
-        }
         console.log(ajax_url);//Only for Developer
         if( ajax_url === 'undefined' + ajax_url_additional  ){
             console.log( 'WOO PRODUCT TABLE is not Available to this page \nOR:::SORRY!!!!: woocommerce_params is Undefine also ajax_url also undefined. So ajax will not work not. Contact with codersaiful@gmail.com' );
@@ -348,7 +343,14 @@
             //Adding disable and Loading class
             thisButton.addClass('disabled');
             thisButton.addClass('loading');
+            var data = {};
+            $.each( thisButton.data(), function( key, value ) {
+                    data[ key ] = value;
+            });
 
+            // Trigger event.
+            $( document.body ).trigger( 'adding_to_cart', [ thisButton, data ] );
+            
             var product_id = $(this).data('product_id');
             
             var temp_number = $(this).closest('.wptf_variation_' + product_id).data('temp_number');
@@ -392,6 +394,8 @@
                     custom_message: custom_message,
                 },
                 complete: function(){
+                    $( document ).trigger( 'cart_page_refreshed' );
+                    $( document ).trigger( 'cart_totals_refreshed' );
                     $( document ).trigger( 'wc_fragments_refreshed' );
                 },
                 success: function(response) {
@@ -888,15 +892,17 @@
             $( '.wptf_action>a.wptf_woo_add_cart_button' ).removeClass( 'added' );
             if(response !== 'undefined'){
                     var fragments = response.fragments;
+                    /*
                     if ( fragments ) {
                         $.each( fragments, function( key, value ) {
                             //console.log(key);
                             $( key ).replaceWith( value );
                         });
                     }
+                    */
                     
                     var wptf_per_product = fragments.wptf_per_product;
-                    wptf_per_product = $.parseJSON(wptf_per_product)
+                    wptf_per_product = $.parseJSON(wptf_per_product);
                     if( wptf_per_product && wptf_per_product  !== 'false'){
                         if(footer_cart !== 'always_hide'){
                             FooterCart.fadeIn('slow');

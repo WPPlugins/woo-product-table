@@ -1,10 +1,8 @@
 <div id="wptf_configuration_form" class="wptf_shortcode_gen_panel">
     <h3 style="margin: 0">
-        <a target="_blank" href="http://doc.codeastrology.com/woo-product-table-pro/#intro">Documentation</a> | 
-        <a target="_blank" href="https://codeastrology.com/support/">Get Support</a> | 
+        <a target="_blank" href="https://wordpress.org/support/plugin/woo-product-table/#no-topic-0">Get Support</a> | 
         <a target="_blank" href="https://codeastrology.com/support/forums/forum/woo-product-table-pro-making-quick-order-table/">Forum</a> | 
-        <a target="_blank" href="https://codeastrology.com/blog/">CodeAstrology Blog</a> | 
-        <a target="_blank" href="https://codeastrology.com/blog/">Get Pro</a>
+        <a target="_blank" href="https://codecanyon.net/item/woo-product-table-pro/20676867">Get Pro</a>
         
     </h3>
     <!-- New Version's Warning. We will remove it from 5.00 | End -->

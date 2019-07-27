@@ -1142,7 +1142,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
  */
 function wptf_texonomy_search_generator( $texonomy_keyword, $temp_number , $search_n_filter = false){
     
-    $selected_taxs = isset( $search_n_filter[$texonomy_keyword] ) ? $search_n_filter[$texonomy_keyword] : false;
+    $selected_taxs = false;//isset( $search_n_filter[$texonomy_keyword] ) ? $search_n_filter[$texonomy_keyword] : false;
     //Added at 3.1 date: 10.9.2018
     //$config_value = get_option('wptf_configure_options');
     $config_value = wptf_get_config_value( $temp_number ); //V5.0 temp number is post_ID , $table_ID
@@ -1309,10 +1309,10 @@ function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'p
         $html .= '<label class="search_keyword_label single_keyword" for="order_by' . $temp_number . '">' . $single_keyword . '</label>';
         
         $html .= '<select data-key="orderby" id="order_by_' . $temp_number . '" class="query_box_direct_value select2" >';
-        $html .= '<option value="name" '. wptf_check_sortOrder( $order_by, 'name' ) .'>Name</option>';
-        $html .= '<option value="menu_order" '. wptf_check_sortOrder( $order_by, 'menu_order' ) .'>Menu Order</option>';
-        $html .= '<option value="type" '. wptf_check_sortOrder( $order_by, 'type' ) .'>Type</option>';
-        $html .= '<option value="comment_count" '. wptf_check_sortOrder( $order_by, 'comment_count' ) .'>Reviews</option>';
+        $html .= '<option value="name" '. wptf_check_sortOrder( $order_by, 'name' ) .'>'.esc_html__( 'Name','wptf_pro' ).'</option>';
+        $html .= '<option value="menu_order" '. wptf_check_sortOrder( $order_by, 'menu_order' ) .'>'.esc_html__( 'Menu Order','wptf_pro' ).'</option>';
+        $html .= '<option value="type" '. wptf_check_sortOrder( $order_by, 'type' ) .'>'.esc_html__( 'Type','wptf_pro' ).'</option>';
+        $html .= '<option value="comment_count" '. wptf_check_sortOrder( $order_by, 'comment_count' ) .'>'.esc_html__( 'Reviews','wptf_pro' ).'</option>';
         $html .= '</select>';
 
         $html .= "</div>";// End of .search_single_column
@@ -1321,9 +1321,9 @@ function wptf_search_box($temp_number, $search_box_texonomiy_keyword = array( 'p
         $html .= "<div class='search_single_column search_single_order'>";
         $html .= '<label class="search_keyword_label single_keyword" for="order_' . $temp_number . '">' . $single_keyword . '</label>';
         $html .= '<select data-key="order" id="order_' . $temp_number . '" class="query_box_direct_value select2" >  ';
-        $html .= '<option value="ASC" '. wptf_check_sortOrder( $order, 'ASC' ) .'>ASCENDING</option>';
-        $html .= '<option value="DESC" '. wptf_check_sortOrder( $order, 'DESC' ) .'>DESCENDING</option>';
-        $html .= '<option value="random" '. wptf_check_sortOrder( $order, 'random' ) .'>Random</option>';
+        $html .= '<option value="ASC" '. wptf_check_sortOrder( $order, 'ASC' ) .'>'.esc_html__( 'ASCENDING','wptf_pro' ).'</option>';
+        $html .= '<option value="DESC" '. wptf_check_sortOrder( $order, 'DESC' ) .'>'.esc_html__( 'DESCENDING','wptf_pro' ).'</option>';
+        $html .= '<option value="random" '. wptf_check_sortOrder( $order, 'random' ) .'>'.esc_html__( 'Random','wptf_pro' ).'</option>';
         $html .= '</select>';
 
         $html .= "</div>";// End of .search_single_column
