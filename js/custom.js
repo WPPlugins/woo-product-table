@@ -105,7 +105,7 @@
                     targetTable.attr('data-page_number',pageNumber);
                 },
                 error: function() {
-                    alert("Error On Ajax Query Load. Please check console.");
+                    console.lgo("Error On Ajax Query Load. Please check console.");
                     console.log('Error Here');
                 },
             });
@@ -239,7 +239,7 @@
                     }
                 },
                 error: function(){
-                    alert("Unable to Load Minicart");
+                    console.lgo("Unable to Load Minicart");
                     return false;
                 }
             });
@@ -498,7 +498,7 @@
              * @returns {$}
              */
             function targetTD(td_name) {
-                var targetElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' td.wptf_' + td_name);
+                var targetElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wptf_' + td_name);
                 return targetElement;
             }
             
@@ -1450,4 +1450,94 @@
         // Removing link feature End here  */
         
     });
+    
+    
+     
+    
+    arrangingTDContentForMobile();
+    function arrangingTDContentForMobile(){
+        $('table.mobile_responsive tr.wptf_row').each(function(){
+            var already_updated = $(this).attr('already');
+            if((typeof already_updated === 'undefined')){
+                $(this).attr('already','yes');
+
+                var htmlDesc,htmlAction,htmlImg,htmlCfTax;
+                var actionElement = $(this).children('td.wptf_action');
+                var productDescElement = $(this).children('td.wptf_product_title');
+
+                htmlDesc = "";
+
+                htmlDesc += "<div class='wptf_mobile_desc_part'>";
+                $(this).children('td.wptf_for_product_desc').each(function(){
+                    var attr = "";
+                    $.each(this.attributes, function() {
+                        if(this.specified) {
+                            attr += ' ' + this.name + '="' + this.value + '"';
+                        }
+                    });
+                    htmlDesc += "<div " + attr + ">" + $(this).html() + "</div>";//"<div class='" + td_class + "'>" + $(this).html() + "</div>";
+
+                });
+                htmlDesc += "</div>"
+
+
+                htmlImg = ""; //wptf_for_thumbs_desc
+
+                //htmlDesc += "<div class='wptf_mobile_desc_part'>";
+                $(this).children('td.wptf_for_thumbs_desc').each(function(){
+                    var attr = "";
+                    $.each(this.attributes, function() {
+                        if(this.specified) {
+                            attr += ' ' + this.name + '="' + this.value + '"';
+                        }
+                    });
+                    htmlImg += "<div " + attr + ">" + $(this).html() + "</div>";//"<div class='" + td_class + "'>" + $(this).html() + "</div>";
+
+                });
+                //htmlDesc += "</div>"
+
+
+
+                htmlCfTax = "";
+                $(this).children('td.wptf_custom_cf_tax').each(function(){
+                    var attr = "";
+                    $.each(this.attributes, function() {
+                        if(this.specified) {
+                            attr += ' ' + this.name + '="' + this.value + '"';
+                        }
+                    });
+                    htmlCfTax += "<div " + attr + ">" + $(this).html() + "</div>";//"<div class='" + td_class + "'>" + $(this).html() + "</div>";
+
+                });
+                if(htmlCfTax !== ""){
+                    htmlDesc += "<div class='wptf_custom_cf_tax'>";
+                    htmlDesc += htmlCfTax;
+                    htmlDesc += "<div>";
+                }
+
+                htmlAction = "";
+                $(this).children('td.wptf_for_product_action').each(function(){
+                    var attr = "";
+                    $.each(this.attributes, function() {
+                        if(this.specified && this.name !== 'data-price_html') {
+                            attr += ' ' + this.name + '="' + this.value + '"';
+                        }
+                    });
+                    htmlAction += "<div " + attr + ">" + $(this).html() + "</div>";//"<div class='" + td_class + "'>" + $(this).html() + "</div>";
+
+                });
+
+                if(actionElement.length > 0){
+                    actionElement.prepend(htmlAction);
+                }else{
+                    htmlDesc += "<div class='wptf_conditon_desc_load'>";
+                    htmlDesc += htmlAction;
+                    htmlDesc += "<div>";
+                }
+                productDescElement.prepend(htmlImg);
+                productDescElement.append(htmlDesc);
+            }
+            
+        });
+    }
 })(jQuery);

@@ -292,8 +292,8 @@ input.wptf_meta_box_shortcode {
     display: inline !important;
 }
 
-.tab-content{display: none;}
-.tab-content.tab-content-active{display: block;}
+.wptf_tab_content{display: none;}
+.wptf_tab_content.tab-content-active{display: block;}
 .wptf_shortcode_gen_panel{
     width: 100%;
 }
@@ -464,3 +464,19 @@ li.wptf_sortable_peritem.only_premium_item small{
     background: aliceblue;
 }
 #menu-posts-wpt_product_table strong{font-weight: bold !important;color: #0aff0a !important;}
+
+#wptf_column_sortable span.wptf_column_cross {
+    color: white !important;
+    background: #ab4f01;
+    width: 19px;
+    height: 15px;
+    display: inline-block;
+    text-align: center;
+    padding: 2px 0;
+    cursor: pointer;
+    opacity: 1;
+    font-size: 11px;
+}
+input.description_off{
+    width:10px !important;
+}

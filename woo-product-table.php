@@ -1,17 +1,17 @@
 <?php
 /**
  * Plugin Name: Woo Product Table
- * Plugin URI: http://wcproducttable.xyz/
+ * Plugin URI: https://wcproducttable.xyz/
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
  * Author: CodeAstrology
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table, product list, product menu, Quick Order Table, Custom field table, Taxonomy table, table, wc product table, wc table, product table lite
  * 
- * Version: 1.9
+ * Version: 2.0
  * Requires at least:    4.0.0
- * Tested up to:         5.2.2
+ * Tested up to:         5.2.3
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.6.5
+ * WC tested up to: 	 3.7.0
  * 
  * Text Domain: wptf_pro
  * Domain Path: /languages/
@@ -54,7 +54,7 @@ WPT_Product_Table::$columns_array =  array(
     'serial_number' => __( 'SL', 'wptf_pro' ),
     'thumbnails'    => __( 'Thumbnails', 'wptf_pro' ),
     'product_title' => __( 'Product Title', 'wptf_pro' ),
-    'description'   =>  __( 'Description', 'wptf_pro' ),
+    //'description'   =>  __( 'Description', 'wptf_pro' ),
     'category'      => __( 'Category', 'wptf_pro' ),
     'tags'          => __( 'Tags', 'wptf_pro' ),
     'sku'           => __( 'SKU', 'wptf_pro' ),
@@ -85,7 +85,7 @@ WPT_Product_Table::$columns_array =  array(
 WPT_Product_Table::$colums_disable_array = array(
     'product_id',
     'serial_number',
-    'description',
+    //'description',
     'tags',
     'weight',
     'length',
@@ -100,17 +100,18 @@ WPT_Product_Table::$colums_disable_array = array(
     'attribute',
     'variations',
     'Message',
+    'check',
 );
 
 //Set Style Selection Options.
 WPT_Product_Table::$style_form_options = array(
     'custom'       =>  __( 'Customized Design', 'wptf_pro' ),
-    'default'       =>  __( 'Default Style', 'wptf_pro' ),
-    'blacky'        =>  __( 'Beautifull Blacky', 'wptf_pro' ),
-    'smart'         =>  __( 'Smart Thin', 'wptf_pro' ),
-    'none'          =>  __( 'Select None', 'wptf_pro' ),
-    'green'         =>  __( 'Green Style', 'wptf_pro' ),
-    'blue'          =>  __( 'Blue Style', 'wptf_pro' ),
+//    'default'       =>  __( 'Default Style', 'wptf_pro' ),
+//    'blacky'        =>  __( 'Beautifull Blacky', 'wptf_pro' ),
+//    'smart'         =>  __( 'Smart Thin', 'wptf_pro' ),
+//    'none'          =>  __( 'Select None', 'wptf_pro' ),
+//    'green'         =>  __( 'Green Style', 'wptf_pro' ),
+//    'blue'          =>  __( 'Blue Style', 'wptf_pro' ),
 );
 /**
  * Set ShortCode text as Static Properties
@@ -130,7 +131,7 @@ WPT_Product_Table::$default = array(
     'plugin_version'        =>  WPT_Product_Table::getVersion(),
     'footer_cart'           =>  'always_show', //hide_for_zerro
     'footer_cart_size'           =>  '74',
-    'footer_bg_color'           =>  '#82bc08',
+    'footer_bg_color'           =>  '#0a7f9c',
     'footer_possition'           =>  'footer_possition',
     'sort_mini_filter'      =>  'ASC',
     'sort_searchbox_filter' =>  'ASC',
@@ -147,7 +148,7 @@ WPT_Product_Table::$default = array(
     'loading_more_text'     =>  __( 'Loading..', 'wptf_pro' ),
     'search_button_text'    =>  __( 'Search', 'wptf_pro' ),
     'search_keyword_text'   =>  __( 'Search Keyword', 'wptf_pro' ),
-    'disable_loading_more'  =>  'normal',//Load More
+    'disable_loading_more'  =>  'load_more_hidden',//Load More
     'instant_search_filter' =>  '0',
     'filter_text'           =>  __( 'Filter:', 'wptf_pro' ),
     'filter_reset_button'   =>  __( 'Reset', 'wptf_pro' ),

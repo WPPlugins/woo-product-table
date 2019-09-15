@@ -163,7 +163,7 @@
         
         //Adding Texonomy or Custom Field Button
         $('body.post-type-wpt_product_table').on('click','#tax_cf_adding_button',function(){
-            var taxt_cf_type,taxt_cf_input,taxt_cf_title,keyword,html,limit=3,serial=0;
+            var taxt_cf_type,taxt_cf_input,taxt_cf_title,keyword,html,limit=1,serial=0;
             taxt_cf_type = $('.taxt_cf_type').val();
             taxt_cf_input = $('.taxt_cf_input').val();
             taxt_cf_title = $('.taxt_cf_title').val();
@@ -184,7 +184,7 @@
             //Set limit
             if(serial >= limit){
                 var msg = "There is a Limit of Custom Field/Taxonomy in Free Version.";
-                msg+= "You only able to add 3 Custom Field and 3 Taxonomy. ";
+                msg+= "You only able to add " + limit + " Custom Field and " + limit + " Taxonomy. ";
                 msg+= " <a href='https://codecanyon.net/item/woo-product-table-pro/20676867' target='_blank'>Get Pro</a>";
                 $('.tax_cf_handle_wrapper').prepend("<p class='cf_tax_limit_warning_msg'>" + msg + "</p>");
                 $('.cf_tax_limit_warning_msg').fadeOut(11000);
@@ -236,6 +236,10 @@
         $('.only_for_premium th label.wptf_label,.wptf_disable_column label.wptf_label,li.wptf_sortable_peritem.only_premium_item').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
         //$('').append(' <small style="color:#d00;font-weight:bold"> Premium</small>');
         
+        //span.wpt_column_cross
+        $('body.post-type-wpt_product_table').on('click','span.wptf_column_cross',function(){
+            $(this).parents('.wptf_sortable_peritem').fadeOut().remove();
+        });
         
         if(! $('body').hasClass('post-type-wpt_product_table_disable_for_free_version')){
             return false;

@@ -5,10 +5,14 @@ $meta_column_array = $columns_array = get_post_meta( $post->ID, 'column_array', 
 if( !$meta_column_array && empty( $meta_column_array ) ){
     $columns_array = WPT_Product_Table::$columns_array;
 }
-
+unset($columns_array['description']);
 $meta_enable_column_array = get_post_meta( $post->ID, 'enabled_column_array', true );
 $column_settings = get_post_meta( $post->ID, 'column_settings', true ); 
 
+$additional_collumn = array_diff(array_keys($columns_array), array_keys( WPT_Product_Table::$columns_array ));
+
+$description_off =  isset( $column_settings['description_off'] ) ? $column_settings['description_off'] : 'on';
+$description_off = $description_off == 'off' ? 'checked="checked"' : '';
 $deactivated_forFree = array(
     //'quick',
     //'attribute',
@@ -42,6 +46,18 @@ $deactivated_forFree = array(
         <span title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' );?>" class="handle"></span>
         <div class="wptf_shortable_data">
             <input placeholder="<?php echo $keyword; ?>" name="column_array[<?php echo $keyword; ?>]"  data-column_title="<?php echo esc_attr__( $title,'wptf_pro' ); ?>" data-keyword="<?php echo esc_attr( $keyword ); ?>" class="colum_data_input <?php echo esc_attr( $keyword ); ?>" type="text" value="<?php echo $title; ?>" <?php echo $readOnly; ?>>
+            <?php if( $keyword == 'product_title' ){ ?>
+                <div class="description_off_wrapper">
+                    <label for="description_off"><input title="Disable Deactivate Description from Title Column" name="column_settings[description_off]" id="description_off" class="description_off" type="checkbox" value="off" <?php echo $description_off; ?>> Disable Description</label>
+                </div>
+            
+            <?php } ?>
+             <?php
+                //var_dump($keyword,$additional_collumn);
+                if( in_array($keyword,$additional_collumn) ){
+                    echo "<span class='wptf_column_cross'>X</span>";
+                }
+            ?>
         </div>
         <span title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' );?>" class="handle checkbox_handle">
             <input name="enabled_column_array[<?php echo $keyword; ?>]" value="<?php echo esc_attr__( $title ); ?>" title="<?php echo esc_html__( 'Active Inactive Column', 'wptf_pro' );?>" class="checkbox_handle_input <?php echo esc_attr( $enabled_class ); ?>" type="checkbox" data-column_keyword="<?php echo esc_attr( $keyword ); ?>" <?php echo $checked_attribute; ?>>

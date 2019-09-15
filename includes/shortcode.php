@@ -30,6 +30,11 @@ function wptf_shortcode_generator( $atts = false ) {
         //Used meta_key column_array, enabled_column_array, basics, conditions, mobile, search_n_filter, 
         $column_array = get_post_meta( $ID, 'column_array', true );
         $enabled_column_array = get_post_meta( $ID, 'enabled_column_array', true );
+        if( !isset( $enabled_column_array['product_title'] ) ){
+            $temp_product_title['product_title'] = $column_array['product_title'];
+            $enabled_column_array = array_merge($temp_product_title,$enabled_column_array);
+        }
+        unset($enabled_column_array['description']); //Description column has been removed V5.2
         $column_settings = get_post_meta( $ID, 'column_settings', true);
         $basics = get_post_meta( $ID, 'basics', true );
         $table_style = get_post_meta( $ID, 'table_style', true );
@@ -43,6 +48,9 @@ function wptf_shortcode_generator( $atts = false ) {
         //Collumn Setting part
         $table_column_title = !isset( $column_settings['table_head'] ) ? array_values( $enabled_column_array ) : false; //Table head availabe or not
         $table_column_keywords = array_keys( $enabled_column_array );
+        // Description inside title, since 5.2
+        $description_on = isset( $column_settings['description_off'] ) && $column_settings['description_off'] ? 'no' : 'yes';
+        
         
         $product_cat_id_single = ( isset($atts['product_cat_ids']) && !empty( $atts['product_cat_ids'] ) ? $atts['product_cat_ids'] : false );
         //Basics Part
@@ -64,8 +72,9 @@ function wptf_shortcode_generator( $atts = false ) {
         $author_name = !empty( $basics['author_name'] ) ? $basics['author_name'] : false;
         
         //Design Tab part and generat CSS in html as <style> tag
-        $template = isset( $table_style['template'] ) ? $table_style['template'] : 'default'; //Default value for old version is 'default'
+        $template = 'custom';//isset( $table_style['template'] ) ? $table_style['template'] : 'default'; //Default value for old version is 'default'
         $custom_css_code = false;
+        /**
         if( $template == 'custom' ){
             $custom_style = $table_style;
             unset($custom_style['template']);
@@ -84,6 +93,7 @@ function wptf_shortcode_generator( $atts = false ) {
             }
             $custom_css_code .= '</style>';
         }
+         */
 
         //Conditions Tab Part
         $sort = $conditions['sort'];
@@ -373,6 +383,7 @@ function wptf_shortcode_generator( $atts = false ) {
         'filter_key'                => $filter_keywords,
         'filter_box'                => $filter_box,
         'description_type'        => $description_type,
+        'description_on'            => $description_on,
         'ajax_action'               => $ajax_action,
     );
     $page_number_1plugs = $args['paged'] + 1;
@@ -462,12 +473,12 @@ function wptf_shortcode_generator( $atts = false ) {
     }
     $mobile_hide_css_code .= '.hide_column_for_mobile_only_for_selected{ display: none!important;}';
     
-    $padding_left = $table_column_title ? 108 : 8;
-    $text_align = $table_column_title ? 'left' : 'center';
+    $padding_left = 8;//$table_column_title ? 108 : 
+    $text_align = 'left';// $table_column_title ? 'left' : 'center';
     $table_css_n_js_array = array(
         'mobile_hide_css_code'      =>  $mobile_hide_css_code,
         'responsive_table'          =>  $responsive_table,
-        'responsiveTableLabelData'  =>  $responsiveTableLabelData,
+        //'responsiveTableLabelData'  =>  $responsiveTableLabelData,
         'temp_number'               =>  $temp_number,
         'padding_left'              =>  $padding_left,
         'text_align'                =>  $text_align,
@@ -489,7 +500,7 @@ function wptf_table_css_n_js_generator( $table_css_n_js_array  ){
     
     $mobile_hide_css_code = $table_css_n_js_array['mobile_hide_css_code'];
     $responsive_table = $table_css_n_js_array['responsive_table'];
-    $responsiveTableLabelData = $table_css_n_js_array['responsiveTableLabelData'];
+    //$responsiveTableLabelData = $table_css_n_js_array['responsiveTableLabelData'];
     $temp_number = $table_css_n_js_array['temp_number'];
     $padding_left = $table_css_n_js_array['padding_left'];
     $text_align = $table_css_n_js_array['text_align'];
@@ -497,38 +508,25 @@ function wptf_table_css_n_js_generator( $table_css_n_js_array  ){
 <style>
 @media 
 only screen and (max-width: 760px) {
-    $mobile_hide_css_code        
-    /* Force table to not be like tables anymore */
-    $responsive_table, 
-    $responsive_table thead, 
-    $responsive_table tbody, 
-    $responsive_table th, 
-    $responsive_table td, 
-    $responsive_table tr { 
-        display: block; 
-    }
+$mobile_hide_css_code        
+    
 
-    /* Hide table headers (but not display: none;, for accessibility) */
-    $responsive_table thead tr { 
-        position: absolute;
-        top: -9999px;
-        left: -9999px;
-    }
-
-    $responsive_table tr { border: 1px solid #ddd;border-bottom: none; margin-bottom: 8px;}
+    $responsive_table tr { border: 1px solid #ddd; margin-bottom: 5px;}
 
     $responsive_table td { 
         border-bottom: 1px solid;
         position: relative;
-        text-align: $text_align !important;
+        text-align: $text_align;
         padding-left: {$padding_left}px !important;
         height: 100%;
         border: none;
         border-bottom: 1px solid #ddd;    
     }
+    /*
     $responsive_table td,$responsive_table td.wptf_check,$responsive_table td.wptf_quantity{
      width: 100%;       
     }
+    */
     $responsive_table td.wptf_quantity { 
        min-height: 57px;
     }
@@ -564,7 +562,7 @@ only screen and (max-width: 760px) {
         text-align: right;
         padding-right: 10px;
     }
-    $responsiveTableLabelData
+    /*VARresponsiveTableLabelData*/
 } 
 table tr.wptf_row td.wptf_quoterequest.addedd{
     display: block !important;
@@ -573,10 +571,10 @@ table tr.wptf_row td.wptf_quoterequest.addedd{
 <script>
     (function($) {
         $(document).ready(function() {
-            $('body').on('change', '.wptf_temporary_table_{$temp_number} .wptf_quantity input.input-text.qty.text', function() {
+            $('body').on('change', '.wptf_temporary_table_{$temp_number} .wptf_row input.input-text.qty.text', function() {
                 var target_Qty_Val = $(this).val();
                 
-                var target_product_id = $(this).closest('td.wptf_quantity').attr('data-target_id');
+                var target_product_id = $(this).parents('tr').data('product_id');
                 var targetTotalSelector = $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' td.wptf_total.total_general');
                  
             
@@ -600,8 +598,8 @@ table tr.wptf_row td.wptf_quoterequest.addedd{
                 
                 $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' .wptf_action a.wptf_woo_add_cart_button').attr('data-quantity', target_Qty_Val);
                 $('.yith_request_temp_{$temp_number}_id_' + target_product_id).attr('data-quantity', target_Qty_Val);
-                targetTotalStrongSelector.html(targetCurrency + totalPrice.replace(".",targetPriceDecimalSeparator));
-                //$(target_row_id + ' a.add_to_cart_button').attr('data-quantity', target_Qty_Val);
+                $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' .wptf_total.total_general strong').html(targetCurrency + totalPrice.replace(".",targetPriceDecimalSeparator));
+                //$(target_row_id + ' a.add_to_cart_button').attr('data-quantity', target_Qty_Val); //wptf_total total_general
             });
             
         });
@@ -639,6 +637,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
     $filter_key             = $table_row_generator_array['filter_key'];//texonomy_key
     $filter_box             = $table_row_generator_array['filter_box'];//Taxonomy Yes, or No
     $description_type = $table_row_generator_array['description_type'];
+    $description_on = $table_row_generator_array['description_on'];
     $ajax_action            = $table_row_generator_array['ajax_action'];
 
     if( $args == false || $table_column_keywords == false ){
@@ -704,7 +703,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                     if(is_string( get_the_term_list($data['id'],$generated_keyword) ) ){
                         $texonomy_content = get_the_term_list($data['id'],$generated_keyword,'',', ');
                     }
-                   $wptf_each_row[$keyword] = "<td class='wptf_{$keyword}'>" . $texonomy_content . "</td>";  
+                   $wptf_each_row[$keyword] = "<td class='wptf_custom_cf_tax wptf_custom_cf wptf_{$keyword}'>" . $texonomy_content . "</td>";  
                 }
             }
 
@@ -733,7 +732,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                     }else{
                         $customfield_content = "";
                     }
-                   $wptf_each_row[$keyword] = "<td class='wptf_{$keyword}'>" . $customfield_content . "</td>";  
+                   $wptf_each_row[$keyword] = "<td class='wptf_custom_cf_tax wptf_custom_tax wptf_{$keyword}'>" . $customfield_content . "</td>";  
                 }
             }
             
@@ -743,7 +742,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @since 1.0
              */
             if ( isset( $wptf_permitted_td['product_id'] ) ) {
-                $wptf_each_row['product_id'] = "<td class='wptf_product_id'> {$id} </td>";
+                $wptf_each_row['product_id'] = "<td class='wptf_for_product_desc wptf_product_id'> {$id} </td>";
             }
             
             /**
@@ -775,7 +774,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @date: 5/5/2018
              */
             if ( isset( $wptf_permitted_td['weight'] ) ) {
-                $wptf_each_row['weight'] = "<td data-weight_backup='" . $data['weight'] . "' data-weight='" . $data['weight'] . "' class='wptf_weight {$variable_class}'> " . $data['weight'] . " </td>";
+                $wptf_each_row['weight'] = "<td data-weight_backup='" . $data['weight'] . "' data-weight='" . $data['weight'] . "' class='wptf_for_product_desc wptf_weight {$variable_class}'> " . $data['weight'] . " </td>";
             }
                
             /**
@@ -785,7 +784,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @date: 5/5/2018
              */
             if ( isset( $wptf_permitted_td['length'] ) ) {
-                $wptf_each_row['length'] = "<td data-length='" . $data['length'] . "' class='wptf_length {$variable_class}'> " . $data['length'] . " </td>";
+                $wptf_each_row['length'] = "<td data-length='" . $data['length'] . "' class='wptf_for_product_desc wptf_length {$variable_class}'> " . $data['length'] . " </td>";
             }
                 
             /**
@@ -795,7 +794,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @date: 5/5/2018
              */
             if ( isset( $wptf_permitted_td['width'] ) ) {
-                $wptf_each_row['width'] = "<td data-width='" . $data['width'] . "' class='wptf_width {$variable_class}'> " . $data['width'] . " </td>";
+                $wptf_each_row['width'] = "<td data-width='" . $data['width'] . "' class='wptf_for_product_desc wptf_width {$variable_class}'> " . $data['width'] . " </td>";
             }
                 
             /**
@@ -805,7 +804,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @date: 5/5/2018
              */
             if ( isset( $wptf_permitted_td['height'] ) ) {
-                $wptf_each_row['height'] = "<td data-height='" . $data['height'] . "' class='wptf_height {$variable_class}'> " . $data['height'] . " </td>";
+                $wptf_each_row['height'] = "<td data-height='" . $data['height'] . "' class='wptf_for_product_desc wptf_height {$variable_class}'> " . $data['height'] . " </td>";
             }
             
             /**
@@ -814,7 +813,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * @since 3.1
              */
             if ( isset( $wptf_permitted_td['quick'] ) ) {
-                $wptf_each_row['quick'] = '<td class="wptf_quick"><a href="#" class="button yith-wcqv-button" data-product_id="' . $data['id'] . '">' . $config_value['quick_view_btn_text'] . '</a></td>';
+                $wptf_each_row['quick'] = '<td class="wptf_for_product_action wptf_quick"><a href="#" class="button yith-wcqv-button" data-product_id="' . $data['id'] . '">' . $config_value['quick_view_btn_text'] . '</a></td>';
                 //<a href="#" class="button yith-wcqv-button" data-product_id="' . $data['id'] . '">Quick</a>
             }
                 
@@ -831,7 +830,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 }elseif( $data['stock_status'] == 'onbackorder' ){
                     $stock_status_message = $config_value['table_on_back_order'];//'On Back Order';
                 }
-                $wptf_each_row['stock'] = "<td class='wptf_stock'> <span class='{$data['stock_status']}'>" . $stock_status_message . " </span></td>";
+                $wptf_each_row['stock'] = "<td class='wptf_for_product_action wptf_stock'> <span class='{$data['stock_status']}'>" . $stock_status_message . " </span></td>";
             }
                
             /**
@@ -842,7 +841,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_single_thumbnails = false;
                 $img_src = wp_get_attachment_image_src( get_post_thumbnail_id( $id ), 'full', false );   
                 $img_attr = $img_src ? " data-url='{$img_src[0]}' data-width='{$img_src[1]}' data-height='{$img_src[2]}' " : '';
-                $wptf_single_thumbnails .= "<td valign='middle' class='wptf_thumbnails' {$img_attr}>";
+                $wptf_single_thumbnails .= "<td valign='middle' class='wptf_for_thumbs_desc wptf_thumbnails' {$img_attr}>";
                 
                 $wptf_single_thumbnails .= woocommerce_get_product_thumbnail( array( $config_value['thumbs_image_size'], $config_value['thumbs_image_size'] ) );
                 $wptf_single_thumbnails .= "</td>";
@@ -860,21 +859,13 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 }else{
                     $wptf_single_product_title .= get_the_title();
                 }
+                
+                $desc = $data[$description_type];
+                $wptf_single_product_title .= $description_on && $description_on == 'yes' && $desc ? "<div class='product_description'>" .  $desc . "</div>" : '';
+                
                 $wptf_single_product_title .= "</td>";
                 $wptf_each_row['product_title'] = $wptf_single_product_title;
             }
-
-            /**
-             * Product Description Display with Condition
-             */
-            if ( isset( $wptf_permitted_td['description'] ) ) {
-                //Generated Description @Since Version: 3.4
-                $desc = $data[$description_type];
-
-                $desc_attr = strip_tags($desc);
-                $wptf_each_row['description'] = "<td class='wptf_description'  data-product_description='" . esc_attr( $desc_attr ) . "'><p>" .  $desc . "</p></td>";
-            }
-
             /**
              * Product Category Display with Condition
              */
@@ -882,7 +873,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_single_category = false;
   
                 $wptf_cotegory_col = wc_get_product_category_list( $data['id'] );
-                $wptf_single_category .= "<td class='wptf_category'>";
+                $wptf_single_category .= "<td class='wptf_for_product_desc wptf_category'>";
                 $wptf_single_category .= $wptf_cotegory_col;
                 $wptf_single_category .= "</td>";
 
@@ -895,7 +886,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
             if ( isset( $wptf_permitted_td['tags'] ) ) {
                 $wptf_single_tags = false;
                 $wptf_tag_col = wc_get_product_tag_list( $data['id'] );
-                $wptf_single_tags .= "<td class='wptf_tags'>";
+                $wptf_single_tags .= "<td class='wptf_for_product_desc wptf_tags'>";
                 $wptf_single_tags .= $wptf_tag_col;
                 $wptf_single_tags .= "</td>";
                 $wptf_each_row['tags'] = $wptf_single_tags;
@@ -905,7 +896,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              * Product SKU Dispaly
              */
             if ( isset( $wptf_permitted_td['sku'] ) ) {
-                $wptf_each_row['sku'] = "<td data-sku='" . $product->get_sku() . "' class='wptf_sku'><p>" . $product->get_sku() . "</p></td>";
+                $wptf_each_row['sku'] = "<td data-sku='" . $product->get_sku() . "' class='wptf_for_product_desc wptf_sku'><p>" . $product->get_sku() . "</p></td>";
             }
 
             /**
@@ -915,7 +906,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
             //Add here @version 1.0.4
             $wptf_average = $data['average_rating'];
             $wptf_product_rating = '<div class="star-rating" title="' . sprintf(__('Rated %s out of 5', 'woocommerce'), $wptf_average) . '"><span style="width:' . ( ( $wptf_average / 5 ) * 100 ) . '%"><strong itemprop="ratingValue" class="rating">' . $wptf_average . '</strong> ' . __('out of 5', 'woocommerce') . '</span></div>';
-                $wptf_each_row['rating'] = "<td class='wptf_rating woocommerce'><p>" . $wptf_product_rating . "</p></td>";
+                $wptf_each_row['rating'] = "<td class='wptf_for_product_desc wptf_rating woocommerce'><p>" . $wptf_product_rating . "</p></td>";
             }
 
             /**
@@ -923,7 +914,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              */
             if ( isset( $wptf_permitted_td['price'] ) ) {
                 $wptf_single_price = false;
-                $wptf_single_price .= "<td class='wptf_price'  id='price_value_id_" . $data['id'] . "' data-price_html='" . esc_attr( $product->get_price_html() ) . "'> ";
+                $wptf_single_price .= "<td class='wptf_for_product_action wptf_price'  id='price_value_id_" . $data['id'] . "' data-price_html='" . esc_attr( $product->get_price_html() ) . "'> ";
                 $wptf_single_price .= '<span class="wptf_product_price">';
                 $wptf_single_price .= $product->get_price_html(); //Here was woocommerce_template_loop_price() at version 1.0
                 $wptf_single_price .= '</span>';
@@ -939,7 +930,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              */
             if ( isset( $wptf_permitted_td['quantity'] ) ) {
                 $wptf_single_quantity = false;
-                $wptf_single_quantity .= "<td class='wptf_quantity' data-target_id='" . $data['id'] . "'> ";
+                $wptf_single_quantity .= "<td class='wptf_for_product_action wptf_quantity' data-target_id='" . $data['id'] . "'> ";
                 $wptf_single_quantity .= woocommerce_quantity_input( array( 
                                                                     'input_value'   => apply_filters( 'woocommerce_quantity_input_min', 1, $product ),
                                                                     'max_value'   => apply_filters( 'woocommerce_quantity_input_max', -1, $product ),
@@ -1014,7 +1005,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              */
             if ( isset( $wptf_permitted_td['wishlist'] ) ) {
                 $wptf_wishlist = false;
-                $wptf_wishlist .= "<td class='wptf_wishlist'  data-product_id='" . $data['id'] . "'> ";
+                $wptf_wishlist .= "<td class='wptf_for_product_action wptf_wishlist'  data-product_id='" . $data['id'] . "'> ";
                 $wptf_wishlist .= do_shortcode( '[yith_wcwl_add_to_wishlist product_id='. $data['id'] .' icon="'. (get_option( 'yith_wcwl_add_to_wishlist_icon' ) != '' && get_option( 'yith_wcwl_use_button' ) == 'yes' ? get_option( 'yith_wcwl_add_to_wishlist_icon' ) : 'fa-heart') .'"]' );
                 $wptf_wishlist .= "</td>";
                 $wptf_each_row['wishlist'] = $wptf_wishlist;
@@ -1028,7 +1019,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $wptf_nonce = wp_create_nonce( 'add-request-quote-' . $data['id'] );
 
                 $wptf_quoterequest = false;
-                $wptf_quoterequest .= "<td class='wptf_quoterequest yith_request_temp_{$temp_number}_id_{$data['id']}_td'  data-product_id='" . $data['id'] . "'> ";
+                $wptf_quoterequest .= "<td class='wptf_for_product_action wptf_quoterequest yith_request_temp_{$temp_number}_id_{$data['id']}_td'  data-product_id='" . $data['id'] . "'> ";
                 $Add_to_Quote = $config_value['yith_add_to_quote_text'];//'Add to Quote';
                 $data_message = '{"text":"'. $Add_to_Quote .'","adding":"' . $config_value['yith_add_to_quote_adding'] . '","added":"' . $config_value['yith_add_to_quote_added'] . '"}';
                 $wptf_quoterequest .= "<a data-yith_browse_list='{$config_value['yith_browse_list']}' data-response_msg='' data-msg='{$data_message}' data-wp_nonce='{$wptf_nonce}' data-quote_data='' data-variation='' data-variation_id='' data-product_id='{$data['id']}' class='{$quote_class} yith_request_temp_{$temp_number}_id_{$data['id']} yith_add_to_quote_request add-request-quote-button button' href='#' data-quantity='{$default_quantity}' data-selector='yith_request_temp_{$temp_number}_id_{$data['id']}'>{$Add_to_Quote}</a>";
@@ -1045,7 +1036,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
              */
             if ( isset( $wptf_permitted_td['date'] ) ) {
                 $wptf_date = false;
-                $wptf_date .= "<td class='wptf_date'> ";
+                $wptf_date .= "<td class='wptf_for_product_desc wptf_date'> ";
                 $wptf_date .= get_the_date();
         
                 $wptf_date .= "</td>";
@@ -1061,7 +1052,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
             if ( isset( $wptf_permitted_td['modified_date'] ) ) {
                 $date_modified = $data['date_modified'];
                 $wptf_modified_date = false;
-                $wptf_modified_date .= "<td class='wptf_modified_date'> ";
+                $wptf_modified_date .= "<td class='wptf_for_product_desc wptf_modified_date'> ";
                 $wptf_modified_date .= $date_modified->date( get_option( 'date_format' ) );
                 $wptf_modified_date .= "</td>";
                 $wptf_each_row['modified_date'] = $wptf_modified_date;
@@ -1072,7 +1063,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $variable = new WC_Product_Variable($id);
                 $attributes = $variable->get_attributes();  
                 
-                $wptf_attribute .= "<td class='wptf_attribute'> ";
+                $wptf_attribute .= "<td class='wptf_for_product_desc wptf_attribute'> ";
                 $wptf_attribute .= wptf_additions_data_attribute( $attributes );
                 $wptf_attribute .= "</td> ";
                 $wptf_each_row['attribute'] = $wptf_attribute;
@@ -1095,8 +1086,8 @@ function wptf_table_row_generator( $table_row_generator_array ){
                     $wptf_single_action .= $variation_html;
                 }
                 
-                $ajax_action_final = ( $product_type == 'grouped' || $product_type == 'external' ? 'no_ajax_action ' : $ajax_action . ' ' );//$ajax_action;
-                if( $product_type == 'grouped' || $product_type == 'external' ){
+                $ajax_action_final = ( $product_type == 'variable' || $product_type == 'grouped' || $product_type == 'external' ? 'no_ajax_action ' : $ajax_action . ' ' );//$ajax_action;
+                if( $product_type == 'variable' || $product_type == 'grouped' || $product_type == 'external' ){
                     $add_to_cart_url = $product->add_to_cart_url();
                 }else{
                     $add_to_cart_url = ( $ajax_action == 'no_ajax_action' ? get_the_permalink() : '?add-to-cart=' .  $data['id'] );// '?add-to-cart=' .  $data['id'];

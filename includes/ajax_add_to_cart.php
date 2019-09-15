@@ -55,6 +55,7 @@ function wptf_ajax_paginate_links_load(){
     $filter_box                 = $targetTableArgs['filter_box'];
     $description_type           = $targetTableArgs['description_type'];
     $ajax_action                = $targetTableArgs['ajax_action'];
+    $description_on                = $targetTableArgs['description_on'];
     
     
     $table_row_generator_array = array(
@@ -70,6 +71,7 @@ function wptf_ajax_paginate_links_load(){
         'filter_box'                => $filter_box,
         'description_type'          => $description_type,
         'ajax_action'               => $ajax_action,
+        'description_on'            => $description_on,
     );
     echo '<mypagi myjson="'. esc_attr( wp_json_encode( $table_row_generator_array ) ) .'">'. wptf_paginate_links( $args ) . '</mypagi>';
     die();
@@ -133,6 +135,7 @@ function wptf_ajax_table_row_load(){
     $filter_box                 = $targetTableArgs['filter_box'];
     $description_type           = $targetTableArgs['description_type'];
     $ajax_action                = $targetTableArgs['ajax_action'];
+    $description_on                = $targetTableArgs['description_on'];
     
     
     $table_row_generator_array = array(
@@ -148,6 +151,7 @@ function wptf_ajax_table_row_load(){
         'filter_box'                => $filter_box,
         'description_type'          => $description_type,
         'ajax_action'               => $ajax_action,
+        'description_on'            => $description_on,
     );
     
     echo wptf_table_row_generator( $table_row_generator_array );

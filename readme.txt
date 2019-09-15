@@ -1,5 +1,5 @@
-=== Woo Product Table ===
-Contributors: codersaiful
+=== Woo Product Table - Free WooCommerce Table view solution ===
+Contributors: codersaiful,codeastrology
 Donate link: https://codecanyon.net/item/woo-product-table-pro/20676867
 Tags: wc product table,woocommerce product table, product table, wc table, quick order table, wholesale table, restaurants table
 Requires at least: 4.0.0
@@ -12,8 +12,30 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Product Table's pro Features in FREE. Easily display your products as table by tiny shortcode. Such: [Product_Table id='1']. Support default editor, any Page Builder & Gutenberg.
 
 == Description ==
+Auto Responsive Mobile & Tab, Nice Design, Fast Speed *WooCommerce Product Table*. Tiny Shortcode, Easy customizable, Ajax Add to cart, Ajax Search, Pagination & Load More.
+*Woo Product Table - Free WooCommerce Table view solution* offers to show all products display as a table in page by light shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
 
-*WooCommerce Product Table* offers to show all products display as a table in page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
+**[Check Pro Version Admin Panel](https://demo.wcproducttable.xyz/) You able to check Pro version feature by One Click Demo site create.**
+
+**Demo List**
+
+* [Custom Design Table](https://wcproducttable.xyz/all/) Here is table with custom design. You can customize your table with your design like color,background-color,font-size,padding,spacing etc from the option panel.
+
+* [Search By SKU and Custom Field](https://wcproducttable.xyz/mobile-wholesale/)  **Only On Premium** The Premium version of Woo Product Table search by SKU and unlimited custom fields..
+
+* [Restaurant Table](https://wcproducttable.xyz/restaurant/) This table is made for a restaurant. User will easily order products from table.
+
+* [Jewellery Product Table](https://wcproducttable.xyz/jewelry-products-table/) With this table you can show your jewellery products.
+ 
+* [Books Table](https://wcproducttable.xyz/books-table/) Sell your books with the help of table and increase user engagement.
+
+* [Accessories Table](https://wcproducttable.xyz/mobile-wholesale/) It's a demo of accessories table like mobile phones with different options.
+
+* [Pricing Table](https://wcproducttable.xyz/pricing-table/) You can also make your pricing table with Instant search and filter.
+
+* [Table With Custom Fields](https://wcproducttable.xyz/mobile-wholesale/) This table showing many custom fields for products.You can re-arrange the custom field column from the option panel.
+
+* More demo coming soon....
 
 **WooCommerce Product Table** plugin offers to display your shop products in one page by shortcode as table. 
 
@@ -35,7 +57,7 @@ Add the shortcode to any existing post or page:
 *name* - only for identifying your table's shortcode.(Optional)
 
 
-**[See Demo](http://wcproducttable.xyz/) || [See Features](https://codeastrology.com/wordpress-plugins/woo-product-table-free/) ||  [Pro Features](https://codeastrology.com/wordpress-plugins/woo-product-table/)  || [See Pro](https://codecanyon.net/item/woo-product-table-pro/20676867)**
+**[See Demo](https://wcproducttable.xyz/) || [See Features](https://codeastrology.com/wordpress-plugins/woo-product-table-free/) ||  [Pro Features](https://codeastrology.com/wordpress-plugins/woo-product-table/)  || [See Pro](https://codecanyon.net/item/woo-product-table-pro/20676867)**
 This plugin will help any body to show All product in 1 page as Table. Also able to change/customize. Go to: Dashboard->WPT Table . If anybody found any issue, Please inform me to codersaiful@gmail.com.
 
 
@@ -102,6 +124,12 @@ You can easily show specific category products. While creating new table click o
 `/assets/screenshot-5.png`
 
 == Changelog ==
+
+= 2.0 =
+* Auto Responsive for Mobile
+* Auto Responsive for Tab
+* More Clean Design
+* Bug Fix
 
 = 1.9 =
 * Fixed - javascript conflict issue of other cart plugin 
