@@ -125,6 +125,14 @@ You can easily show specific category products. While creating new table click o
 
 == Changelog ==
 
+= 2.1 =
+* Load More Feature Added in free version
+* Filter Spacing issue fixed
+* CSS issue fixed
+* Variations issue of loadMore - fixed
+* Filter Space between words issue fixed
+* Bug Fixed
+
 = 2.0 =
 * Auto Responsive for Mobile
 * Auto Responsive for Tab

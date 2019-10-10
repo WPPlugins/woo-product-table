@@ -7,11 +7,11 @@
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table, product list, product menu, Quick Order Table, Custom field table, Taxonomy table, table, wc product table, wc table, product table lite
  * 
- * Version: 2.0
+ * Version: 2.1
  * Requires at least:    4.0.0
  * Tested up to:         5.2.3
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.7.0
+ * WC tested up to: 	 3.7.1
  * 
  * Text Domain: wptf_pro
  * Domain Path: /languages/
@@ -100,7 +100,6 @@ WPT_Product_Table::$colums_disable_array = array(
     'attribute',
     'variations',
     'Message',
-    'check',
 );
 
 //Set Style Selection Options.
@@ -148,7 +147,7 @@ WPT_Product_Table::$default = array(
     'loading_more_text'     =>  __( 'Loading..', 'wptf_pro' ),
     'search_button_text'    =>  __( 'Search', 'wptf_pro' ),
     'search_keyword_text'   =>  __( 'Search Keyword', 'wptf_pro' ),
-    'disable_loading_more'  =>  'load_more_hidden',//Load More
+    'disable_loading_more'  =>  'normal',//Load More //load_more_hidden
     'instant_search_filter' =>  '0',
     'filter_text'           =>  __( 'Filter:', 'wptf_pro' ),
     'filter_reset_button'   =>  __( 'Reset', 'wptf_pro' ),

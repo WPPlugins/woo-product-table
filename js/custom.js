@@ -81,6 +81,7 @@
                 complete: function(){
                     $( document ).trigger( 'wc_fragments_refreshed' );
                     loadMiniFilter(); //@Since 4.8
+                    fixAfterAjaxLoad();
                 },
                 success: function(data) {
                     targetTableBody.html(data);
@@ -105,7 +106,7 @@
                     targetTable.attr('data-page_number',pageNumber);
                 },
                 error: function() {
-                    console.lgo("Error On Ajax Query Load. Please check console.");
+                    alert("Error On Ajax Query Load. Please check console.");
                     console.log('Error Here');
                 },
             });
@@ -113,7 +114,14 @@
             
         });
         //End of Pagination
-        
+        function fixAfterAjaxLoad() {
+            $('table.wptf_product_table td select').trigger('change');
+            //$.getScript(site_url + "/wp-includes/js/mediaelement/mediaelement-and-player.min.js");
+            //$.getScript(site_url + "/wp-practice/wp-includes/js/mediaelement/mediaelement-migrate.min.js");
+            $.getScript(site_url + "/wp-includes/js/mediaelement/wp-mediaelement.min.js");
+            $.getScript(site_url + "/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.min.js");
+            $.getScript(site_url + "/wp-content/plugins/woocommerce/assets/js/frontend/add-to-cart-variation.js");
+        }   
         /**
          * Getting object for config_json from #wptf_table table.
          * Can be any table. because all table will be same config json data
@@ -239,7 +247,7 @@
                     }
                 },
                 error: function(){
-                    console.lgo("Unable to Load Minicart");
+                    alert("Unable to Load Minicart");
                     return false;
                 }
             });
@@ -498,7 +506,7 @@
              * @returns {$}
              */
             function targetTD(td_name) {
-                var targetElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wptf_' + td_name);
+                var targetElement = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' td.wptf_' + td_name);
                 return targetElement;
             }
             
@@ -1016,6 +1024,7 @@
                 complete: function(){
                     $( document ).trigger( 'wc_fragments_refreshed' );
                     loadMiniFilter(); //@Since 4.8
+                    fixAfterAjaxLoad();
                 },
                 success: function(data) {
                     
@@ -1311,7 +1320,7 @@
                     var tax = $(this).data(key);
                     if(tax && tax !== ''){
                         tax = tax.replace(/,\s*$/, "");
-                        tax = tax.replace(/\s/g, '');
+                        tax = tax.replace(/\s/g, ' ');
 
                         tax = tax.split(',');
 

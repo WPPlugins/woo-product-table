@@ -244,7 +244,7 @@ function wptf_configuration_page(){
                                     </td>
                                  </div>
                             </tr>
-                            <tr class="only_for_premium"> 
+                            <tr> 
                                 <div class="wptf_column">
                                     <th> <label class="wptf_label" for="wptf_table_disable_loading_more"><?php echo sprintf( esc_html__('Disable %s[Load More]%s Button', 'wptf_pro'),'<b>', '</b>' );?></label></th>
                                     <td>
