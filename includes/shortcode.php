@@ -1103,7 +1103,7 @@ function wptf_table_row_generator( $table_row_generator_array ){
                                 esc_attr($product->get_sku()), 
                                 esc_attr( $ajax_action_final . ( $row_class ? 'wptf_variation_product single_add_to_cart_button button alt disabled wc-variation-selection-needed wptf_woo_add_cart_button' : 'button wptf_woo_add_cart_button ' . $stock_status_class ) ), //ajax_add_to_cart  //|| !$data['price']
                                 esc_html( $add_to_cart_text_final )
-                        ), $product);
+                        ), $product,false,false);
                 $wptf_single_action .= " </td>";
                 $wptf_each_row['action'] = $wptf_single_action;
             }
