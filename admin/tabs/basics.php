@@ -23,7 +23,7 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
     <select name="basics[product_cat_ids][]" data-name="product_cat_ids" id="wptf_product_ids" class="wptf_fullwidth wptf_data_filed_atts" multiple>
         <?php
         foreach ( $wptf_product_cat_object as $category ) {
-            echo "<option value='{$category->term_id}' " . ( is_array( $meta_basics['product_cat_ids'] ) && in_array( $category->term_id, $meta_basics['product_cat_ids'] ) ? 'selected' : false ) . ">{$category->name} - {$category->slug} ({$category->count})</option>";
+            echo "<option value='{$category->term_id}' " . ( isset( $meta_basics['product_cat_ids'] ) && is_array( $meta_basics['product_cat_ids'] ) && in_array( $category->term_id, $meta_basics['product_cat_ids'] ) ? 'selected' : false ) . ">{$category->name} - {$category->slug} ({$category->count})</option>";
         }
         ?>
     </select>
@@ -45,7 +45,7 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
     <select name="basics[cat_explude][]" data-name="cat_explude" id="wptf_product_ids" class="wptf_fullwidth wptf_data_filed_atts" multiple>
         <?php
         foreach ( $wptf_product_cat_object as $category ) {
-            echo "<option value='{$category->term_id}' " . ( is_array( $meta_basics['cat_explude'] ) && in_array( $category->term_id, $meta_basics['cat_explude'] ) ? 'selected' : false ) . ">{$category->name} - {$category->slug} ({$category->count})</option>";
+            echo "<option value='{$category->term_id}' " . ( isset( $meta_basics['cat_explude'] ) && is_array( $meta_basics['cat_explude'] ) && in_array( $category->term_id, $meta_basics['cat_explude'] ) ? 'selected' : false ) . ">{$category->name} - {$category->slug} ({$category->count})</option>";
         }
         ?>
     </select>
@@ -74,7 +74,7 @@ $meta_basics = get_post_meta( $post->ID, 'basics', true );
     <select name="basics[product_tag_ids][]" data-name="product_tag_ids" id="product_tag_ids" class="wptf_fullwidth wptf_data_filed_atts" multiple>
         <?php
         foreach ( $wptf_product_tag_object as $tags ) {
-            echo "<option value='{$tags->term_id}' " . ( is_array( $meta_basics['product_tag_ids'] ) && in_array( $tags->term_id, $meta_basics['product_tag_ids'] ) ? 'selected' : false ) . ">{$tags->name} - {$tags->slug} ({$tags->count})</option>";
+            echo "<option value='{$tags->term_id}' " . ( isset( $meta_basics['product_tag_ids'] ) && is_array( $meta_basics['product_tag_ids'] ) && in_array( $tags->term_id, $meta_basics['product_tag_ids'] ) ? 'selected' : false ) . ">{$tags->name} - {$tags->slug} ({$tags->count})</option>";
         }
         ?>
     </select>

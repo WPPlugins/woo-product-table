@@ -397,15 +397,13 @@ add_filter( 'body_class', 'wptf_adding_body_class' );
 function wptf_important_notice_for_users() {
     if(!class_exists('WOO_Product_Table')){
         if('wpt_product_table' == get_post_type()){
-    ob_start();
+        ob_start();
     ?>
     <div class="notice notice-success is-dismissible">
-        <p> <?php echo sprintf( esc_html__('We are working hard to serve BETTER Experience. If you like our %s %s Woo Product Table %s %s plugin. Please leave a rating. It will inspire us to develop more features.','wptf_pro'), '<a href="https://wordpress.org/support/plugin/woo-product-table/reviews" target="_blank">','<strong>','</strong>','</a>') ?></p>
-        <h3 style="margin: 0;"><a href="https://wordpress.org/support/plugin/woo-product-table/reviews/?rate=5#new-post" target="_blank"><?php echo esc_html__('Yes ! You Deserve it.','wptf_pro') ?></a></h3>
-        <h4 style="background: wheat;display: inline-block;padding: 5px;">Discount 10 US Dollars on Pro version. <a href="https://codecanyon.net/item/woo-product-table-pro/20676867">Get Pro</a></h4>
+        <a style="color: #FFEB3B;" href="https://codecanyon.net/item/woo-product-table-pro/20676867" target="_blank"><h4 style="background: black;display: inline-block;padding: 5px;"><span style="display: block;color: white;font-size: 17px;font-weight: bold;">Woo Product Table</span>NEW YEAR OFFER - 50% Discount <a href="https://codecanyon.net/item/woo-product-table-pro/20676867" style="color: white;text-decoration: none;background: #ff0000ab;display: inline-block;padding: 1px 5px;">Get Pro</a></h4></a>
     </div>
     <?php 
-   echo ob_get_clean();
+        echo ob_get_clean();
         }
    }
 }

@@ -3,7 +3,7 @@ Contributors: codersaiful,codeastrology
 Donate link: https://codecanyon.net/item/woo-product-table-pro/20676867
 Tags: wc product table,woocommerce product table, product table, wc table, quick order table, wholesale table, restaurants table
 Requires at least: 4.0.0
-Tested up to: 5.2.2
+Tested up to: 5.3
 Requires PHP: 5.6
 Stable tag: 4.3
 License: GPLv2 or later
@@ -14,6 +14,9 @@ Product Table's pro Features in FREE. Easily display your products as table by t
 == Description ==
 Auto Responsive Mobile & Tab, Nice Design, Fast Speed *WooCommerce Product Table*. Tiny Shortcode, Easy customizable, Ajax Add to cart, Ajax Search, Pagination & Load More.
 *Woo Product Table - Free WooCommerce Table view solution* offers to show all products display as a table in page by light shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
+
+**50% DISCOUNT - BUMPER OFFER FOR PRO**
+[Buy Now PRO VERSION](https://codecanyon.net/item/woo-product-table-pro/20676867)
 
 **[Check Pro Version Admin Panel](https://demo.wcproducttable.xyz/) You able to check Pro version feature by One Click Demo site create.**
 
@@ -36,6 +39,8 @@ Auto Responsive Mobile & Tab, Nice Design, Fast Speed *WooCommerce Product Table
 * [Table With Custom Fields](https://wcproducttable.xyz/mobile-wholesale/) This table showing many custom fields for products.You can re-arrange the custom field column from the option panel.
 
 * More demo coming soon....
+
+[<img src="https://wcproducttable.xyz/wp-content/uploads/2019/11/black-friday.jpg" alt="Black Friday Offer" />](https://codecanyon.net/item/woo-product-table-pro/20676867)
 
 **WooCommerce Product Table** plugin offers to display your shop products in one page by shortcode as table. 
 
@@ -124,6 +129,9 @@ You can easily show specific category products. While creating new table click o
 `/assets/screenshot-5.png`
 
 == Changelog ==
+
+= 2.1 =
+* Undefine Index issue fixed in Latest WooCommerce
 
 = 2.1 =
 * Load More Feature Added in free version
