@@ -549,7 +549,7 @@
             var additionalAddToCartUrl = '';
             //Defining No Ajax Action for when put href to variation product's add to cart button
             if(addToCartSelector.is('.no_ajax_action')){
-                additionalAddToCartUrl = '?';
+                //additionalAddToCartUrl = '?';
             }
 
             var quote_data = '';
@@ -957,7 +957,7 @@
         /**
          * Search Box Query and Scripting Here
          * @since 1.9
-         * @date 9.6.2018 d.m.y
+         * @date 9.6.2018 d.m.y wpt_query_search_button
          */
         
         $( 'body' ).on('click','button.wptf_query_search_button,button.wptf_load_more', function(){
@@ -978,7 +978,10 @@
 
             
             var targetTable = $('#table_id_' + temp_number + ' table#wptf_table');
-            var targetTableArgs = targetTable.data( 'data_json' );
+            var targetTableArgs = targetTable.attr( 'data-data_json' );
+                targetTableArgs = JSON.parse(targetTableArgs);
+            
+            var targetTableArgsBackup = targetTable.data( 'data_json' );
             var targetTableBody = $('#table_id_' + temp_number + ' table#wptf_table tbody');
             var pageNumber = targetTable.attr( 'data-page_number' );
             if( actionType === 'query' ){
@@ -995,7 +998,6 @@
                 value = $(this).val();
                 directkey[key] = value;
             });
-            console.log(directkey);
             var texonomies = {};
             value = false;
             //console.log($('#search_box_' + temp_number + ' .search_select.query').val());
@@ -1006,6 +1008,65 @@
                 texonomies[key] = value;
             });
             console.log(texonomies);
+            
+            
+            var custom_field = {};
+            value = false;
+
+            $('#search_box_' + temp_number + ' .search_select.cf_query').each(function(){
+                
+                key = $(this).data('key');
+                var value = $(this).val();//[];var tempSerial = 0;
+                if(value != ""){
+                    custom_field[key] = value;
+                }
+            });
+
+            //Generating Taxonomy for Query Args inside wp_query
+            var final_taxomony = {};
+            Object.keys(texonomies).forEach(function(aaa,bbb){
+                var key = aaa + '_IN';
+                if(texonomies[aaa] !== null && Object.keys(texonomies[aaa]).length > 0){
+                    final_taxomony[key] = {
+                        taxonomy: aaa,
+                        field:  'id',  
+                        terms:  texonomies[aaa],
+                        operator:   'IN'
+                    };
+                }else{
+                    targetTableArgs.args.tax_query[key] =targetTableArgsBackup.args.tax_query[key];
+                } 
+            });
+            if(Object.keys(texonomies).length > 0){
+                Object.assign(targetTableArgs.args.tax_query,final_taxomony);
+            }else{
+                targetTableArgs.args.tax_query = targetTableArgsBackup.args.tax_query;
+            }
+
+            //Generating Custom Field/Meqa Query for Query Args inside wp_query
+            var final_custom_field = {};
+            Object.keys(custom_field).forEach(function(key,bbb){
+                if(Object.keys(custom_field[key]).length > 0){ //custom_field[key] !== null && 
+                    final_custom_field[key] = {
+                        key: key,  
+                        value:  custom_field[key],
+                    };
+                }else{
+                    targetTableArgs.args.meta_query[key] =targetTableArgsBackup.args.meta_query[key];
+                } 
+            });
+            if(Object.keys(custom_field).length > 0){
+                var backupMetaQuery = targetTableArgsBackup.args.meta_query;
+                Object.keys(backupMetaQuery).forEach(function(key,index){
+                    final_custom_field[key] = backupMetaQuery[key];
+                });
+                targetTableArgs.args.meta_query = final_custom_field;
+            }else{
+                targetTableArgs.args.meta_query = targetTableArgsBackup.args.meta_query;
+            }
+
+            
+            
             
             //Display Loading on before load
             targetTableBody.prepend("<div class='table_row_loader'>" + config_json.loading_more_text + "</div>"); //Laoding..
@@ -1020,11 +1081,13 @@
                     texonomies:     texonomies,
                     pageNumber:     pageNumber,
                     load_type:     load_type,
+                    custom_field : custom_field,
                 },
                 complete: function(){
                     $( document ).trigger( 'wc_fragments_refreshed' );
                     loadMiniFilter(); //@Since 4.8
                     fixAfterAjaxLoad();
+                    arrangingTDContentForMobile()
                 },
                 success: function(data) {
                     

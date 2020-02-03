@@ -7,7 +7,7 @@
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table, product list, product menu, Quick Order Table, Custom field table, Taxonomy table, table, wc product table, wc table, product table lite
  * 
- * Version: 2.3
+ * Version: 2.4
  * Requires at least:    4.0.0
  * Tested up to:         5.3
  * WC requires at least: 3.0.0
@@ -219,8 +219,21 @@ class WPT_Product_Table{
      */
     private static $constant = array();
     
+    /**
+     * Property for Shortcode Stroring
+     *
+     * @var String 
+     */
     public static $shortCode;
-
+    
+    /**
+     * Minimum PHP Version
+     *
+     * @since 1.0.0
+     *
+     * @var string Minimum PHP version required to run the plugin.
+     */
+    const MINIMUM_PHP_VERSION = '5.6';
     
     /**
      * Only for Admin Section, Collumn Array
@@ -274,7 +287,18 @@ class WPT_Product_Table{
    
    
    public function __construct() {
-
+        //Condition and check php verion and WooCommerce activation
+        if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+                           add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
+                           return;
+        }
+        
+        // Check for required PHP version
+        if ( version_compare( PHP_VERSION, self::MINIMUM_PHP_VERSION, '<' ) ) {
+                add_action( 'admin_notices', [ $this, 'admin_notice_minimum_php_version' ] );
+                return;
+        }
+        
        $dir = dirname( __FILE__ ); //dirname( __FILE__ )
        
        /**
@@ -306,6 +330,7 @@ class WPT_Product_Table{
             if( is_admin() ){
                  require_once $this->path('BASE_DIR','admin/wptf_product_table_post.php');
                  require_once $this->path('BASE_DIR','admin/post_metabox.php');
+                 require_once $this->path('BASE_DIR','admin/duplicate.php');
 
                  require_once $this->path('BASE_DIR','admin/menu_plugin_setting_link.php');
                  require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
@@ -313,17 +338,65 @@ class WPT_Product_Table{
                  require_once $this->path('BASE_DIR','admin/configuration_page.php');
             }
 
-            //Load these bellow file, Only woocommerce installed as well as Only for Front-End
-            if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-                require_once $this->path('BASE_DIR','includes/style_js_adding.php');
-                require_once $this->path('BASE_DIR','includes/functions.php');
-                require_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); 
-                require_once $this->path('BASE_DIR','includes/shortcode.php');
-            }else{
-                require_once $this->path('BASE_DIR','includes/no_woocommerce.php');
-            }
+        require_once $this->path('BASE_DIR','includes/style_js_adding.php');
+        require_once $this->path('BASE_DIR','includes/functions.php');
+        require_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); 
+        require_once $this->path('BASE_DIR','includes/shortcode.php');
+
         endif;
    }
+   
+   /**
+     * Admin notice
+     *
+     * Warning when the site doesn't have Elementor installed or activated.
+     *
+     * @since 1.0.0
+     *
+     * @access public
+     */
+    public function admin_notice_missing_main_plugin() {
+
+           if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
+
+           $message = sprintf(
+                   /* translators: 1: Plugin name 2: Elementor */
+                   esc_html__( '"%1$s" requires "%2$s" to be installed and activated.', 'wpt_pro' ),
+                   '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
+                   '<strong><a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank">' . esc_html__( 'WooCommerce', 'wpt_pro' ) . '</a></strong>'
+           );
+
+           printf( '<div class="notice notice-error is-dismissible"><p>%1$s</p></div>', $message );
+
+    }
+
+
+
+    /**
+     * Admin notice
+     *
+     * Warning when the site doesn't have a minimum required PHP version.
+     *
+     * @since 1.0.0
+     *
+     * @access public
+     */
+    public function admin_notice_minimum_php_version() {
+
+           if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
+
+           $message = sprintf(
+                   /* translators: 1: Plugin name 2: PHP 3: Required PHP version */
+                   esc_html__( '"%1$s" requires "%2$s" version %3$s or greater.', 'wpt_pro' ),
+                   '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
+                   '<strong>' . esc_html__( 'PHP', 'wpt_pro' ) . '</strong>',
+                    self::MINIMUM_PHP_VERSION
+           );
+
+           printf( '<div class="notice notice-error is-dismissible"><p>%1$s</p></div>', $message );
+
+    }
+   
    /**
     * Set Path
     * 

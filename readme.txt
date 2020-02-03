@@ -15,7 +15,7 @@ Product Table's pro Features in FREE. Easily display your products as table by t
 Auto Responsive Mobile & Tab, Nice Design, Fast Speed *WooCommerce Product Table*. Tiny Shortcode, Easy customizable, Ajax Add to cart, Ajax Search, Pagination & Load More.
 *Woo Product Table - Free WooCommerce Table view solution* offers to show all products display as a table in page by light shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
 
-**50% DISCOUNT - BUMPER OFFER FOR PRO**
+**BUMPER OFFER FOR PRO**
 [Buy Now PRO VERSION](https://codecanyon.net/item/woo-product-table-pro/20676867)
 
 **[Check Pro Version Admin Panel](https://demo.wcproducttable.xyz/) You able to check Pro version feature by One Click Demo site create.**

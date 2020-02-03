@@ -350,7 +350,7 @@ function wptf_shortcode_generator( $atts = false ) {
          */
         $html .= wptf_search_box( $temp_number, $texonomiy_keywords, $sort_order_by, $sort, $search_n_filter );
     }
-    
+    $html .= apply_filters('end_part_advance_search_box_abc','',$table_ID,$temp_number);
     /**
      * Instant Sarch Box
      */
@@ -991,7 +991,8 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 $price_decimal_separator = wc_get_price_decimal_separator(); //For Decimal Deparator
                 $thousand_separator = wc_get_price_thousand_separator();
                 $number_of_decimal = wc_get_price_decimals();
-                $wptf_display_total = $data['price'] * $default_quantity;
+                $founded_price = !empty($data['price'] ) && is_numeric($data['price']) ? $data['price'] : 0;
+                $wptf_display_total = $founded_price * $default_quantity;
                 $wptf_each_row['total'] = "<td data-number_of_decimal='" . esc_attr( $number_of_decimal ) . "' data-thousand_separator='" . esc_attr( $thousand_separator ) . "' data-price_decimal_separator='" . esc_attr( $price_decimal_separator ) . "' data-price='" . $data['price'] . "' data-currency='" . esc_attr( get_woocommerce_currency_symbol() ) . "' class='wptf_total " . ( $variable_for_total || !$data['price'] ? 'total_variaion' : 'total_general' ) . "'><strong>" . ( !$variable_for_total ? get_woocommerce_currency_symbol() . number_format( $wptf_display_total, $number_of_decimal, $price_decimal_separator, $thousand_separator ) : false ) . "</strong></td>";
             }
 
@@ -1087,12 +1088,12 @@ function wptf_table_row_generator( $table_row_generator_array ){
                 }
                 
                 $ajax_action_final = ( $product_type == 'variable' || $product_type == 'grouped' || $product_type == 'external' ? 'no_ajax_action ' : $ajax_action . ' ' );//$ajax_action;
-                if( $product_type == 'variable' || $product_type == 'grouped' || $product_type == 'external' ){
+                if( $product_type == 'grouped' || $product_type == 'external' ){
                     $add_to_cart_url = $product->add_to_cart_url();
                 }else{
                     $add_to_cart_url = ( $ajax_action == 'no_ajax_action' ? get_the_permalink() : '?add-to-cart=' .  $data['id'] );// '?add-to-cart=' .  $data['id'];
                 }
-                
+                //var_dump($ajax_action_final,$add_to_cart_url);
                 $add_to_cart_text_final = ( $product_type == 'grouped' || $product_type == 'external' || $add_to_cart_text == ' ' ? $product->add_to_cart_text() : $add_to_cart_text );//'?add-to-cart=' .  $data['id']; //home_url() . 
                 $wptf_single_action .= apply_filters('woocommerce_loop_add_to_cart_link', 
                         sprintf('<a rel="nofollow" data-add_to_cart_url="%s" href="%s" data-quantity="%s" data-product_id="%s" data-product_sku="%s" class="%s">%s</a>', 

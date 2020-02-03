@@ -407,4 +407,4 @@ function wptf_important_notice_for_users() {
         }
    }
 }
-add_action('admin_notices','wptf_important_notice_for_users');
+//add_action('admin_notices','wptf_important_notice_for_users');

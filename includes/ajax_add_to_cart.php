@@ -11,11 +11,16 @@ function wptf_ajax_paginate_links_load(){
     $temp_number = ( isset( $_POST['temp_number'] ) ? $_POST['temp_number'] : false );
     $directkey = ( isset( $_POST['directkey'] ) ? $_POST['directkey'] : false );
     $texonomies = ( isset( $_POST['texonomies'] ) ? $_POST['texonomies'] : false );
+    //$custom_field = ( isset( $_POST['custom_field'] ) ? $_POST['custom_field'] : false );
     $pageNumber = ( isset( $_POST['pageNumber'] ) && $_POST['pageNumber'] > 0 ? $_POST['pageNumber'] : 1 );
     $load_type = ( isset( $_POST['load_type'] ) && $_POST['load_type'] == 'current_page' ? true : false );
     
     $args = $targetTableArgs['args'];
-    
+    ###global $wpdb;
+    ###var_dump($wpdb['last_query']);
+    ###echo '<pre>';
+    ###print_r($wpdb['last_query']);
+    ###echo '</pre>';
     if( !$load_type ){
         if( isset( $directkey['s'] ) ){
             $args['s'] = $directkey['s'];
@@ -25,7 +30,8 @@ function wptf_ajax_paginate_links_load(){
         /**
          * Texonomy Handle
          */
-        unset($args['tax_query']);
+        /*
+        //unset($args['tax_query']);
         if( is_array( $texonomies ) && count( $texonomies ) > 0 ){
             foreach( $texonomies as $texonomie_key => $texonomie ){
                 if(is_array( $texonomie ) && count( $texonomie ) > 0 ){
@@ -39,7 +45,25 @@ function wptf_ajax_paginate_links_load(){
             }
         }
         $args['tax_query']['relation'] = 'AND';
+        
+        */
+        
+        /*
+          //unset($args['meta_query']);
+        if( is_array( $custom_field ) && count( $custom_field ) > 0 ){
+            foreach( $custom_field as $custom_field_key => $custom_field_value ){
+                if(is_array( $texonomie ) && count( $texonomie ) > 0 ){
+                    $args['meta_query'][] = array(
+                        'key' => $custom_field_key,
+                        'value' => $custom_field_value,
+                    );
+                }
+            }
+            $args['meta_query']['relation'] ='AND';
+        }
+        */
     }
+    
     /**
      * Page Number Hander
      */
@@ -49,8 +73,8 @@ function wptf_ajax_paginate_links_load(){
     $wptf_permitted_td           = $targetTableArgs['wptf_permitted_td'];
     $add_to_cart_text           = $targetTableArgs['wptf_add_to_cart_text'];
     
-    $texonomy_key               = $targetTableArgs['texonomy_key'];
-    $customfield_key            = $targetTableArgs['customfield_key'];
+    $texonomy_key               = isset( $targetTableArgs['texonomy_key'] ) ? $targetTableArgs['texonomy_key'] : false;
+    $customfield_key            = isset( $targetTableArgs['customfield_key'] ) && is_array( $targetTableArgs['customfield_key'] ) ? $targetTableArgs['customfield_key'] : false;
     $filter_keywords            = $targetTableArgs['filter_key'];
     $filter_box                 = $targetTableArgs['filter_box'];
     $description_type           = $targetTableArgs['description_type'];
@@ -73,7 +97,7 @@ function wptf_ajax_paginate_links_load(){
         'ajax_action'               => $ajax_action,
         'description_on'            => $description_on,
     );
-    echo '<mypagi myjson="'. esc_attr( wp_json_encode( $table_row_generator_array ) ) .'">'. wptf_paginate_links( $args ) . '</mypagi>';
+    echo '<mypagi myjson="'. esc_attr( wp_json_encode( $table_row_generator_array ) ) .'">'. wpt_paginate_links( $args ) . '</mypagi>';
     die();
 }
 add_action( 'wp_ajax_wptf_ajax_paginate_links_load', 'wptf_ajax_paginate_links_load' );
@@ -90,12 +114,13 @@ function wptf_ajax_table_row_load(){
     $temp_number = ( isset( $_POST['temp_number'] ) ? $_POST['temp_number'] : false );
     $directkey = ( isset( $_POST['directkey'] ) ? $_POST['directkey'] : false );
     $texonomies = ( isset( $_POST['texonomies'] ) ? $_POST['texonomies'] : false );
+    $custom_field = ( isset( $_POST['custom_field'] ) ? $_POST['custom_field'] : false );
     $pageNumber = ( isset( $_POST['pageNumber'] ) && $_POST['pageNumber'] > 0 ? $_POST['pageNumber'] : 1 );
     $load_type = ( isset( $_POST['load_type'] ) && $_POST['load_type'] == 'current_page' ? true : false );
     
     
-    
     $args = $targetTableArgs['args'];
+    
     
     if( !$load_type ){
         if( isset( $directkey['s'] ) ){
@@ -103,10 +128,12 @@ function wptf_ajax_table_row_load(){
         }
         $args['orderby'] = ( isset( $directkey['orderby'] ) ? $directkey['orderby'] : false );
         $args['order'] = ( isset( $directkey['order'] ) ? $directkey['order'] : false );
+        //$args['custom_field'] = ( isset( $directkey['custom_field'] ) ? $directkey['custom_field'] : false );
         /**
          * Texonomy Handle
          */
-        unset($args['tax_query']);
+        //unset($args['tax_query']);
+        /*
         if( is_array( $texonomies ) && count( $texonomies ) > 0 ){
             foreach( $texonomies as $texonomie_key => $texonomie ){
                 if(is_array( $texonomie ) && count( $texonomie ) > 0 ){
@@ -119,11 +146,31 @@ function wptf_ajax_table_row_load(){
                 }
             }
         }
-        $args['tax_query']['relation'] = 'AND';
+        */
+        //$args['tax_query']['relation'] = 'AND';
+        
+        
+        /*
+          //unset($args['meta_query']);
+        if( is_array( $custom_field ) && count( $custom_field ) > 0 ){
+            foreach( $custom_field as $custom_field_key => $custom_field_value ){
+                if(is_array( $custom_field ) && count( $custom_field ) > 0 ){
+                    $args['meta_query'][] = array(
+                        'key' => $custom_field_key,
+                        'value' => $custom_field_value,
+                    );
+                }
+            }
+            $args['meta_query']['relation'] ='AND';
+        }
+        */
+        
+        
     }
     /**
      * Page Number Hander
      */
+   
     $args['paged']   = $pageNumber;
     $table_column_keywords  = $targetTableArgs['wptf_table_column_keywords'];
     $sort                       = $args['order'];
@@ -136,7 +183,6 @@ function wptf_ajax_table_row_load(){
     $description_type           = $targetTableArgs['description_type'];
     $ajax_action                = $targetTableArgs['ajax_action'];
     $description_on                = $targetTableArgs['description_on'];
-    
     
     $table_row_generator_array = array(
         'args'                      => $args,

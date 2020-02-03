@@ -1171,3 +1171,12 @@ div.wpt-footer-cart-wrapper.always_hide{display: none;}
 .wptf_product_price{
     font-weight: bold;
 }
+button.button.wpt_search_button {
+    visibility: hidden;
+    padding: 0;
+    margin: 0;
+    display: none;
+}
+.wpt_search_box {
+    overflow: hidden;
+}
