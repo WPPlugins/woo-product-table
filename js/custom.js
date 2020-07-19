@@ -560,6 +560,8 @@
                 additionalAddToCartUrl += '&' + attribute_name + '=' + attribute_value;
             });
             
+            var qty = addToCartSelector.attr('data-quantity');
+            additionalAddToCartUrl += "&quantity=" + qty;
             //If not found variations Data, if not set properly
             if($.isEmptyObject(variations_data)){
                 targetRightCombinationMsg = config_json.right_combination_message_alt;//"Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.";

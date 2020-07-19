@@ -7,11 +7,11 @@
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table, product list, product menu, Quick Order Table, Custom field table, Taxonomy table, table, wc product table, wc table, product table lite
  * 
- * Version: 2.4
+ * Version: 2.6.1
  * Requires at least:    4.0.0
- * Tested up to:         5.3
+ * Tested up to:         5.3.2
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.7.1
+ * WC tested up to: 	 3.9.1
  * 
  * Text Domain: wptf_pro
  * Domain Path: /languages/
@@ -126,8 +126,6 @@ WPT_Product_Table::$shortCode = $shortCodeText;
  */
 WPT_Product_Table::$default = array(
     'custom_message_on_single_page'=>  true, //Set true to get form in Single Product page for Custom Message
-    'plugin_name'           =>  WPT_Product_Table::getName(),
-    'plugin_version'        =>  WPT_Product_Table::getVersion(),
     'footer_cart'           =>  'always_show', //hide_for_zerro
     'footer_cart_size'           =>  '74',
     'footer_bg_color'           =>  '#0a7f9c',
@@ -289,8 +287,8 @@ class WPT_Product_Table{
    public function __construct() {
         //Condition and check php verion and WooCommerce activation
         if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
-                           add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
-                           return;
+            add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
+            return;
         }
         
         // Check for required PHP version
@@ -331,6 +329,8 @@ class WPT_Product_Table{
                  require_once $this->path('BASE_DIR','admin/wptf_product_table_post.php');
                  require_once $this->path('BASE_DIR','admin/post_metabox.php');
                  require_once $this->path('BASE_DIR','admin/duplicate.php');
+                 //Notice Handle
+                 require_once $this->path('BASE_DIR','Notice/handle.php');
 
                  require_once $this->path('BASE_DIR','admin/menu_plugin_setting_link.php');
                  require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
@@ -445,6 +445,8 @@ class WPT_Product_Table{
        //check current value
        $current_value = get_option('wptf_configure_options');
        $default_value = self::$default;
+       $default_value['plugin_name'] = self::getName();
+       $default_value['plugin_version'] =  self::getVersion();
        $changed_value = false;
        //Set default value in Options
        if($current_value){

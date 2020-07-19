@@ -599,7 +599,13 @@ table tr.wptf_row td.wptf_quoterequest.addedd{
                 $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' .wptf_action a.wptf_woo_add_cart_button').attr('data-quantity', target_Qty_Val);
                 $('.yith_request_temp_{$temp_number}_id_' + target_product_id).attr('data-quantity', target_Qty_Val);
                 $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' .wptf_total.total_general strong').html(targetCurrency + totalPrice.replace(".",targetPriceDecimalSeparator));
-                //$(target_row_id + ' a.add_to_cart_button').attr('data-quantity', target_Qty_Val); //wptf_total total_general
+                
+                var add_to_cart_url = $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' .wptf_action a.wptf_woo_add_cart_button').attr('href');
+                var finalDataQty = '&quantity='+ target_Qty_Val;
+                if(add_to_cart_url.indexOf(finalDataQty) == -1){
+                    final_add_to_cart_url = add_to_cart_url + finalDataQty;
+                    $('.wptf_temporary_table_{$temp_number} .wptf_row_product_id_' + target_product_id + ' .wptf_action a.wptf_woo_add_cart_button').attr('href',final_add_to_cart_url);
+                    }
             });
             
         });
