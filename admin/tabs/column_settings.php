@@ -1,28 +1,48 @@
 <?php
-$colums_disable_array = WPT_Product_Table::$colums_disable_array; //For first time only
+$default_enable_array = WPT_Product_Table::$default_enable_columns_array;
 
-$meta_column_array = $columns_array = get_post_meta( $post->ID, 'column_array', true );
+$columns_array = WPT_Product_Table::$columns_array;
+//var_dump(WPT_Product_Table::$columns_array);
+$for_add =  $meta_column_array = $updated_columns_array = get_post_meta( $post->ID, 'column_array', true );
+
 if( !$meta_column_array && empty( $meta_column_array ) ){
-    $columns_array = WPT_Product_Table::$columns_array;
+    $for_add = $updated_columns_array = WPT_Product_Table::$columns_array;
 }
-unset($columns_array['description']);
+if( $updated_columns_array && !empty( $updated_columns_array ) && !empty( $columns_array ) ){
+    $columns_array = array_merge( $columns_array, $updated_columns_array );
+}
+
+//var_dump(array_merge( $columns_array,$updated_columns_array ));
+//unset($columns_array['description']); //Again Start Description Column From V6.0.25
 $meta_enable_column_array = get_post_meta( $post->ID, 'enabled_column_array', true );
+if( $meta_enable_column_array && !empty( $meta_enable_column_array ) && !empty( $columns_array ) ){
+    $columns_array = array_merge($meta_enable_column_array,$columns_array);
+}
+
 $column_settings = get_post_meta( $post->ID, 'column_settings', true ); 
+if( empty( $column_settings ) ){
+    $column_settings = array();
+    $column_settings['product_title']['items'] = array( 'sku', 'rating','stock', 'price', 'quantity' );
+    //Price - will be add h4 tag
+    //Sku will add special something
+    //Mobile Version er jonno Blank niye sekhane action,title,sku,qunatity,price add korte hobe.
+}
 
-$additional_collumn = array_diff(array_keys($columns_array), array_keys( WPT_Product_Table::$columns_array ));
+$additional_collumn = array_diff(array_keys($for_add), array_keys( WPT_Product_Table::$columns_array ));
 
-$description_off =  isset( $column_settings['description_off'] ) ? $column_settings['description_off'] : 'on';
-$description_off = $description_off == 'off' ? 'checked="checked"' : '';
-$deactivated_forFree = array(
-    //'quick',
-    //'attribute',
-    'check',
-    'quoterequest',
-);
+//var_dump($meta_enable_column_array,array_merge($meta_enable_column_array,$columns_array));
+
+//var_dump( $meta_enable_column_array, $columns_array );
+if( is_array( $meta_enable_column_array ) && !empty( $meta_enable_column_array ) ){
+    //$columns_array = array_merge( $meta_enable_column_array, array_diff( $columns_array, $meta_enable_column_array ));
+}
+//$columns_array = array_merge($meta_enable_column_array,array_diff($columns_array,$meta_enable_column_array));
+//var_dump($merge_column_array);
 ?>
-<ul id="wptf_column_sortable">
+<ul id="wpt_column_sortable">
     <?php
     foreach( $columns_array as $keyword => $title ){
+        $updated_title = isset( $updated_columns_array[$keyword] ) ? $updated_columns_array[$keyword] : $title;
         if( $meta_enable_column_array && !empty( $meta_enable_column_array ) && is_array( $meta_enable_column_array ) ){
             $enabled_class = $checked_attribute = '';
             if( in_array( $keyword, array_keys( $meta_enable_column_array ) ) ){
@@ -32,35 +52,64 @@ $deactivated_forFree = array(
         }else{
             $enabled_class = 'enabled';
             $checked_attribute = ' checked="checked"';
-            if( in_array( $keyword, $colums_disable_array ) ){
+            if( !in_array( $keyword, $default_enable_array ) ){
                 $enabled_class = $checked_attribute = '';
             }
         }
         $readOnly = ( $keyword == 'check' ? 'readonly' : false );
-         $only_premium_class = false;
-        if(in_array( $keyword,$deactivated_forFree )){
-            $only_premium_class = 'only_premium_item';
-        }
     ?>
-    <li class="wptf_sortable_peritem <?php echo esc_attr( $enabled_class ); ?> column_keyword_<?php echo esc_attr( $keyword ); ?> <?php echo $only_premium_class; ?>">
-        <span title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' );?>" class="handle"></span>
-        <div class="wptf_shortable_data">
-            <input placeholder="<?php echo $keyword; ?>" name="column_array[<?php echo $keyword; ?>]"  data-column_title="<?php echo esc_attr__( $title,'wptf_pro' ); ?>" data-keyword="<?php echo esc_attr( $keyword ); ?>" class="colum_data_input <?php echo esc_attr( $keyword ); ?>" type="text" value="<?php echo $title; ?>" <?php echo $readOnly; ?>>
-            <?php if( $keyword == 'product_title' ){ ?>
-                <div class="description_off_wrapper">
-                    <label for="description_off"><input title="Disable Deactivate Description from Title Column" name="column_settings[description_off]" id="description_off" class="description_off" type="checkbox" value="off" <?php echo $description_off; ?>> Disable Description</label>
-                </div>
+    <li class="wpt_sortable_peritem <?php echo esc_attr( $enabled_class ); ?> column_keyword_<?php echo esc_attr( $keyword ); ?>">
+        <span title="<?php esc_attr_e( 'Move Handle', 'wpt_pro' );?>" class="handle"></span>
+        <div class="wpt_shortable_data">
+            <input placeholder="<?php echo $keyword; ?>" 
+                   name="column_array[<?php echo $keyword; ?>]"  
+                   data-column_title="<?php echo esc_attr__( $updated_title,'wpt_pro' ); ?>" 
+                   data-keyword="<?php echo esc_attr( $keyword ); ?>" 
+                   class="colum_data_input <?php echo esc_attr( $keyword ); ?>" 
+                   type="text" 
+                   value="<?php echo htmlentities( $updated_title ); ?>" <?php echo $readOnly; ?>>
             
-            <?php } ?>
-             <?php
-                //var_dump($keyword,$additional_collumn);
-                if( in_array($keyword,$additional_collumn) ){
-                    echo "<span class='wptf_column_cross'>X</span>";
-                }
+            <?php
+            //Type Maintenance
+            $type = isset( $column_settings[$keyword]['type'] ) && !empty( $column_settings[$keyword]['type'] ) ? $column_settings[$keyword]['type'] : 'default';
+            $type_name = isset( $column_settings[$keyword]['type_name'] ) && !empty( $column_settings[$keyword]['type_name'] ) ? $column_settings[$keyword]['type_name'] : __( 'Default', 'wpt_pro' );
             ?>
+            <input type="hidden" name="column_settings[<?php echo esc_attr( $keyword ); ?>][type]" value="<?php echo esc_attr( $type ); ?>">
+            <input type="hidden" name="column_settings[<?php echo esc_attr( $keyword ); ?>][type_name]" value="<?php echo esc_attr( $type_name ); ?>">
+            
+            <span class="wpt_colunm_type">
+            <?php if( !empty( $type ) &&  $type !== 'default'){ ?>
+                <i><?php echo esc_html__( $type_name); ?> </i>: 
+            <?php } echo esc_html__( $keyword ); ?>
+            </span>
+            <?php 
+            
+            if( in_array($keyword,$additional_collumn) ){
+            ?>
+                <span title='Remove this Column' onclick="return confirm('Deleting this Column\nAre you sure?');" class='wpt_column_cross'>X</span>
+            <?php
+            }
+            ?>
+            
+            
+            <div class="wpt_column_setting_single_extra">
+                <?php do_action( 'wpto_column_setting_form_' . $keyword, $column_settings, $keyword, $columns_array, $updated_columns_array ); ?>
+            </div>
+            <span data-key="<?php echo esc_attr( $keyword ); ?>" class="extra_all_on_off on_now"><i class="on_off_icon"></i>Expand</span>
+            <div class="wpt_column_setting_extra for_all extra_all_<?php echo esc_attr( $keyword ); ?>">
+                <?php do_action( 'wpto_column_setting_form', $keyword, $column_settings, $columns_array, $updated_columns_array, $post ); ?>
+            </div>
+            
         </div>
-        <span title="<?php esc_attr_e( 'Move Handle', 'wptf_pro' );?>" class="handle checkbox_handle">
-            <input name="enabled_column_array[<?php echo $keyword; ?>]" value="<?php echo esc_attr__( $title ); ?>" title="<?php echo esc_html__( 'Active Inactive Column', 'wptf_pro' );?>" class="checkbox_handle_input <?php echo esc_attr( $enabled_class ); ?>" type="checkbox" data-column_keyword="<?php echo esc_attr( $keyword ); ?>" <?php echo $checked_attribute; ?>>
+        <span class="wpt_column_arrow wpt_arrow_top" data-target="prev" data-keyword="<?php echo esc_attr( $keyword ); ?>">&uArr;</span>
+        <span class="wpt_column_arrow wpt_arrow_down" data-target="next" data-keyword="<?php echo esc_attr( $keyword ); ?>">&dArr;</span>
+        <span title="<?php esc_attr_e( 'Move Handle', 'wpt_pro' );?>" class="handle checkbox_handle">
+            <input name="enabled_column_array[<?php echo $keyword; ?>]" 
+                   value="<?php echo $keyword; ?>" 
+                   title="<?php echo esc_html__( 'Active Inactive Column', 'wpt_pro' );?>" 
+                   class="checkbox_handle_input <?php echo esc_attr( $enabled_class ); ?>" 
+                   type="checkbox" 
+                   data-column_keyword="<?php echo esc_attr( $keyword ); ?>" <?php echo $checked_attribute; ?>>
         </span>
     </li>
     <?php
@@ -70,33 +119,90 @@ $deactivated_forFree = array(
 
 </ul>
 
+
+<div class="add_new_col_wrapper">
+    <div class="section ultraaddons-panel add_new_column">
+        <h3 class="with-background dark-background slim-title">ADD NEW COLUMN <small style="color: orange; font-size: 12px;"></small></h3>
+
+        <table class="ultraaddons-table">
+            <tbody>
+                <tr>
+                    <th><label class="">COLUMN KEYWORD</label></th>
+                        <td>
+                           <input class="and_new_column_key wpt_data_filed_atts ua_input" type="text" placeholder="Column Keyword">
+                        </td>
+
+                </tr>
+                <tr>
+                    <th><label>COLUMN LABEL</label></th>
+                        <td>
+                            <input class="and_new_column_label wpt_data_filed_atts ua_input" type="text" placeholder="Column Label">
+                        </td>
+
+                </tr>
+
+                <tr>
+                    <th><label>Column Type</label></th>
+                        <td>
+
+
+        <?php
+            $add_new_col_type = array(
+                'default' => "Default/No Type",
+                'custom_field' => 'Custom Field',
+                'taxonomy' => 'Taxonomy',
+            );
+            $add_new_col_type = apply_filters( 'wpto_addnew_col_arr', $add_new_col_type, $columns_array, $column_settings, $post );
+            if( is_array( $add_new_col_type ) && count( $add_new_col_type ) > 1 ){
+            echo '<select class="add_new_column_type_select ua_select">';
+            foreach($add_new_col_type as $an_key => $an_val){
+                echo "<option value='{$an_key}'>$an_val</option>";
+            }
+            echo '</select>';
+            }
+        ?>
+                            
+                            <p>Such as Taxnomy, Custom Field, ACF Custom Field etc.</p>
+                        </td>
+
+                </tr>
+
+            </tbody>
+        </table>
+        <div class="ultraaddons-button-wrapper">
+            <button class="button-primary button-primary primary button add_new_column_button"><?php esc_html_e( 'Add New Column', 'wpt_pro' );?></button>
+        </div>
+    </div>
+</div>
+
+<!--
 <div class="tax_cf_handle_wrapper">
-    <p class="tax_cf_message"><?php echo sprintf( esc_html__( 'To add %sTaxonomy%s or %sCustom_Field%s as Table Column for your Table, try from following bottom section before [Publish/Update] your post.', 'wptf_pro' ), '<strong>', '</strong>', '<strong>', '</strong>' );?></p>
+    <p class="tax_cf_message"><?php echo sprintf( esc_html__( 'To add %sTaxonomy%s or %sCustom_Field%s as Table Column for your Table, try from following bottom section before [Publish/Update] your post.', 'wpt_pro' ), '<strong>', '</strong>', '<strong>', '</strong>' );?></p>
     <div id="tax_cf_manager">
         <div class="tax_cf_manager_column tax_cf_manager_choose_column">
-            <label class="wptf_label"><?php esc_html_e( 'Choose Type', 'wptf_pro' );?></label>
+            <label class="wpt_label"><?php esc_html_e( 'Choose Type', 'wpt_pro' );?></label>
             <select class="taxt_cf_type">
-                <option value="cf_"><?php esc_html_e( 'Custom Field', 'wptf_pro' );?></option>
-                <option value="tax_"><?php esc_html_e( 'Custom Taxonomy', 'wptf_pro' );?></option>
+                <option value="cf_"><?php esc_html_e( 'Custom Field', 'wpt_pro' );?></option>
+                <option value="tax_"><?php esc_html_e( 'Custom Taxonomy', 'wpt_pro' );?></option>
             </select>
         </div>
         <div class="tax_cf_manager_column tax_cf_manager_keyword_column">
-            <label class="wptf_label"><?php esc_html_e( 'Keyword (only keyword of you Taxonomy or CustomField', 'wptf_pro' );?></label>
-            <input type="text" class="taxt_cf_input" placeholder="<?php esc_attr_e( 'eg: color', 'wptf_pro' );?>">
+            <label class="wpt_label"><?php esc_html_e( 'Keyword (only keyword of you Taxonomy or CustomField', 'wpt_pro' );?></label>
+            <input type="text" class="taxt_cf_input" placeholder="<?php esc_attr_e( 'eg: color', 'wpt_pro' );?>">
         </div>
         
         <div class="tax_cf_manager_column tax_cf_manager_title_column">
-            <label class="wptf_label"><?php esc_html_e( 'Table Column Title/Name', 'wptf_pro' );?></label>
-            <input type="text" class="taxt_cf_title" placeholder="<?php esc_attr_e( 'eg: Product Color', 'wptf_pro' );?>">
+            <label class="wpt_label"><?php esc_html_e( 'Table Column Title/Name', 'wpt_pro' );?></label>
+            <input type="text" class="taxt_cf_title" placeholder="<?php esc_attr_e( 'eg: Product Color', 'wpt_pro' );?>">
         </div>
     </div>
     <div>
-        <a id="tax_cf_adding_button" class="button button-primary tax_cf_add_button"><?php esc_html_e( 'Add as Column)', 'wptf_pro' );?></a>
+        <a id="tax_cf_adding_button" class="button button-primary tax_cf_add_button"><?php esc_html_e( 'Add as Column)', 'wpt_pro' );?></a>
     </div>
     <p class="tax_cf_suggesstion">
         <?php 
         echo sprintf(
-                esc_html__( 'For custom field, you can use %sAdvanced Custom Fields%s plugin AND for Taxonomy, you can use %sCustom Post Types and Custom Fields creator – WCK%s plugin.%sBesides there are lot of plugin available at %s, Just search on WordPress archives.', 'wptf_pro' ),
+                esc_html__( 'For custom field, you can use %sAdvanced Custom Fields%s plugin AND for Taxonomy, you can use %sCustom Post Types and Custom Fields creator – WCK%s plugin.%sBesides there are lot of plugin available at %s, Just search on WordPress archives.', 'wpt_pro' ),
                '<a href="https://wordpress.org/plugins/advanced-custom-fields/" target="_blank">',
                '</a>',
                '<a href="https://wordpress.org/plugins/wck-custom-fields-and-custom-post-types-creator/" target="_blank">',
@@ -109,7 +215,4 @@ $deactivated_forFree = array(
     <br style="clear: both;">
 </div>
 <br>
-<div class="wptf_column">
-    <label style="display: inline;width: inherit;" class="wptf_label wptf_column_hide_unhide_tab" for="wptf_column_hide_unhide"><?php esc_html_e( 'Hide Table Head', 'wptf_pro' );?></label>
-    <input style="width: 20px;height:20px;" name="column_settings[table_head]" type="checkbox" id="wptf_column_hide_unhide" <?php echo isset( $column_settings['table_head'] ) ? 'checked="checked"' : ''; ?>>
-</div>
+-->

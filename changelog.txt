@@ -1,5 +1,21 @@
 == Changelog ==
+5.6
+sku issue solved and flatsome theme issue fixed
 
+5.2
+Auto Responisve for Mobile, Tab, Desktop
+Faster speed
+Load More issue fix on new version
+taxonomy, Custom field issue fixed
+Minicart Load Alert Remove
+column remove from tab option added
+Drescription column removed and added in Product Title column
+Cart meta issue, Duplicate cart item issue fixed
+
+5.1
+Admin tab issue fix
+other plugin's conflict issue fixed
+javascript other cart plugin issue fixed
 
 5.0
 Translation issue fixed
@@ -197,5 +213,3 @@ Any size Thumbnail accepting
 
 https://codeastrology.net/woo-product-table-pro/doc/#changelog
 
-
-Working on admin/style_js_adding_admin.php file

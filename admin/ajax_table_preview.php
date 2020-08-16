@@ -15,12 +15,12 @@
  * @deprecated since 1.0.4 1.0.4_12_5.5.2018
  */
 
-function wptf_live_table_setting(){
-    if( isset( $_POST['action'] ) == 'wptf_table_preview' ){
+function wpt_live_table_setting(){
+    if( isset( $_POST['action'] ) == 'wpt_table_preview' ){
         $atts = $_POST['info'];
-        echo wptf_shortcode_generator( $atts );
+        echo wpt_shortcode_generator( $atts );
     }else{
-        echo '<p style="color: #d00;">' . esc_html( 'Critical Error', 'wptf_pro' ) . '</p>';
+        echo '<p style="color: #d00;">' . esc_html( 'Critical Error', 'wpt_pro' ) . '</p>';
     }
     die();
 }

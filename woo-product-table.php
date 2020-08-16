@@ -1,19 +1,19 @@
 <?php
 /**
- * Plugin Name: Woo Product Table
- * Plugin URI: https://wcproducttable.xyz/
+ * Plugin Name: WOO Product Table
+ * Plugin URI: https://wordpress.org/plugins/woo-product-table/
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
- * Author: CodeAstrology
- * Author URI: https://codecanyon.net/user/codeastrology
- * Tags: woocommerce product,woocommerce product table, product table, product list, product menu, Quick Order Table, Custom field table, Taxonomy table, table, wc product table, wc table, product table lite
+ * Author: Saiful Islam
+ * Author URI: https://wordpress.org/plugins/woo-product-table/
+ * Tags: wc product table, woocommerce product table, product table, wc table, quick order table, wholesale table, restaurants table
  * 
  * Version: 2.6.1
  * Requires at least:    4.0.0
- * Tested up to:         5.3.2
+ * Tested up to:         5.4.2
  * WC requires at least: 3.0.0
- * WC tested up to: 	 3.9.1
+ * WC tested up to: 	 4.3.0
  * 
- * Text Domain: wptf_pro
+ * Text Domain: wpt_pro
  * Domain Path: /languages/
  */
 
@@ -25,11 +25,42 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Defining constant
  */
-define( 'WPT_FREE_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
-define( 'WPT_FREE_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
-define( "WPT_FREE_BASE_URL", plugins_url() . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
-define( "WPT_FREE_DIR_BASE", dirname( __FILE__ ) . '/' );
-define( "WPT_FREE_BASE_DIR", str_replace( '\\', '/', WPT_FREE_DIR_BASE ) );
+if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
+    define( 'WPT_PLUGIN_BASE_FOLDER', plugin_basename( dirname( __FILE__ ) ) );
+}
+
+if( !defined( 'WPT_CAPABILITY' ) ){
+    $wpt_capability = apply_filters( 'wpt_menu_capability', 'manage_woocommerce' );
+    define( 'WPT_CAPABILITY', $wpt_capability );
+}
+
+if( !defined( 'WPT_PLUGIN' ) ){
+    define( 'WPT_PLUGIN', 'woo-product-table/woo-product-table.php' );
+}
+
+
+if( !defined( 'WPT_PLUGIN_BASE_FILE' ) ){
+    define( 'WPT_PLUGIN_BASE_FILE', plugin_basename( __FILE__ ) );
+}
+
+if( !defined( 'WPT_BASE_URL' ) ){
+    define( "WPT_BASE_URL", plugins_url() . '/'. plugin_basename( dirname( __FILE__ ) ) . '/' );
+}
+
+if( !defined( 'WPT_DIR_BASE' ) ){
+    define( "WPT_DIR_BASE", dirname( __FILE__ ) . '/' );
+}
+if( !defined( 'WPT_BASE_DIR' ) ){
+    define( "WPT_BASE_DIR", str_replace( '\\', '/', WPT_DIR_BASE ) );
+}
+
+if( !defined( 'WPT_PLUGIN_FOLDER_NAME' ) ){
+    define( "WPT_PLUGIN_FOLDER_NAME",plugin_basename( dirname( __FILE__ ) ) ); //aDDED TO NEW VERSION
+}
+
+if( !defined( 'WPT_PLUGIN_FILE_NAME' ) ){
+    define( "WPT_PLUGIN_FILE_NAME", __FILE__ ); //aDDED TO NEW VERSION
+}
 
 /**
  * Default Configuration for WOO Product Table Pro
@@ -46,46 +77,58 @@ $shortCodeText = 'Product_Table';
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 WPT_Product_Table::getInstance();
 
-/**
- * @since 1.7
- */
-WPT_Product_Table::$columns_array =  array(
-    'product_id'    => __( 'ID', 'wptf_pro' ),
-    'serial_number' => __( 'SL', 'wptf_pro' ),
-    'thumbnails'    => __( 'Thumbnails', 'wptf_pro' ),
-    'product_title' => __( 'Product Title', 'wptf_pro' ),
-    //'description'   =>  __( 'Description', 'wptf_pro' ),
-    'category'      => __( 'Category', 'wptf_pro' ),
-    'tags'          => __( 'Tags', 'wptf_pro' ),
-    'sku'           => __( 'SKU', 'wptf_pro' ),
-    'weight'        => __( 'Weight(kg)', 'wptf_pro' ),
-    'length'        => __( 'Length(cm)', 'wptf_pro' ),
-    'width'         => __( 'Width(cm)', 'wptf_pro' ),
-    'height'        => __( 'Height(cm)', 'wptf_pro' ),
-    'rating'        => __( 'Rating', 'wptf_pro' ),
-    'stock'         => __( 'Stock', 'wptf_pro' ),
-    'price'         => __( 'Price', 'wptf_pro' ),
-    'wishlist'      => __( 'Wish List', 'wptf_pro' ),
-    'quantity'      => __( 'Quantity', 'wptf_pro' ),
-    'total'         => __( 'Total Price', 'wptf_pro' ),
-    'Message'       => __( 'Short Message', 'wptf_pro' ),
-    'quick'         => __( 'Quick View', 'wptf_pro' ),
-    'date'          =>  __( 'Date', 'wptf_pro' ),
-    'modified_date' =>  __( 'Modified Date', 'wptf_pro' ),
-    'attribute' =>  __( 'Attributes', 'wptf_pro' ),
-    'variations' =>  __( 'Variations', 'wptf_pro' ),
-    'action'        => __( 'Action', 'wptf_pro' ),
-    'check'         => __( 'Check', 'wptf_pro' ),
-    'quoterequest'  => __( 'Quote Request', 'wptf_pro' ),
+$column_array = array(
+    
+    'thumbnails'    => __( 'Thumbnails', 'wpt_pro' ),
+    'product_title' => __( 'Products', 'wpt_pro' ),
+    'action'        => __( 'Action', 'wpt_pro' ),
+    'check'         => __( 'Check', 'wpt_pro' ),
+    'category'      => __( 'Category', 'wpt_pro' ),
+    'tags'          => __( 'Tags', 'wpt_pro' ),
+    'sku'           => __( 'SKU', 'wpt_pro' ),
+    'weight'        => __( 'Weight(kg)', 'wpt_pro' ),
+    'length'        => __( 'Length(cm)', 'wpt_pro' ),
+    'width'         => __( 'Width(cm)', 'wpt_pro' ),
+    'height'        => __( 'Height(cm)', 'wpt_pro' ),
+    'rating'        => __( 'Rating', 'wpt_pro' ),
+    'stock'         => __( 'Stock', 'wpt_pro' ),
+    'price'         => __( 'Price', 'wpt_pro' ),
+    'wishlist'      => __( 'Wish List', 'wpt_pro' ),
+    'quantity'      => __( 'Quantity', 'wpt_pro' ),
+    'total'         => __( 'Total Price', 'wpt_pro' ),
+    'Message'       => __( 'Short Message', 'wpt_pro' ),
+    'quick'         => __( 'Quick View', 'wpt_pro' ),
+    'date'          =>  __( 'Date', 'wpt_pro' ),
+    'modified_date' =>  __( 'Modified Date', 'wpt_pro' ),
+    'attribute'     =>  __( 'Attributes', 'wpt_pro' ),
+    'variations'    =>  __( 'Variations', 'wpt_pro' ),
+    'quoterequest'  => __( 'Quote Request', 'wpt_pro' ),
+    'description'   =>  __( 'Description', 'wpt_pro' ), //has been removed at V5.2 //Again start at 6.0.25
+    'blank'         => __( 'Blank', 'wpt_pro' ),
+    'product_id'    => __( 'ID', 'wpt_pro' ),
+    'serial_number' => __( 'SL', 'wpt_pro' ),
 );
-
+$column_array = apply_filters( 'wpto_default_column_arr', $column_array );
+WPT_Product_Table::$columns_array =  $column_array;
+$default_enabled_col_array = array(
+    'thumbnails'    => 'thumbnails',  
+    'product_title' => 'product_title',  
+    'action'        => 'action',  
+    'check'         => 'check',  
+);
+/**
+ * Filter for Default Enabled Column
+ * Available Args $default_enabled_col_array, $column_array
+ */
+$default_enabled_col_array = apply_filters( 'wpto_default_enable_column_arr', $default_enabled_col_array, $column_array );
+WPT_Product_Table::$default_enable_columns_array =  $default_enabled_col_array;
 /**
  * @since 1.7
  */
 WPT_Product_Table::$colums_disable_array = array(
     'product_id',
     'serial_number',
-    //'description',
+    'description',  //has been removed at V5.2
     'tags',
     'weight',
     'length',
@@ -100,23 +143,27 @@ WPT_Product_Table::$colums_disable_array = array(
     'attribute',
     'variations',
     'Message',
+    'shortcode',
+    'content',
+    'blank',
 );
 
 //Set Style Selection Options.
 WPT_Product_Table::$style_form_options = array(
-    'custom'       =>  __( 'Customized Design', 'wptf_pro' ),
-//    'default'       =>  __( 'Default Style', 'wptf_pro' ),
-//    'blacky'        =>  __( 'Beautifull Blacky', 'wptf_pro' ),
-//    'smart'         =>  __( 'Smart Thin', 'wptf_pro' ),
-//    'none'          =>  __( 'Select None', 'wptf_pro' ),
-//    'green'         =>  __( 'Green Style', 'wptf_pro' ),
-//    'blue'          =>  __( 'Blue Style', 'wptf_pro' ),
+    'custom'       =>  __( 'Customized Design', 'wpt_pro' ),
+    'default'       =>  __( 'Default Style', 'wpt_pro' ),
+    'blacky'        =>  __( 'Beautifull Blacky', 'wpt_pro' ),
+    'smart'         =>  __( 'Smart Thin', 'wpt_pro' ),
+    'none'          =>  __( 'Select None', 'wpt_pro' ),
+    'green'         =>  __( 'Green Style', 'wpt_pro' ),
+    'blue'          =>  __( 'Blue Style', 'wpt_pro' ),
 );
 /**
  * Set ShortCode text as Static Properties
  * 
  * @since 1.0.0 -5
  */
+$shortCodeText = apply_filters( 'wpto_shortcode_text', $shortCodeText );
 WPT_Product_Table::$shortCode = $shortCodeText;
 
 /**
@@ -124,65 +171,69 @@ WPT_Product_Table::$shortCode = $shortCodeText;
  * 
  * @since 1.9
  */
-WPT_Product_Table::$default = array(
+$default = array(
     'custom_message_on_single_page'=>  true, //Set true to get form in Single Product page for Custom Message
     'footer_cart'           =>  'always_show', //hide_for_zerro
-    'footer_cart_size'           =>  '74',
-    'footer_bg_color'           =>  '#0a7f9c',
-    'footer_possition'           =>  'footer_possition',
+    'footer_cart_size'      =>  '74',
+    'footer_bg_color'       =>  '#0a7f9c',
+    'footer_possition'      =>  'footer_possition',
+    'item_count'            =>  'all',//products,all,''
     'sort_mini_filter'      =>  'ASC',
     'sort_searchbox_filter' =>  'ASC',
     'custom_add_to_cart'    =>  'add_cart_left_icon',
     'thumbs_image_size'     =>  60,
     'thumbs_lightbox'       => '1',
     'popup_notice'          => '1',
-    'disable_product_link'  =>  '0',
+    //'disable_product_link'  =>  '0',
     'disable_cat_tag_link'  =>  '0',
     'product_link_target'   =>  '_blank',
-    'product_not_founded'   =>  __( 'Products Not founded!', 'wptf_pro' ),
-    'load_more_text'        =>  __( 'Load more', 'wptf_pro' ),
-    'quick_view_btn_text'   =>  __( 'Quick View', 'wptf_pro' ), 
-    'loading_more_text'     =>  __( 'Loading..', 'wptf_pro' ),
-    'search_button_text'    =>  __( 'Search', 'wptf_pro' ),
-    'search_keyword_text'   =>  __( 'Search Keyword', 'wptf_pro' ),
-    'disable_loading_more'  =>  'normal',//Load More //load_more_hidden
+    'product_not_founded'   =>  __( 'Products Not founded!', 'wpt_pro' ),
+    'load_more_text'        =>  __( 'Load more', 'wpt_pro' ),
+    'quick_view_btn_text'   =>  __( 'Quick View', 'wpt_pro' ), 
+    'loading_more_text'     =>  __( 'Loading..', 'wpt_pro' ),
+    'search_button_text'    =>  __( 'Search', 'wpt_pro' ),
+    'search_keyword_text'   =>  __( 'Search Keyword', 'wpt_pro' ),
+    'disable_loading_more'  =>  'load_more_hidden',//'normal',//Load More
     'instant_search_filter' =>  '0',
-    'filter_text'           =>  __( 'Filter:', 'wptf_pro' ),
-    'filter_reset_button'   =>  __( 'Reset', 'wptf_pro' ),
-    'instant_search_text'   =>  __( 'Instant Search..', 'wptf_pro' ),
-    'yith_browse_list'      =>  __( 'Browse the list', 'wptf_pro' ),
-    'yith_add_to_quote_text'=>  __( 'Add to Quote', 'wptf_pro' ),
-    'yith_add_to_quote_adding'=>  __( 'Adding..', 'wptf_pro' ),
-    'yith_add_to_quote_added' =>  __( 'Quoted', 'wptf_pro' ),
-    'item'                  =>  __( 'Item', 'wptf_pro' ), //It will use at custom.js file for Chinging
-    'items'                 =>  __( 'Items', 'wptf_pro' ), //It will use at custom.js file for Chinging
-    'add2cart_all_added_text'=>  __( 'Added', 'wptf_pro' ), //It will use at custom.js file for Chinging
-    'right_combination_message' => __( 'Not available', 'wptf_pro' ),
-    'right_combination_message_alt' => __( 'Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.', 'wptf_pro' ),
-    'no_more_query_message' => __( 'There is no more products based on current Query.', 'wptf_pro' ),
-    'select_all_items_message' => __( 'Please select all items.', 'wptf_pro' ),
-    'out_of_stock_message'  => __( 'Out of Stock', 'wptf_pro' ),
-    'adding_in_progress'    =>  __( 'Adding in Progress', 'wptf_pro' ),
-    'no_right_combination'  =>  __( 'No Right Combination', 'wptf_pro' ),
-    'sorry_out_of_stock'    =>  __( 'Sorry! Out of Stock!', 'wptf_pro' ),
-    'type_your_message'     =>  __( 'Type your Message.', 'wptf_pro' ),
-    'sorry_plz_right_combination' =>    __( 'Sorry, Please choose right combination.', 'wptf_pro' ),
+    'filter_text'           =>  __( 'Filter:', 'wpt_pro' ),
+    'filter_reset_button'   =>  __( 'Reset', 'wpt_pro' ),
+    'instant_search_text'   =>  __( 'Instant Search..', 'wpt_pro' ),
+    'yith_browse_list'      =>  __( 'Browse the list', 'wpt_pro' ),
+    'yith_add_to_quote_text'=>  __( 'Add to Quote', 'wpt_pro' ),
+    'yith_add_to_quote_adding'=>  __( 'Adding..', 'wpt_pro' ),
+    'yith_add_to_quote_added' =>  __( 'Quoted', 'wpt_pro' ),
+    'item'                  =>  __( 'Item', 'wpt_pro' ), //It will use at custom.js file for Chinging
+    'items'                 =>  __( 'Items', 'wpt_pro' ), //It will use at custom.js file for Chinging
+    'add2cart_all_added_text'=>  __( 'Added', 'wpt_pro' ), //It will use at custom.js file for Chinging
+    'right_combination_message' => __( 'Not available', 'wpt_pro' ),
+    'right_combination_message_alt' => __( 'Product variations is not set Properly. May be: price is not inputted. may be: Out of Stock.', 'wpt_pro' ),
+    'no_more_query_message' => __( 'There is no more products based on current Query.', 'wpt_pro' ),
+    'select_all_items_message' => __( 'Please select all items.', 'wpt_pro' ),
+    'out_of_stock_message'  => __( 'Out of Stock', 'wpt_pro' ),
+    'adding_in_progress'    =>  __( 'Adding in Progress', 'wpt_pro' ),
+    'no_right_combination'  =>  __( 'No Right Combination', 'wpt_pro' ),
+    'sorry_out_of_stock'    =>  __( 'Sorry! Out of Stock!', 'wpt_pro' ),
+    'type_your_message'     =>  __( 'Type your Message.', 'wpt_pro' ),
+    'sorry_plz_right_combination' =>    __( 'Sorry, Please choose right combination.', 'wpt_pro' ),
     
     'all_selected_direct_checkout' => 'no',
     'product_direct_checkout' => 'no',
     
     //Added Search Box Features @Since 3.3
-    'search_box_title' => sprintf( __( 'Search Box (%sAll Fields Optional%s)', 'wptf_pro' ),'<small>', '</small>'),
-    'search_box_searchkeyword' => __( 'Search Keyword', 'wptf_pro' ),
-    'search_box_orderby'    => __( 'Order By', 'wptf_pro' ),
-    'search_box_order'      => __( 'Order', 'wptf_pro' ),
+    'search_box_title' => sprintf( __( 'Search Box (%sAll Fields Optional%s)', 'wpt_pro' ),'<small>', '</small>'),
+    'search_box_searchkeyword' => __( 'Search Keyword', 'wpt_pro' ),
+    'search_box_orderby'    => __( 'Order By', 'wpt_pro' ),
+    'search_box_order'      => __( 'Order', 'wpt_pro' ),
     //For Default Table's Content
-    'table_in_stock'        =>  __( 'In Stock', 'wptf_pro' ),//'In Stock',
-    'table_out_of_stock'    =>  __( 'Out of Stock', 'wptf_pro' ),//'Out of Stock',
-    'table_on_back_order'   =>  __( 'On Back Order', 'wptf_pro' ),//'On Back Order',
- 
+    /**
+    'table_in_stock'        =>  __( 'In Stock', 'wpt_pro' ),//'In Stock',
+    'table_out_of_stock'    =>  __( 'Out of Stock', 'wpt_pro' ),//'Out of Stock',
+    'table_on_back_order'   =>  __( 'On Back Order', 'wpt_pro' ),//'On Back Order',
     
+     */
 );
+$default = apply_filters( 'wpto_default_configure', $default );
+WPT_Product_Table::$default = $default;
 
 /**
  * Main Manager Class for WOO Product Table Plugin.
@@ -192,6 +243,24 @@ WPT_Product_Table::$default = array(
  */
 class WPT_Product_Table{
     
+    /**
+     * Static Property
+     * Used for Maintenance of Admin Notice for Require Plugin
+     * With Our Plogin Woo Product Table Pro and Woo Product Table
+     *
+     * @var Array
+     */
+    public static $own = array(
+        'plugin'  => 'woo-product-table/woo-product-table.php',
+        'plugin_slug'  => 'woo-product-table',
+        'type'  => 'error',
+        'message' => 'Install To working',
+        'btn_text' => 'Install Now',
+        'name' => 'Woo Product Table',
+        'perpose' => 'install', //install,upgrade,activation
+    );
+
+
     /**
      * To set Default Value for Woo Product Table, So that, we can set Default Value in Plugin Start and 
      * can get Any were
@@ -218,7 +287,7 @@ class WPT_Product_Table{
     private static $constant = array();
     
     /**
-     * Property for Shortcode Stroring
+     * Property for Shortcode Storing
      *
      * @var String 
      */
@@ -232,6 +301,14 @@ class WPT_Product_Table{
      * @var string Minimum PHP version required to run the plugin.
      */
     const MINIMUM_PHP_VERSION = '5.6';
+    
+    /**
+     * To check Minimum Plugin Version for Free version
+     * or Main Plugin/Module Version
+     * for our Pro Version
+     */
+    const MINIMUM_WPT_VERSION = '2.6.1';
+    
     
     /**
      * Only for Admin Section, Collumn Array
@@ -249,6 +326,15 @@ class WPT_Product_Table{
      * @var Array
      */
     public static $colums_disable_array = array();
+    
+    /**
+     * Only for Admin when create a new Post for Product Table
+     * 
+     * 
+     * @since 7.0.0
+     * @var Array
+     */
+    public static $default_enable_columns_array = array();
 
     /**
      * Set Array for Style Form Section Options
@@ -276,27 +362,70 @@ class WPT_Product_Table{
     * @return self
     */
    public static function getInstance() {
-           if ( ! ( self::$_instance instanceof self ) ) {
-                   self::$_instance = new self();
-           }
-
-           return self::$_instance;
+        if ( ! ( self::$_instance instanceof self ) ) {
+            self::$_instance = new self();
+        }
+        return self::$_instance;
    }
    
    
    public function __construct() {
-        //Condition and check php verion and WooCommerce activation
-        if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
+       /**
+        * Getting All Install plugin Details Here
+        * To check required plugin Availability, Version etc.
+        * @since 6.1.0.15
+        */
+       $installed_plugins = get_plugins();
+
+       //Condition and check php verion and WooCommerce activation
+       if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
             add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
             return;
         }
+        
+        //Qty Plus/Minus Button Plugin Compulsory for Our Product Table Plugin
+        $plugin = 'wc-quantity-plus-minus-button/init.php';
+        $link_text = '<strong><a href="' . esc_url( 'https://wordpress.org/plugins/wc-quantity-plus-minus-button/' ) . '" target="_blank">' . esc_html__( 'Quantity Plus/Minus Button for WooCommerce', 'wpt_pro' ) . '</a></strong>';
+        //Check Installation of Quantity Plus Minus Button Plugin
+        if( !isset( $installed_plugins[$plugin] ) ) {
+            self::$own['plugin']        = $plugin;
+            self::$own['plugin_slug']   = 'wc-quantity-plus-minus-button';
+            self::$own['type']          = 'warning';
+            self::$own['btn_text']      = 'Install Now';
+            $message = sprintf(
+                   esc_html__( '"%1$s" requires "%2$s" to be Installed and Activated.', 'wpt_pro' ),
+                   '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
+                    $link_text                   
+        );
+        self::$own['message']           = $message;//'You to activate your Plugin';
+        add_action( 'admin_notices', [ $this, 'admin_notice' ] );
+        }
+       
+            
+        //Check Activation Of that Plugin
+        if( isset( $installed_plugins[$plugin] ) && !is_plugin_active( $plugin ) ) {
+            self::$own['type']      = 'warning';
+            self::$own['perpose']   = 'activation';
+            self::$own['plugin']    = 'wc-quantity-plus-minus-button/init.php';
+            self::$own['btn_text']  = 'Activate Now';
+            $message = sprintf(
+                   /* translators: 1: Plugin name 2: WooPrdouct Table */
+                   esc_html__( '"%1$s" recomends "%2$s" to be activated.', 'wpt_pro' ),
+                   '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
+                    $link_text 
+                );
+            self::$own['message']   = $message;//'You to activate your Plugin';
+            add_action( 'admin_notices', [ $this, 'admin_notice' ] );
+        }
+        
+        
         
         // Check for required PHP version
         if ( version_compare( PHP_VERSION, self::MINIMUM_PHP_VERSION, '<' ) ) {
                 add_action( 'admin_notices', [ $this, 'admin_notice_minimum_php_version' ] );
                 return;
         }
-        
+
        $dir = dirname( __FILE__ ); //dirname( __FILE__ )
        
        /**
@@ -305,10 +434,10 @@ class WPT_Product_Table{
         * @since 1.0.0
         */
        $path_args = array(
-           'PLUGIN_BASE_FOLDER' =>  plugin_basename( $dir ),
-           'PLUGIN_BASE_FILE' =>  plugin_basename( __FILE__ ),
-           'BASE_URL' =>  plugins_url() . '/'. plugin_basename( $dir ) . '/', //using plugins_url() instead of WP_PLUGIN_URL
-           'BASE_DIR' =>  str_replace( '\\', '/', $dir . '/' ),
+           'PLUGIN_BASE_FOLDER'     =>  plugin_basename( $dir ),
+           'PLUGIN_BASE_FILE'       =>  plugin_basename( __FILE__ ),
+           'BASE_URL'               =>  plugins_url() . '/'. plugin_basename( $dir ) . '/', //using plugins_url() instead of WP_PLUGIN_URL
+           'BASE_DIR'               =>  str_replace( '\\', '/', $dir . '/' ),
        );
        /**
         * Set Path Full with Constant as Array
@@ -323,33 +452,81 @@ class WPT_Product_Table{
         * @since 1.0.0
         */
        $this->setConstant($path_args);
-        if( !class_exists( 'WOO_Product_Table' ) ):
-        //Load File
-            if( is_admin() ){
-                 require_once $this->path('BASE_DIR','admin/wptf_product_table_post.php');
-                 require_once $this->path('BASE_DIR','admin/post_metabox.php');
-                 require_once $this->path('BASE_DIR','admin/duplicate.php');
-                 //Notice Handle
-                 require_once $this->path('BASE_DIR','Notice/handle.php');
-
-                 require_once $this->path('BASE_DIR','admin/menu_plugin_setting_link.php');
-                 require_once $this->path('BASE_DIR','admin/style_js_adding_admin.php');
-                 require_once $this->path('BASE_DIR','admin/fac_support_page.php');
-                 require_once $this->path('BASE_DIR','admin/configuration_page.php');
-            }
-
-        require_once $this->path('BASE_DIR','includes/style_js_adding.php');
-        require_once $this->path('BASE_DIR','includes/functions.php');
-        require_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); 
-        require_once $this->path('BASE_DIR','includes/shortcode.php');
-
-        endif;
+       //Load File
+       if( is_admin() ){
+            include_once $this->path('BASE_DIR','admin/wpt_product_table_post.php');
+            include_once $this->path('BASE_DIR','admin/post_metabox.php');
+            include_once $this->path('BASE_DIR','admin/duplicate.php');
+            include_once $this->path('BASE_DIR','admin/functions.php'); //Added at V7.0.0 @date 
+            
+            include_once $this->path('BASE_DIR','admin/menu_plugin_setting_link.php');
+            include_once $this->path('BASE_DIR','admin/admin-enqueue.php');
+            include_once $this->path('BASE_DIR','admin/fac_support_page.php');
+            include_once $this->path('BASE_DIR','admin/configuration_page.php');
+            //Admin Section Action Hook, which we can Control from Addon
+            include_once $this->path('BASE_DIR','admin/action-hook.php');
+       }
+       
+       
+    if( !class_exists( 'Mobile_Detect' ) ){
+        include_once $this->path('BASE_DIR','modules/Mobile_Detect.php'); //MObile or Table Defice Detector
+    }
+    include_once $this->path('BASE_DIR','includes/enqueue.php');
+    include_once $this->path('BASE_DIR','includes/functions.php');
+    include_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); 
+    include_once $this->path('BASE_DIR','includes/shortcode.php');
+       
    }
    
-   /**
+   
+    /**
      * Admin notice
      *
      * Warning when the site doesn't have Elementor installed or activated.
+     *
+     * @since 1.0.0
+     *
+     * @access public
+     */
+    public function admin_notice() {
+        if ( ! current_user_can( 'activate_plugins' ) ) {
+                return;
+        }
+
+        $plugin         = isset( self::$own['plugin'] ) ? self::$own['plugin'] : '';
+        $type           = isset( self::$own['type'] ) ? self::$own['type'] : false;
+        $plugin_slug    = isset( self::$own['plugin_slug'] ) ? self::$own['plugin_slug'] : '';
+        $message        = isset( self::$own['message'] ) ? self::$own['message'] : '';
+        $btn_text       = isset( self::$own['btn_text'] ) ? self::$own['btn_text'] : '';
+        $name           = isset( self::$own['name'] ) ? self::$own['name'] : false; //Mainly providing OUr pLugin Name
+        $perpose        = isset( self::$own['perpose'] ) ? self::$own['perpose'] : 'install';
+        if( $perpose == 'activation' ){
+            $url = $activation_url = wp_nonce_url( 'plugins.php?action=activate&amp;plugin=' . $plugin . '&amp;plugin_status=all&amp;paged=1&amp;s', 'activate-plugin_' . $plugin );
+        }elseif( $perpose == 'upgrade' ){
+            $url = wp_nonce_url( self_admin_url( 'update.php?action=upgrade-plugin&plugin=' ) . $plugin, 'upgrade-plugin_' . $plugin );
+        }elseif( $perpose == 'install' ){
+            //IF PERPOSE install or Upgrade Actually || $perpose == install only supported Here
+            $url = wp_nonce_url( self_admin_url( 'update.php?action=' . $perpose . '-plugin&plugin=' . $plugin_slug ), $perpose . '-plugin_' . $plugin_slug ); //$install_url = 
+        }else{
+            $url = false;
+        }
+        
+        
+        if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
+
+        $message = '<p>' . $message . '</p>';
+        if( $url ){
+            $style = isset( $type ) && $type == 'error' ? 'style="background: #ff584c;border-color: #E91E63;"' : 'style="background: #ffb900;border-color: #c37400;"';
+            $message .= '<p>' . sprintf( '<a href="%s" class="button-primary" %s>%s</a>', $url,$style, $btn_text ) . '</p>';
+        }
+        printf( '<div class="notice notice-' . $type . ' is-dismissible"><p>%1$s</p></div>', $message );
+
+    }
+    
+    /**
+     * Admin notice
+     *
+     * Warning when the site doesn't have WooCommerce installed or activated.
      *
      * @since 1.0.0
      *
@@ -360,7 +537,6 @@ class WPT_Product_Table{
            if ( isset( $_GET['activate'] ) ) unset( $_GET['activate'] );
 
            $message = sprintf(
-                   /* translators: 1: Plugin name 2: Elementor */
                    esc_html__( '"%1$s" requires "%2$s" to be installed and activated.', 'wpt_pro' ),
                    '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
                    '<strong><a href="' . esc_url( 'https://wordpress.org/plugins/woocommerce/' ) . '" target="_blank">' . esc_html__( 'WooCommerce', 'wpt_pro' ) . '</a></strong>'
@@ -396,6 +572,16 @@ class WPT_Product_Table{
            printf( '<div class="notice notice-error is-dismissible"><p>%1$s</p></div>', $message );
 
     }
+    
+   /**
+    * Getting Device Object Info by Using Mobile_Detect Class
+    * 
+    * @param type $userAgent
+    * @return \Mobile_Detect Object
+    */
+   public static function detectDevice( $userAgent = null ) {
+       return new Mobile_Detect( null, $userAgent );
+   }
    
    /**
     * Set Path
@@ -443,7 +629,8 @@ class WPT_Product_Table{
    public static function install() {
        ob_start();
        //check current value
-       $current_value = get_option('wptf_configure_options');
+       $current_value = get_option('wpt_configure_options');
+       $current_value = $current_value ? $current_value : get_option('wptf_configure_options');
        $default_value = self::$default;
        $default_value['plugin_name'] = self::getName();
        $default_value['plugin_version'] =  self::getVersion();
@@ -457,59 +644,66 @@ class WPT_Product_Table{
                   $changed_value[$key] = $value;
               }
            }
-           update_option( 'wptf_configure_options', $changed_value );
+           update_option( 'wpt_configure_options', $changed_value );
        }else{
-           update_option( 'wptf_configure_options', $default_value );
+           update_option( 'wpt_configure_options', $default_value );
        }
        
    }
    
-   /**
-    * Plugin Uninsall Activation Hook 
-    * Static Method
-    * 
-    * @since 1.0.0
-    */
+    /**
+     * Plugin Uninsall Activation Hook 
+     * Static Method
+     * 
+     * @since 1.0.0
+     */
    public function uninstall() {
        //Nothing for now
    }
    
-   /**
-    * Getting full Plugin data. We have used __FILE__ for the main plugin file.
-    * 
-    * @since V 1.5
-    * @return Array Returnning Array of full Plugin's data for This Woo Product Table plugin
-    */
-   public static function getPluginData(){
+    /**
+     * Getting full Plugin data. We have used __FILE__ for the main plugin file.
+     * 
+     * @since V 1.5
+     * @return Array Returnning Array of full Plugin's data for This Woo Product Table plugin
+     */
+    public static function getPluginData(){
        return get_plugin_data( __FILE__ );
-   }
+    }
    
-   /**
-    * Getting Version by this Function/Method
-    * 
-    * @return type static String
-    */
-   public static function getVersion() {
-       $data = self::getPluginData();
-       return $data['Version'];
-   }
+    /**
+     * Getting Version by this Function/Method
+     * 
+     * @return type static String
+     */
+    public static function getVersion() {
+        $data = self::getPluginData();
+        return $data['Version'];
+    }
    
-   /**
-    * Getting Version by this Function/Method
-    * 
-    * @return type static String
-    */
-   public static function getName() {
-       $data = self::getPluginData();
-       return $data['Name'];
-   }
-   public static function getDefault( $indexKey = false ){
-       $default = self::$default;
-       if( $indexKey && isset( $default[$indexKey] ) ){
-           return $default[$indexKey];
-       }
-       return $default;
-   }
+    /**
+     * Getting Version by this Function/Method
+     * 
+     * @return type static String
+     */
+    public static function getName() {
+        $data = self::getPluginData();
+        return $data['Name'];
+    }
+
+    /**
+     * Getting Plugin Default Data
+     * 
+     * @param type $indexKey
+     * @return variable
+     */
+    public static function getDefault( $indexKey = false ){
+        $default = self::$default;
+        if( $indexKey && isset( $default[$indexKey] ) ){
+            return $default[$indexKey];
+        }
+        return $default;
+    }
 
 }
 
