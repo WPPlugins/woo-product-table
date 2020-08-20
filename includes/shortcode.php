@@ -840,6 +840,10 @@ function wpt_table_row_generator( $table_row_generator_array ){
      */
     $column_settings = apply_filters( 'wpto_column_settings', $column_settings, $table_ID, $table_column_keywords ); //Added at 6.0.25 
     
+    /**
+     * Adding Filter for Args inside Row Generator
+     */
+    $args = apply_filters( 'wpto_table_query_args_in_row', $args, $table_ID, false, $column_settings, false, false );
     
     $product_loop = new WP_Query($args);
     $product_loop = apply_filters( 'wpto_product_loop', $product_loop, $table_ID, $args );
@@ -1027,11 +1031,15 @@ function wpt_table_row_generator( $table_row_generator_array ){
                         $file = $items_permanent_dir . 'default.php';
                         $file = apply_filters( 'wpto_defult_file_loc', $file, $keyword, $product, $settings);
                     }
+                    
+                    $style_str = isset( $column_settings[$keyword]['style_str'] ) && !empty( $column_settings[$keyword]['style_str'] ) ? $column_settings[$keyword]['style_str'] : '';
                     ?>
                     <td class="td_or_cell wpt_<?php echo esc_attr( $keyword ); ?>"  
                         data-keyword="<?php echo esc_attr( $keyword ); ?>" 
                         data-temp_number="<?php echo esc_attr( $temp_number ); ?>" 
-                        data-sku="<?php echo esc_attr( $product->get_sku() ); ?>">    
+                        data-sku="<?php echo esc_attr( $product->get_sku() ); ?>"
+                        style="<?php echo esc_attr( $style_str ); ?>"
+                        >    
                         <?php
                         //*****************************FILE INCLUDING HERE
                         $tag = isset( $column_settings[$keyword]['tag'] ) && !empty( $column_settings[$keyword]['tag'] ) ? $column_settings[$keyword]['tag'] : 'div';
@@ -1042,6 +1050,7 @@ function wpt_table_row_generator( $table_row_generator_array ){
                         . "data-sku='" . esc_attr( $product->get_sku() ) . "' "
                         . ">" : '';
                         
+                        do_action( 'wpto_column_top', $keyword, $table_ID, $settings, $column_settings, $product );
                         
                         //Including File for TD
                         include $file;
@@ -1049,6 +1058,8 @@ function wpt_table_row_generator( $table_row_generator_array ){
                         if( isset( $column_settings[$keyword]['items'] ) ){
                             include __DIR__ . '/extra_items_manager.php';
                         }
+                        
+                        do_action( 'wpto_column_bottom', $keyword, $table_ID, $settings, $column_settings, $product );
                          ?>
                     </td>    
                     <?php
