@@ -150,6 +150,9 @@ You can easily show specific category products. While creating new table click o
 
 == Changelog ==
 
+= 2.7.2 =
+* Fixed: Guest Purchase Issue Fixed
+
 = 2.7.1 =
 * Fixed: Plugin Permission Issue Fixed
 
