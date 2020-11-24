@@ -466,7 +466,7 @@
 
             //Changed at2.9
             var quantity = $(this).attr('data-quantity');
-            var custom_message = $('#table_id_' + temp_number + ' table#wpt_table .wpt_row_product_id_' + product_id + ' .wpt_Message input.message').val();
+            var custom_message = $('#table_id_' + temp_number + ' table#wpt_table .wpt_row_product_id_' + product_id + ' .wpt_message input.message').val();
             var variation_id = $(this).attr('data-variation_id');
             var variation = $(this).attr('data-variation');
             if(variation){
@@ -967,7 +967,7 @@
                 }
                 
                 var currentAddToCartSelector = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wpt_action a.wpt_woo_add_cart_button');
-                var currentCustomMessage = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wpt_Message input.message').val();
+                var currentCustomMessage = $('#table_id_' + temp_number + ' #product_id_' + product_id + ' .wpt_message input.message').val();
                 var currentVariaionId = currentAddToCartSelector.attr('data-variation_id');//currentAddToCartSelector.data('variation_id');
                 //var currentVariaion = currentAddToCartSelector.data('variation');
                 var currentVariaion;
@@ -1459,8 +1459,8 @@
                 var targetTotalSelector = $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .wpt_total_item.total_general');
                  
             
-                var targetWeightSelector = $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .wpt_weight');
-                var targetWeightAttr = $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .wpt_weight').attr('data-weight');
+                var targetWeightSelector = $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .weight-box');
+                var targetWeightAttr = $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .weight-box').attr('data-weight');
                 var totalWeight =  parseFloat(targetWeightAttr) * parseFloat(Qty_Val);
                 totalWeight = totalWeight.toFixed(2);
                 if(totalWeight === 'NaN'){
@@ -1584,6 +1584,21 @@
         }
         
         /**
+         * Quote Button Revert on Change Variation
+         */
+        $(window).on('wpt_changed_variations',function(e,Attrs){
+            if( Attrs.status ){
+                var product_id = Attrs.product_id;
+                var quoteElm = $('tr.product_id_'+product_id + ' td.wpt_quoterequest a.wpt_yith_add_to_quote_request');
+                var response_msg = quoteElm.data('msg');
+                quoteElm.html(response_msg.text);
+                
+                quoteElm.closest('div.quoterequest').find('.yith_ywraq_add_item_response_message').remove();
+                quoteElm.closest('div.quoterequest').find('.yith_browse_link').remove();
+
+            }
+        });
+        /**
          * For Add to Quote Plugin
          * YITH add to Quote Request plugin
          * @since 2.6 
@@ -1599,7 +1614,9 @@
             }
             var msg = $(this).data('msg');
             var response_msg = $(this).attr('data-response_msg');
-            if(response_msg !== ''){
+            var type = $(this).closest('tr.wpt_row').data('type')
+            
+            if(type !== 'variable' && response_msg !== ''){
                 alert(response_msg);
                 $('.' + selector).html(msg.added);
                 return false;
@@ -1647,7 +1664,7 @@
                     //$('.' + selector + '+.yith_ywraq_add_item_browse_message').remove();
                     //$('.' + selector + '+.yith_ywraq_add_item_response_message').remove();
                     html = '<div class="yith_ywraq_add_item_response_message">' + response.message + '</div>';
-                    html += '<a href="'+response.rqa_url+'" target="_blank">' + yith_browse_list + '</a>';
+                    html += '<a class="yith_browse_link" href="'+response.rqa_url+'" target="_blank">' + yith_browse_list + '</a>';
                     
                     $('.' + selector).parent().append( html ).show(); //response.label_browse
                 }else{
@@ -1726,7 +1743,7 @@
             var thisColObject = $(this);
             var status = false;
             //for check box collumn //wpt_thumbnails //wpt_product_id
-            if(target_class !== '.wpt_product_id' && target_class !== '.wpt_thumbnails' && target_class !== '.wpt_quick' && target_class !== '.wpt_Message' && target_class !== '.wpt_serial_number' && target_class !== '.wpt_quoterequest' && target_class !== '.wpt_check' && target_class !== '.wpt_quantity' && target_class !== '.wpt_action'){
+            if(target_class !== '.wpt_product_id' && target_class !== '.wpt_thumbnails' && target_class !== '.wpt_quick' && target_class !== '.wpt_message' && target_class !== '.wpt_serial_number' && target_class !== '.wpt_quoterequest' && target_class !== '.wpt_check' && target_class !== '.wpt_quantity' && target_class !== '.wpt_action'){
             
                 $(target_table_wrapper_id + ' .' +class_for_sorted).removeClass(class_for_sorted);
                 

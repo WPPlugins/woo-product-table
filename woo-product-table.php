@@ -7,7 +7,7 @@
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 2.7.5
+ * Version: 2.7.6
  * Requires at least:    4.0.0
  * Tested up to:         5.5.1
  * WC requires at least: 3.0.0
@@ -98,7 +98,7 @@ $column_array = array(
     'wishlist'      => __( 'Wish List', 'wpt_pro' ),
     'quantity'      => __( 'Quantity', 'wpt_pro' ),
     'total'         => __( 'Total Price', 'wpt_pro' ),
-    'Message'       => __( 'Short Message', 'wpt_pro' ),
+    'message'       => __( 'Short Message', 'wpt_pro' ),
     'quick'         => __( 'Quick View', 'wpt_pro' ),
     'date'          =>  __( 'Date', 'wpt_pro' ),
     'modified_date' =>  __( 'Modified Date', 'wpt_pro' ),
@@ -463,10 +463,6 @@ class WPT_Product_Table{
        $this->setConstant($path_args);
        //Load File
        if( is_admin() ){
-           //Coll elementor Module, If installed Elementor
-           if ( did_action( 'elementor/loaded' ) ) {
-                include_once $this->path('BASE_DIR','modules/elementor.php'); //MObile or Table Defice Detector
-            }
             include_once $this->path('BASE_DIR','admin/wpt_product_table_post.php');
             include_once $this->path('BASE_DIR','admin/post_metabox.php');
             include_once $this->path('BASE_DIR','admin/duplicate.php');
@@ -479,8 +475,17 @@ class WPT_Product_Table{
             //Admin Section Action Hook, which we can Control from Addon
             include_once $this->path('BASE_DIR','admin/action-hook.php');
        }
-       
-       
+    //Coll elementor Module, If installed Elementor
+    if ( did_action( 'elementor/loaded' ) ) {
+        include_once $this->path('BASE_DIR','modules/elementor.php'); //MObile or Table Defice Detector //gutenberg
+    }   
+    /**
+     * Supporting Gutenberg 
+     * 
+     * @since 2.7.6
+     */
+    //include_once $this->path('BASE_DIR','modules/gutenberg.php'); //gutenberg
+    
     if( !class_exists( 'Mobile_Detect' ) ){
         include_once $this->path('BASE_DIR','modules/Mobile_Detect.php'); //MObile or Table Defice Detector
     }
