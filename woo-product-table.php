@@ -7,11 +7,11 @@
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 2.7.6
+ * Version: 2.7.7
  * Requires at least:    4.0.0
- * Tested up to:         5.5.1
+ * Tested up to:         5.5.3
  * WC requires at least: 3.0.0
- * WC tested up to: 	 4.5.2
+ * WC tested up to: 	 4.7.0
  * 
  * Text Domain: wpt_pro
  * Domain Path: /languages/
