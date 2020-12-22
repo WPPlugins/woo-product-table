@@ -16,8 +16,52 @@ if( !function_exists( 'wpt_shortcode_metabox' ) ){
     function wpt_shortcode_metabox(){
         add_meta_box( 'wpt_shortcode_metabox_id', 'Shortcode', 'wpt_shortcode_metabox_render', 'wpt_product_table', 'normal' );
         add_meta_box( 'wpt_shortcode_configuration_metabox_id', 'Table Configuration', 'wpt_shortcode_configuration_metabox_render', 'wpt_product_table', 'normal' ); //Added at 4.1.4
+        //add_meta_box( 'wpt_column_panel_metabox_id', __( 'Available Columns', 'wpt' ), 'wpt_column_panel_metabox_render', 'wpt_product_table', 'side', 'low' ); //Added at 4.1.4
 
     }
+}
+
+if( !function_exists( 'wpt_column_panel_metabox_render' ) ){
+    /**
+     * This function showing column panel 
+     * 
+     * @since 2.7.8.1
+     */
+    function wpt_column_panel_metabox_render(){
+        global $post;
+        $default_enable_array = WPT_Product_Table::$default_enable_columns_array;
+        $columns_array = WPT_Product_Table::$columns_array;
+        $for_add =  $meta_column_array = $updated_columns_array = get_post_meta( $post->ID, 'column_array', true );
+        if( !$meta_column_array && empty( $meta_column_array ) ){
+            $for_add = $updated_columns_array = WPT_Product_Table::$columns_array;
+        }
+        if( $updated_columns_array && !empty( $updated_columns_array ) && !empty( $columns_array ) ){
+            $columns_array = array_merge( $columns_array, $updated_columns_array );
+        }
+        ksort($columns_array);
+//        $meta_enable_column_array = get_post_meta( $post->ID, 'enabled_column_array', true );
+//        if( $meta_enable_column_array && !empty( $meta_enable_column_array ) && !empty( $columns_array ) ){
+//            $columns_array = array_merge($meta_enable_column_array,$columns_array);
+//        }
+//
+//        $column_settings = get_post_meta( $post->ID, 'column_settings', true ); 
+//        if( empty( $column_settings ) ){
+//            $column_settings = array();
+//        }
+//        $additional_collumn = array_diff(array_keys($for_add), array_keys( WPT_Product_Table::$columns_array ));
+
+        ?>
+        <div class="section">
+            <p><?php echo esc_html__( 'Available columns for WOO Product Table. Add them in your table to enable column.', 'wpt' ); ?></p>
+            <ul id="wpt_column_sortable">
+                <?php foreach( $columns_array as $keyword => $title ){ ?>
+                <li data-column_key = "<?php echo esc_attr( $keyword ); ?>"><?php echo esc_html( $title ); ?></li>
+                <?php } ?>
+            </ul>
+        </div>
+        <?php
+    }
+    
 }
 
 if( !function_exists( 'wpt_shortcode_metabox_render' ) ){
@@ -25,10 +69,26 @@ if( !function_exists( 'wpt_shortcode_metabox_render' ) ){
         global $post;
         $curent_post_id = $post->ID;
         $post_title = preg_replace( '/[#$%^&*()+=\-\[\]\';,.\/{}|":<>?~\\\\]/',"$1", $post->post_title );
+        echo '<div class="wpt-shortcode-box-inside">';
         echo '<input type="text" value="[Product_Table id=\'' . $curent_post_id . '\' name=\'' . $post_title . '\']" class="wpt_auto_select_n_copy wpt_meta_box_shortcode mb-text-input mb-field" id="wpt_metabox_copy_content" readonly>'; // class='wpt_auto_select_n_copy'
         echo '<a style="display:none;"  class="button button-primary wpt_copy_button_metabox" data-target_id="wpt_metabox_copy_content">Copy</a>';
         echo '<p style="color: #007692;font-weight:bold;display:none; padding-left: 12px;" class="wpt_metabox_copy_content"></p>';
-
+        echo '</div>';
+        ?>
+<div class="wpt-tips-github">
+    <p>
+        <b><?php echo esc_html__( 'Tips:', 'wpt_pro' ); ?></b>
+        <span>
+            <?php echo esc_html__( 'If you want to be a Contributor, Go to ', 'wpt_pro' ); ?>
+            <a target="_blank" href="https://github.com/codersaiful/woo-product-table"><?php echo esc_html__( 'Github Repo', 'wpt_pro' ); ?></a>.
+            | 
+            <?php echo esc_html__( 'Any Idea? Please ', 'wpt_pro' ); ?>
+            <a target="_blank" href="https://github.com/codersaiful/woo-product-table/discussions/new"><?php echo esc_html__( 'Send your Suggestion or Idea', 'wpt_pro' ); ?></a>
+            
+        </span>
+    </p>
+</div>
+        <?php
     }
 }
 

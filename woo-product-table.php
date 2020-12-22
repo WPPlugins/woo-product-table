@@ -7,11 +7,11 @@
  * Author URI: https://codecanyon.net/user/codeastrology
  * Tags: woocommerce product,woocommerce product table, product table
  * 
- * Version: 2.7.7
+ * Version: 2.7.8
  * Requires at least:    4.0.0
- * Tested up to:         5.5.3
+ * Tested up to:         5.6
  * WC requires at least: 3.0.0
- * WC tested up to: 	 4.7.0
+ * WC tested up to: 	 4.8.0
  * 
  * Text Domain: wpt_pro
  * Domain Path: /languages/
@@ -30,7 +30,7 @@ if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
 }
 
 if( !defined( 'WPT_DEV_VERSION' ) ){
-    define( 'WPT_DEV_VERSION', '2.7.0.36' );
+    define( 'WPT_DEV_VERSION', '2.7.8.3' );
 }
 
 if( !defined( 'WPT_CAPABILITY' ) ){
@@ -118,10 +118,10 @@ $default_enabled_col_array = array(
     'check'         => 'check',  
     'thumbnails'    => 'thumbnails',  
     'product_title' => 'product_title',  
-    'category' => 'category',  
-    'sku' => 'sku',  
-    'rating' => 'rating',  
-    'price' => 'price',  
+    'category'      => 'category',  
+    'sku'           => 'sku',  
+    'quantity'      => 'quantity',  
+    'price'         => 'price',  
     'action'        => 'action',  
 );
 /**
@@ -158,7 +158,7 @@ WPT_Product_Table::$colums_disable_array = array(
 
 //Set Style Selection Options.
 WPT_Product_Table::$style_form_options = array(
-    'custom'       =>  __( 'Customized Design', 'wpt_pro' ),
+    'custom'        =>  __( 'Customized Design', 'wpt_pro' ),
     'default'       =>  __( 'Default Style', 'wpt_pro' ),
     'blacky'        =>  __( 'Beautifull Blacky', 'wpt_pro' ),
     'smart'         =>  __( 'Smart Thin', 'wpt_pro' ),
@@ -463,6 +463,14 @@ class WPT_Product_Table{
        $this->setConstant($path_args);
        //Load File
        if( is_admin() ){
+           /**
+            * Will comment this part asap, now running this
+            * 
+            * This comment for: //include_once $this->path('BASE_DIR','admin/wpt_product_table_post.php')
+            * First time, it was in Admin.
+            * Now we would like to show preview by template from plugin.
+            * So it will go out side of this if statement
+            */
             include_once $this->path('BASE_DIR','admin/wpt_product_table_post.php');
             include_once $this->path('BASE_DIR','admin/post_metabox.php');
             include_once $this->path('BASE_DIR','admin/duplicate.php');
@@ -489,6 +497,21 @@ class WPT_Product_Table{
     if( !class_exists( 'Mobile_Detect' ) ){
         include_once $this->path('BASE_DIR','modules/Mobile_Detect.php'); //MObile or Table Defice Detector
     }
+    
+    /**
+     * Not activated this, Even file still not added to this directory
+     * 
+     * Comment for include_once $this->path('BASE_DIR','includes/wpt_product_table_post.php');
+     * Has transferred to include from admin folder
+     * 
+     * Because, We would like to show preview table
+     * from plugin by using wp templating feature
+     * 
+     * Functioned at includes/functions.php
+     * @since 2.7.8.2
+     * 
+     */
+    //include_once $this->path('BASE_DIR','includes/wpt_product_table_post.php');
     include_once $this->path('BASE_DIR','includes/enqueue.php');
     include_once $this->path('BASE_DIR','includes/functions.php');
     include_once $this->path('BASE_DIR','includes/ajax_add_to_cart.php'); 

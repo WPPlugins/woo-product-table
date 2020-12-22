@@ -395,7 +395,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
             unset($wpt_permitted_td['tags']);
 
 
-            $args['post_type'] = array('product_variation','product');
+            $args['post_type'] = array('product_variation'); //'product'
             $args['post__in'] = $product_includes;
             $args['orderby'] = 'post__in';
 
@@ -446,7 +446,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
          * @version V1.0.4 
          * @date 2/5/2018
          */
-
+        
         $html_check = $html_check_footer = false; $filter_identy_class = 'fullter_full';
         $checkbox_validation = apply_filters( 'wpto_checkbox_validation', false, $enabled_column_array,$column_settings, $table_ID, $atts );
         if( $checkbox_validation ){
@@ -520,8 +520,14 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
 
         $html .= ($minicart_position == 'top' ? $table_minicart_message_box : false);//$minicart_position //"<div class='tables_cart_message_box_{$temp_number}'></div>";
 
+        /**
+         * Searchbox Validation Filter added.
+         * By default: we set that
+         * Table will show only at Page
+         */
+        $search_box_validation = apply_filters( 'wpto_searchbox_show', true, $table_ID, $args, $column_settings, $enabled_column_array, $config_value, $atts );
         //Search Box Hander Here
-        if( $search_box ){
+        if( $search_box && $search_box_validation ){
             /**
              * Search Box Added here, Just before of Table 
              * 
@@ -889,7 +895,7 @@ if( !function_exists( 'wpt_table_row_generator' ) ){
             shuffle($product_loop->posts);
         }
         $wpt_table_row_serial = (( $args['paged'] - 1) * $args['posts_per_page']) + 1; //For giving class id for each Row as well
-        if ($product_loop->have_posts()) : while ($product_loop->have_posts()): $product_loop->the_post();
+        if ( ( $product_loop->query['post_type'][0] == 'product_variation' && !empty( $product_loop->query['post__in']) && $product_loop->have_posts()) || ( $product_loop->query['post_type'][0] == 'product' && $product_loop->have_posts()) ) : while ($product_loop->have_posts()): $product_loop->the_post();
                 global $product;
 
                 $data = $product->get_data();
