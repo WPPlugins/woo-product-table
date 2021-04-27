@@ -29,6 +29,12 @@ if( !function_exists( 'wpt_column_panel_metabox_render' ) ){
      */
     function wpt_column_panel_metabox_render(){
         global $post;
+        /**
+         * Filter Hook was not working from theme's function file, so need this filter inside function
+         */
+        WPT_Product_Table::$columns_array = apply_filters( 'wpto_default_column_arr', WPT_Product_Table::$columns_array );
+        WPT_Product_Table::$default_enable_columns_array = apply_filters( 'wpto_default_enable_column_arr', WPT_Product_Table::$default_enable_columns_array );
+        
         $default_enable_array = WPT_Product_Table::$default_enable_columns_array;
         $columns_array = WPT_Product_Table::$columns_array;
         $for_add =  $meta_column_array = $updated_columns_array = get_post_meta( $post->ID, 'column_array', true );
@@ -96,6 +102,12 @@ if( !function_exists( 'wpt_shortcode_configuration_metabox_render' ) ){
     //Now start metabox for shortcode Generator
     function wpt_shortcode_configuration_metabox_render(){
         global $post;
+        /**
+         * Filter Hook was not working from theme's function file, so need this filter inside function
+         */
+        WPT_Product_Table::$columns_array = apply_filters( 'wpto_default_column_arr', WPT_Product_Table::$columns_array );
+        WPT_Product_Table::$default_enable_columns_array = apply_filters( 'wpto_default_enable_column_arr', WPT_Product_Table::$default_enable_columns_array );
+        
         echo '<input type="hidden" name="wpt_shortcode_nonce_value" value="' . wp_create_nonce( plugin_basename( __FILE__ ) ) . '" />'; //We have to remove it later
         include __DIR__ . '/post_metabox_form.php';
         ?> 
@@ -159,7 +171,17 @@ if( !function_exists( 'wpt_shortcode_configuration_metabox_save_meta' ) ){
 
         foreach( $save_tab_array as $tab ){
             $tab_data = isset( $_POST[$tab] ) ? $_POST[$tab] : false;
+            /**
+             * Hook before save tab data
+             * @Hooked: wpt_data_manipulation_on_save at admin/functions.php
+             */
             $tab_data = apply_filters( 'wpto_tab_data_on_save', $tab_data, $tab, $post_id, $save_tab_array );
+            
+            /**
+             * Hook for Individual Tab data save.
+             * 
+             * Only for customer use at this moment.
+             */
             $tab_data = apply_filters( 'wpto_tab_data_on_save_' . $tab, $tab_data, $post_id, $save_tab_array );
             update_post_meta( $post_id, $tab, $tab_data );
         }

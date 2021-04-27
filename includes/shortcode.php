@@ -51,6 +51,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
             $column_settings = get_post_meta( $ID, 'column_settings', true);
 
             $basics = get_post_meta( $ID, 'basics', true );
+//            $query_relation = ! isset( $basics['query_relation'] ) ? 'OR' : $basics['query_relation'];
             $basics_args = isset( $basics['args'] ) && is_array( $basics['args'] ) ? $basics['args'] : array();
 
             $table_style = get_post_meta( $ID, 'table_style', true );
@@ -100,6 +101,20 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
                 unset( $enabled_column_array['total'] );
                 unset( $enabled_column_array['quantity'] );
             }
+            
+            /**
+             * Only for Message
+             */
+            if( isset( $enabled_column_array['message'] ) && $table_type != 'normal_table' ){
+                /**
+                 * For ThirdParty Plugin Support, We have
+                 * Disable shortMesage from Column
+                 * and added it into Single Product.
+                 */
+                unset( $enabled_column_array['message'] );
+                add_action( 'woocommerce_before_add_to_cart_quantity', 'wpt_add_custom_message_field' );
+            }
+            
             //Collumn Setting part
             $table_head = !isset( $column_settings['table_head'] ) ? true : false; //Table head availabe or not
 
@@ -161,7 +176,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
             $min_price = $conditions['min_price'];
             $max_price = $conditions['max_price'];
             $description_type = $conditions['description_type'];
-            $only_stock = $conditions['only_stock'] == 'yes' ? true : false;
+            $only_stock = !empty( $conditions['only_stock'] ) ? $conditions['only_stock'] : false;
             $only_sale = isset( $conditions['only_sale'] ) && $conditions['only_sale'] == 'yes' ? true : false;
             $posts_per_page = (int) $conditions['posts_per_page'];
 
@@ -234,10 +249,10 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
         }
         //Author info with Condition added 3.4  - End Here
 
-        if($only_stock){
+        if( $only_stock ){
             $args['meta_query'][] = array(//For Available product online
                     'key' => '_stock_status',
-                    'value' => 'instock'
+                    'value' => $only_stock
                 );
         }
         /**
@@ -306,7 +321,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
                 );
 
         }
-        $args['tax_query']['relation'] = 'AND';
+        //$args['tax_query']['relation'] = 'AND';
 
         /**
          * Category Excluding System
@@ -433,8 +448,9 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
         $page_number = apply_filters( 'wpto_page_number', $page_number, $table_ID, $args, $column_settings, $enabled_column_array, $column_array );
         $args['paged'] =( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : $page_number;
 
+        
         $args = array_merge( $args, $basics_args );
-
+        $args['tax_query']['relation'] = 'AND';//$query_relation;
         /**
          * @Hook wpto_table_query_args to customize Query Args from any plugin.
          * Available Data/VAriable are: $args, $atts, $table_ID
@@ -535,6 +551,8 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
              * @date 9.6.2018 d.m.y
              */
             $html .= wpt_search_box( $temp_number, $texonomiy_keywords, $sort_order_by, $sort, $search_n_filter,$table_ID );
+        }else{
+            $html .= '<button data-type="query" data-temp_number="' . $temp_number . '" id="wpt_query_search_button_' . $temp_number . '" class="button wpt_search_button query_button wpt_query_search_button wpt_query_search_button_' . $temp_number . '" style="visibility: hidden;height:1px;"></button>';
         }
         $html .= apply_filters('end_part_advance_search_box_abc','',$table_ID,$temp_number);
         /**
@@ -1039,7 +1057,7 @@ if( !function_exists( 'wpt_texonomy_search_generator' ) ){
         /**
          * Need for get_texonomy and get_terms
          */
-        $texonomy_sarch_args = array('hide_empty' => true,'orderby' => 'count','order' => 'DESC');
+        $texonomy_sarch_args = array('hide_empty' => true,'orderby' => 'count','order' => 'ASC');
 
         $taxonomy_details = get_taxonomy( $texonomy_keyword );
 
@@ -1051,35 +1069,110 @@ if( !function_exists( 'wpt_texonomy_search_generator' ) ){
         $html .= "<div class='search_single search_single_texonomy search_single_{$texonomy_keyword}'>";
         $html .= "<label class='search_keyword_label {$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}'>{$label}</label>";
 
+        $multiple_selectable = apply_filters( 'wpto_is_multiple_selectable', true, $texonomy_keyword, $temp_number ) ? 'multiple' : '';
 
-        $html .= "<select data-key='{$texonomy_keyword}' class='search_select query search_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}' multiple>";
-        //$html .= "<option value=''>{$label_all_items}</option>";
-        $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
-        if( count( $texonomy_boj ) > 0 ){
-            //Search box's Filter Sorting Added at Version 3.1
-            $customized_texonomy_boj = false;
-
-            if( $selected_taxs && is_array( $selected_taxs ) && count( $selected_taxs ) > 0 ){
-                foreach( $selected_taxs as $termID ){
-                    $singleTerm = get_term( $termID );
-                    $name = $singleTerm->name;
-                    $customized_texonomy_boj[$name] = $singleTerm;
-                }
-            }else{
-                foreach( $texonomy_boj as $item ){
-                    $name = $item->name;
-                    $customized_texonomy_boj[$name] = $item;
-
-                }
-                $customized_texonomy_boj = wpt_sorting_array( $customized_texonomy_boj, $config_value['sort_searchbox_filter'] );
-            }
-
-
-            foreach( $customized_texonomy_boj as $item ){
-                $html .= "<option value='{$item->term_id}'>{$item->name}</option>"; // ({$item->count})
-            }
+        $defaults = array(
+		'show_option_all'   => '',
+		'show_option_none'  => '',
+		'orderby'           => 'name',
+		'order'             => $config_value['sort_searchbox_filter'],//'ASC', //$config_value['sort_searchbox_filter'],//
+		'show_count'        => 0,
+		'hide_empty'        => 1,
+		'child_of'          => 0,
+		'exclude'           => '',
+		'echo'              => 0,//1,
+		'selected'          => 0,
+		'hierarchical'      => 1,//0, // 1 for Tree format, and 0 for plane format
+		'name'              => $texonomy_keyword,//'cat',
+		'id'                => $texonomy_keyword . '_' . $temp_number,//'',
+		'class'             => "search_select query search_select_" . $texonomy_keyword,//'postform',
+		'depth'             => 0,
+		'tab_index'         => 0,
+		'taxonomy'          => $texonomy_keyword,//'category',
+		'hide_if_empty'     => false,
+		'option_none_value' => -1,
+		'value_field'       => 'term_id',
+		'multiple'          => $multiple_selectable,
+                'data-key'          => $texonomy_keyword,
+	);
+        if( ! $multiple_selectable ){
+            $defaults['show_option_all'] = esc_html__( 'Choose ', 'wpt_pro' )  . $label_all_items;
         }
-        $html .= "</select>";
+        
+        /**
+         * we have removed this filter for new version.
+         * 
+         * @deprecated since version 2.8.3.5
+         */
+        $defaults = apply_filters( 'wpto_dropdown_categories_default', $defaults, $texonomy_keyword,$taxonomy_details, $temp_number );
+        
+        /**
+         * New Added for Taxonomy Args
+         * on Search Box
+         * Advance Search Box
+         * 
+         * @since 2.8.3.5
+         */
+        $defaults = apply_filters( 'wpto_dropdown_taxonomy_default_args', $defaults, $texonomy_keyword,$taxonomy_details, $temp_number );
+        
+        if( $selected_taxs && is_array( $selected_taxs ) && count( $selected_taxs ) > 0 ){
+            $customized_texonomy_boj = array();
+            foreach( $selected_taxs as $termID ){
+                $singleTerm = get_term( $termID );
+                $name = $singleTerm->name;
+                $customized_texonomy_boj[] = $singleTerm;
+
+            }
+        }else{
+            $customized_texonomy_boj = false;
+        }
+        
+        
+        $html .= wpt_wp_dropdown_categories( $defaults, $customized_texonomy_boj );
+        
+        
+//        #### $html .= "<select data-key='{$texonomy_keyword}' class='search_select query search_select_{$texonomy_keyword}' id='{$texonomy_keyword}_{$temp_number}' $multiple_selectable>";
+//        //$html .= "<option value=''>{$label_all_items}</option>";
+//        $texonomy_boj = get_terms( $texonomy_keyword, $texonomy_sarch_args );
+//        
+//        if( count( $texonomy_boj ) > 0 ){
+//            //Search box's Filter Sorting Added at Version 3.1
+//            $customized_texonomy_boj = false;
+//
+//            if( $selected_taxs && is_array( $selected_taxs ) && count( $selected_taxs ) > 0 ){
+//                foreach( $selected_taxs as $termID ){
+//                    $singleTerm = get_term( $termID );
+//                    $name = $singleTerm->name;
+//                    $customized_texonomy_boj[$name] = $singleTerm;
+//                    
+//                    foreach( $customized_texonomy_boj as $item ){
+//                        #### $html .= "<option value='{$item->term_id}'>{$item->name}</option>"; // ({$item->count})
+//                    }
+//                    #### $html .= "</select>";
+//                }
+//                
+//                $html .= wpt_wp_dropdown_categories( $defaults );
+//            }else{
+//                foreach( $texonomy_boj as $item ){
+//                    $name = $item->name;
+//                    $customized_texonomy_boj[$name] = $item;
+//
+//                }
+//                $customized_texonomy_boj = wpt_sorting_array( $customized_texonomy_boj, $config_value['sort_searchbox_filter'] );
+//                foreach( $customized_texonomy_boj as $item ){
+//                    #### $html .= "<option value='{$item->term_id}'>{$item->name}</option>"; // ({$item->count})
+//                }
+//                #### $html .= "</select>";
+//       
+//                //multiple $multiple_selectable
+//        
+//                $html .= wpt_wp_dropdown_categories( $defaults );
+//            }
+//
+//
+//            
+//        }
+//        
 
 
 

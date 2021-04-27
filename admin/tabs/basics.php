@@ -1,4 +1,54 @@
 <?php
+/**
+add_filter( 'wp_nav_menu_items', 'add_mega_menu_items', 8888, 2);
+function add_mega_menu_items( $items, $args ) {
+// var_dump($args->menu);
+    if($args->menu == 627 ){ //&& $args->theme_location == 'primary-menu'
+        $categories=get_terms(
+            array(
+                'hide_empty' => true,
+                'taxonomy' => 'product_cat'
+            )
+        );
+
+        foreach ($categories as $category){
+			$active_class = false;
+			$act_id = get_queried_object_id();
+            if($category->parent == 0){
+                $child_items = '';
+                $parent_class = 'no_child';
+                $term_args = array(
+                    'taxonomy' => 'product_cat',
+                    'hide_empty' => true,
+                    'parent'   =>  $category->term_id,
+                );
+                $childs = get_terms( $term_args );
+                if( !empty( $childs ) ){
+                    $parent_class = 'has_child';
+                    $child_items .= '<ul class="sfl_childe_ul slf_parent_cat_id_' . $category->term_id . '" >';
+                    foreach( $childs as $child ){
+						$active_class = $act_id == $child->term_id ? 'sfl_active_child_term sfl_active_menu': false;
+                        $thumbnail_id = get_term_meta( $child->term_id, 'thumbnail_id', true );
+                        $cat_image = wp_get_attachment_url( $thumbnail_id );
+                        $cat_image = $cat_image ? '<img class="mega-menu-item-image" src="'. $cat_image .'">' : '';
+                        $child_items .= '<li class="sfl_child_li slf_child_li_' . $child->term_id . ' ' . $active_class . '">'
+								. '<a href="'. get_category_link( $child->term_id ) .'">' 
+                                . $cat_image
+                                . '<div>' . $child->name . '</div>'
+								. '</a>'
+                                . '</li>';
+                    }
+                    $child_items .= '</ul>';
+                }
+				$active_class = $active_class || $act_id == $category->term_id ? 'sfl_active_term sfl_active_menu': false;
+                $items .= '<li  class="sfl_parent_li parent_cat_id_' . $category->term_id . ' ' . $active_class . '"><a class="sfl_parent_class" href="'. get_category_link( $category->term_id ) .'">' . $category->name . '</a>' . $child_items . '</li>';
+            }
+        }
+    }
+
+    return $items;
+}
+ */
 $meta_basics = get_post_meta( $post->ID, 'basics', true );
 $data = isset( $meta_basics['data'] ) ? $meta_basics['data'] : false;
 
@@ -43,15 +93,67 @@ $data = isset( $meta_basics['data'] ) ? $meta_basics['data'] : false;
                     $options_item = esc_html( 'None ', 'wpt' ) . $term_name;
                     $options_item = "<option value=''>{$options_item}</option>";
                     $options_item = ""; //REmoved Default None Value
+                    $selecteds = isset( $data['terms'][$term_key] ) ? $data['terms'][$term_key] : false;
                     if( is_array( $term_obj ) && count( $term_obj ) > 0 ){
                         $selected_term_ids = isset( $data['terms'][$term_key] ) ? $data['terms'][$term_key] : false;
                         foreach ( $term_obj as $terms ) {
+                            $extra_message = '';
+//                            //if( 'product_cat' == $term_key ){
+//                            
+//                            $parents = get_term_parents_list($terms->term_id,$term_key, array(
+//                                'link' => false,
+//                                'separator'=> '/',
+//                                'inclusive'=> false,
+//                            ));
+//                            $parents = rtrim( $parents, '/' );
+//
+//                            if( ! empty( $parents ) ){
+//                                $parents_exp = explode('/',$parents);
+//                                $count = count( $parents_exp );
+//                                //var_dump( str_repeat( '-', $count ) );
+//                                $taxo_tree_sepa = apply_filters( 'wpto_taxonomy_tree_separator', '- ', $terms );
+//                                $extra_message = str_repeat( $taxo_tree_sepa, $count );
+//                            }
+//                                
+//                            //}
                             $selected = is_array( $selected_term_ids ) && in_array( $terms->term_id,$selected_term_ids ) ? 'selected' : false;
-                            $options_item .= "<option value='{$terms->term_id}' {$selected}>{$terms->name} ({$terms->count})</option>";
+                            $options_item .= "<option value='{$terms->term_id}' {$selected}>{$extra_message} {$terms->name} ({$terms->count})</option>";
                         }
                     }
 
                     if( !empty( $options_item ) ){
+                        
+/*****************************************                        
+                        
+                        
+                        $defaults = array(
+		'show_option_all'   => '',
+		'show_option_none'  => '',
+		'orderby'           => 'name',
+		'order'             => 'ASC',
+		'show_count'        => 0,
+		'hide_empty'        => 1,
+		'child_of'          => 0,
+		'exclude'           => '',
+		'echo'              => 1,
+		'selected'          => $selecteds,
+		'hierarchical'      => 1,//0, // 1 for Tree format, and 0 for plane format
+		'name'              => "basics[data][terms][$term_key]",//'cat',
+		'id'                => 'wpt_term_' . $term_key,//'',
+		'class'             => "wpt_select2 ua_select wpt_query_terms ua_query_terms_" . $term_key,//'postform',
+		'depth'             => 0,
+		'tab_index'         => 0,
+		'taxonomy'          => $term_key,//'category',
+		'hide_if_empty'     => false,
+		'option_none_value' => -1,
+		'value_field'       => 'term_id',
+		'multiple'          => true,
+                'data-key'          => $term_key,
+	);
+        //Helping from https://wordpress.stackexchange.com/questions/216070/wp-dropdown-categories-with-multiple-select/253403
+         wpt_wp_dropdown_categories( $defaults );
+         
+//***************************************/         
                     ?>
                     <select name="basics[data][terms][<?php echo esc_attr( $term_key ); ?>][]" class="wpt_select2 wpt_query_terms ua_query_terms_<?php echo esc_attr( $term_key ); ?> ua_select" id="wpt_term_<?php echo esc_attr( $term_key ); ?>" multiple="multiple">
                         <?php echo $options_item; ?>
@@ -121,6 +223,24 @@ do_action( 'wpto_admin_basic_tab',$meta_basics, $tab, $post, $tab_array );
     //WooCommerce Product Category Object as Array
     $wpt_product_tag_object = get_terms('product_tag', $args);
 ?>
+
+
+    <div class="wpt_column">
+        <table class="ultraaddons-table">
+            <tr>
+                <th>
+                    <label class="wpt_label wpt_table_operation" for='wpt_table_operation'><?php esc_html_e('Taxonomy Query Operation','wpt_pro');?></label>
+                </th>
+                <td>
+                    <select name="basics[query_relation]" data-name='ajax_action' id="wpt_table_operation" class="wpt_fullwidth wpt_data_filed_atts ua_input" >
+                        <option value="IN" <?php echo isset( $meta_basics['query_relation'] ) && $meta_basics['query_relation'] == 'IN' ? 'selected' : false; ?>><?php esc_html_e('IN Operation','wpt_pro');?></option>
+                        <option value="AND" <?php echo isset( $meta_basics['query_relation'] ) && $meta_basics['query_relation'] == 'AND' ? 'selected' : false; ?>><?php esc_html_e('AND Operation','wpt_pro');?></option>
+                    </select>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
 
 
     <div class="wpt_column">
