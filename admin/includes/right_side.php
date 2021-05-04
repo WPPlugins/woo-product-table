@@ -44,7 +44,7 @@
                 <img style="max-width: 100px" src="<?php echo WPT_BASE_URL; ?>assets/images/customer_support.png">
                 <h3>Customer Support</h3>
             </a>
-            <span>Discussion: <a href="https://github.com/codersaiful/woo-product-table/discussions" target="_blank">Forumn and Discussion on <b>(Github)</b></a></span>
+            <span>Discussion: <a href="https://github.com/codersaiful/woo-product-table/discussions" target="_blank">Forum and Discussion on <b>(Github)</b></a></span>
             <span>Issue on Github: <a href="https://github.com/codersaiful/woo-product-table/issues" target="_blank">Submit your Issue on <b>(Github)</b></a></span>
             <span>Topin on WordPress.org: <a href="https://github.com/codersaiful/woo-product-table/issues" target="_blank">Submit your topic on <b>(WordPress.org)</b></a></span>
             <span>Email: <a href="https://mail.google.com/mail/u/0/?view=cm&fs=1&su=<?php echo urlencode("Need help for " . site_url()); ?>&body=<?php echo urlencode("Hey Saiful, I need help.\nNow I will explain my Issue.\n...________\n"); ?>&ui=2&tf=1&to=<?php echo urlencode("Saiful Islam<codersaiful@gmail.com>"); ?>" target="_blank">Gmail Me <b>(codersaiful@gmail.com)</b></a></span>
@@ -70,7 +70,7 @@
             
             
             <span>GitHub: <a href="https://github.com/codersaiful/woo-product-table/discussions" target="_blank">Woo Product Table on <b>(Github)</b></a></span>
-            <span>Discussion: <a href="https://github.com/codersaiful/woo-product-table/discussions" target="_blank">Forumn and Discussion on <b>(Github)</b></a></span>
+            <span>Discussion: <a href="https://github.com/codersaiful/woo-product-table/discussions" target="_blank">Forum and Discussion on <b>(Github)</b></a></span>
             <span>Issue on Github: <a href="https://github.com/codersaiful/woo-product-table/issues" target="_blank">Submit your Issue on <b>(Github)</b></a></span>
             <span>Topin on WordPress.org: <a href="https://github.com/codersaiful/woo-product-table/issues" target="_blank">Submit your topic on <b>(WordPress.org)</b></a></span>
         </div>
@@ -80,7 +80,7 @@
             <a href="https://codecanyon.net/downloads" target="_blank"><img class="rate_us_image" src="<?php echo WPT_Product_Table::getPath( 'BASE_URL' ); ?>assets/images/rate_us.png"></a>
             <h1>It can take only 2 Minutes.</h1>
             <a href="https://wordpress.org/support/plugin/woo-product-table/reviews/?filter=5#new-post" target="_blank">Rate Us on WordPress.org</a>
-            <a href="https://codecanyon.net/item/woo-product-table-pro/20676867" target="_blank">Rate Us on CodeCanyon</a>
+            <a href="https://codecanyon.net/item/woo-product-table-pro/20676867?ref=CodeAstrology&utm_source=WPT_Installed_Plugin" target="_blank">Rate Us on CodeCanyon</a>
         </div>
     </div>
 

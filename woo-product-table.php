@@ -1,17 +1,17 @@
 <?php
 /**
  * Plugin Name: WOO Product Table
- * Plugin URI: https://codecanyon.net/item/woo-product-table-pro/20676867
+ * Plugin URI: https://codecanyon.net/item/woo-product-table-pro/20676867?ref=CodeAstrology&utm_source=WPT_Installed_Plugin
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
  * Author: CodeAstrology
  * Author URI: https://codecanyon.net/user/codeastrology
- * Tags: woocommerce product,woocommerce product table, product table
+ * Tags: woocommerce product list,woocommerce product table, wc product table, product grid view, inventory, shop product table
  * 
- * Version: 2.8.4
+ * Version: 2.8.5
  * Requires at least:    4.0.0
- * Tested up to:         5.7
+ * Tested up to:         5.7.1
  * WC requires at least: 3.0.0
- * WC tested up to: 	 5.1.0
+ * WC tested up to: 	 5.2.2
  * 
  * Text Domain: wpt_pro
  * Domain Path: /languages/
@@ -30,7 +30,7 @@ if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
 }
 
 if( !defined( 'WPT_DEV_VERSION' ) ){
-    define( 'WPT_DEV_VERSION', '2.8.4.0' );
+    define( 'WPT_DEV_VERSION', '2.8.5.4' );
 }
 
 if( !defined( 'WPT_CAPABILITY' ) ){
@@ -118,8 +118,8 @@ $default_enabled_col_array = array(
     'check'         => 'check',  
     'thumbnails'    => 'thumbnails',  
     'product_title' => 'product_title',  
-    'category'      => 'category',  
-    'sku'           => 'sku',  
+//    'category'      => 'category',  
+//    'sku'           => 'sku',  
     'quantity'      => 'quantity',  
     'price'         => 'price',  
     'action'        => 'action',  
@@ -326,11 +326,13 @@ class WPT_Product_Table{
     const MINIMUM_PHP_VERSION = '5.6';
     
     /**
-     * To check Minimum Plugin Version for Free version
-     * or Main Plugin/Module Version
-     * for our Pro Version
+     * check minimum Woo Product Table Pro Version
+     * 
+     * @Since 2.8.5.4
+     * @by Saiful
+     * @date 28.4.2021
      */
-    const MINIMUM_WPT_VERSION = '2.6.1';
+    const MINIMUM_WPT_PRO_VERSION = '7.0.6';
     
     
     /**
@@ -399,11 +401,24 @@ class WPT_Product_Table{
         * @since 6.1.0.15
         */
        $installed_plugins = get_plugins();
-
+//       var_dump($installed_plugins);
        //Condition and check php verion and WooCommerce activation
        if ( !is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
             add_action( 'admin_notices', [ $this, 'admin_notice_missing_main_plugin' ] );
             return;
+        }
+        
+        /**
+         * Checking Pro Version Compatibility If
+         * Installed
+         */
+        $pro_v_loc = 'woo-product-table-pro/woo-product-table-pro.php';
+        $pro_installed = isset( $installed_plugins[$pro_v_loc] );
+        $pro_activated = is_plugin_active( $pro_v_loc );
+        $pro_version = isset( $installed_plugins[$pro_v_loc]['Version'] ) ? $installed_plugins[$pro_v_loc]['Version'] : false;
+        if( $pro_installed && $pro_activated && version_compare( $pro_version, self::MINIMUM_WPT_PRO_VERSION, '<' )  ){
+            add_action( 'admin_notices', [ $this, 'admin_notice_pro_version_need_update' ] );
+//            return;
         }
         
         //Qty Plus/Minus Button Plugin Compulsory for Our Product Table Plugin
@@ -653,6 +668,26 @@ class WPT_Product_Table{
            printf( '<div class="notice notice-error is-dismissible"><p>%1$s</p></div>', $message );
 
     }
+    
+    /**
+     * Pro version need to be update to latest version
+     * 
+     * @since 2.8.5.4
+     * @by Saiful
+     * @Date 28.4.2021
+     */
+    public function admin_notice_pro_version_need_update() {
+
+           $message = sprintf(
+                   esc_html__( '"%1$s" requires "%2$s" to be update to minimum version:("%3$s"). Please update your [Woo Product Table Pro] version', 'wpt_pro' ),
+                   '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
+                   '<strong>' . esc_html__( 'Pro Version of Woo Product Table Pro', 'wpt_pro' ) . '</strong>',
+                   '<strong>' . self::MINIMUM_WPT_PRO_VERSION . '</strong>'
+           );
+
+           printf( '<div class="notice notice-error is-dismissible"><p>%1$s</p></div>', $message );
+
+    }
 
 
 
@@ -776,7 +811,7 @@ class WPT_Product_Table{
      * 
      * @since 1.0.0
      */
-   public function uninstall() {
+   public static function uninstall() {
        //Nothing for now
    }
    

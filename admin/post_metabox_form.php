@@ -12,7 +12,7 @@
         'table_style'       => sprintf(__( 'Design %sPro%s', 'wpt_pro' ), '<i class="wpt_pro_badge">', '</i>' ),
         'conditions'        => __( 'Conditions', 'wpt_pro' ),
         'search_n_filter'   => __( 'Search & Filter','wpt_pro' ),
-        'responsive'   => __( 'Responsive', 'wpt_pro' ),
+        //'responsive'   => __( 'Responsive', 'wpt_pro' ),
         //'mobile'            => __( 'Mobile Issue', 'wpt_pro' ), //@todo NO need, this line also will remove in next vertion
         'config'            => sprintf(__( 'Configuration %sPro%s', 'wpt_pro' ), '<i class="wpt_pro_badge">', '</i>' ),
     );
@@ -147,7 +147,7 @@ ul#wpt_column_sortable li>span.handle{
     background-image: url('<?php echo WPT_BASE_URL . 'assets/images/move_color_3.png'; ?>');
 }
 ul#wpt_column_sortable li.wpt_sortable_peritem.enabled>span.handle{
-    background-image: url('<?php echo WPT_BASE_URL . 'assets/images/move_color_2.png'; ?>');
+    background-image: url('<?php echo WPT_BASE_URL . 'assets/images/move_color_3.png'; ?>');
 }
 
 </style>
