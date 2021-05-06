@@ -4,6 +4,26 @@
         if(! $('body').hasClass('wpt_admin_body')){
             return false;
         }
+        
+        $('body').on('focus','.str_str_each_value',function(){
+
+            //style_str_value_wrapper
+            var wrapper = $(this).closest('.style_str_wrapper');
+            var targetWrapper = wrapper.data('target_value_wrapper');
+            console.log(targetWrapper,"#" + targetWrapper + " .str_str_each_value");
+            var property_name, property_value;
+            var str_str = "";
+            $("." + targetWrapper + " .str_str_each_value").each(function() {
+                property_name = $(this).data('proerty_name');
+                property_value = $(this).val();
+                if( property_value ){
+                    str_str += property_name + ": " + property_value + ";";
+                }
+            });
+            //str_str_value_string
+            $("." + targetWrapper + " .str_str_value_string").val(str_str);
+        });
+        
         //For select, used select2 addons of jquery
         //$('.wpt_wrap select,.wpt_shortcode_gen_panel select, select#wpt_product_ids,select#product_tag_ids').select2();
         
@@ -12,8 +32,15 @@
             option.detach();
             $(target).append(option).change();
         }
-        $('select#wpt_product_ids,select#product_tag_ids,select.wpt_select2').select2();
+        $('select#wpt_product_ids,select#product_tag_ids,select.wpt_select2').select2({
+            placeholder: "Select Option",
+            allowClear: true
+        });
 
+        $('select.internal_select').select2({
+            placeholder: "Select mulitple inner Items.",
+            allowClear: true
+        });
         /**
          * Product Exclude Include Feature Added Here,
          * Which is normally in Pro Actually
@@ -92,7 +119,7 @@
 
       });
       
-        $('select#wpt_product_ids,select#product_tag_ids,select.wpt_select2').on('select2:select', function(e){
+        $('select#wpt_product_ids,select#product_tag_ids,select.wpt_select2,select.internal_select').on('select2:select', function(e){
           wptSelectItem(e.target, e.params.data.id);
         });
 
@@ -337,8 +364,14 @@
             var targetLiSelector = thisWPTSortAble.find(' li.wpt_sortable_peritem.column_keyword_' + keyword);
             
             if ($(this).prop('checked')) {
-                $(this).addClass('enabled');
-                targetLiSelector.addClass('enabled');
+                //$(this).addClass('enabled');
+                $(this).fadeIn('fast',function(){
+                    $(this).addClass('enabled')
+                }).css("display", "flex");
+                //targetLiSelector.addClass('enabled');
+                targetLiSelector.fadeIn('fast',function(){
+                    targetLiSelector.addClass('enabled')
+                }).css("display", "flex");
             } else {
                 //Counting Column//
                 var column_keyword;
@@ -354,9 +387,15 @@
                 
                 
                 
-                $(this).removeClass('enabled');
+                //$(this).removeClass('enabled');
+                $(this).fadeOut(function(){
+                    $(this).removeClass('enabled');
+                });
                 $('.switch-enable-item-' + keyword).removeClass('item-enabled');
-                targetLiSelector.removeClass('enabled');
+                //targetLiSelector.removeClass('enabled');
+                targetLiSelector.fadeOut(function(){
+                    targetLiSelector.removeClass('enabled');
+                });
             }
         });
         
