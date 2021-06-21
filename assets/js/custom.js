@@ -119,6 +119,16 @@
                     var current_link = window.location.href;
                     window.history.pushState('data', null, current_link.replace(/(paged=\d)+/, "paged=" + (pageNumber-1)));
 
+
+                    /**
+                     * Scrolling to Table Top
+                     * 
+                     * @type window.$|$
+                     */
+                    var body = $('html, body');
+                    var thisTableTop = $('#table_id_' + temp_number).offset();
+                    body.animate({scrollTop:thisTableTop.top}, 500, 'swing');
+
                 },
                 success: function(data) {
                     targetTableBody.html(data);
@@ -451,7 +461,7 @@
          * for Ajax add to cart
          * for Variation product
          */
-        $('body').on('click', 'a.ajax_active.wpt_variation_product.single_add_to_cart_button.button.enabled, a.ajax_active.add_to_cart_button.wpt_woo_add_cart_button', function(e) {
+        $('body').on('click', 'a.ajax_active.wpt_variation_product.single_add_to_cart_button.button.enabled, a.add_to_cart_button.ajax_add_to_cart, a.ajax_active.add_to_cart_button.wpt_woo_add_cart_button', function(e) {
             e.preventDefault();
             var thisButton = $(this);
             //Adding disable and Loading class
@@ -1582,9 +1592,13 @@
                 var Qty_Val = $(this).val();
                 var product_id = $(this).parents('tr').data('product_id');
             
-                //.product_id_' + product_id + ' This a Table Trow Class
-                $('#table_id_' + temp_number + ' tr.product_id_' + product_id + ' input.input-text.qty.text').val(Qty_Val);
-                $('#table_id_' + temp_number + ' tr.product_id_' + product_id).attr('data-quantity',Qty_Val);
+                var thisRow = '#table_id_' + temp_number + ' tr.product_id_' + product_id;
+                
+                $( thisRow + ' input.input-text.qty.text').val(Qty_Val);
+                $( thisRow ).attr('data-quantity', Qty_Val);
+                $( thisRow + ' a.wpt_woo_add_cart_button').attr('data-quantity', Qty_Val);
+                $( thisRow + ' a.add_to_cart_button ').attr('data-quantity', Qty_Val);
+                
                 var targetTotalSelector = $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .wpt_total_item.total_general');
                  
             
@@ -1622,7 +1636,6 @@
                         break;
                 }
 
-                $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .wpt_action a.wpt_woo_add_cart_button').attr('data-quantity', Qty_Val);
                 $('.yith_request_temp_' + temp_number + '_id_' + product_id).attr('data-quantity', Qty_Val);
                 $('#table_id_' + temp_number + ' .product_id_' + product_id + ' .wpt_total_item.total_general strong').html(newPrice);
                 //$(target_row_id + ' a.add_to_cart_button').attr('data-quantity', Qty_Val); //wpt_total_item total_general
@@ -1773,9 +1786,8 @@
             if( typeof split_params[1] !== 'undefined' && type === 'variation' ){
                 quote_data = '&' + split_params[1];
             }
-            add_to_cart_info = 'action=yith_ywraq_action&ywraq_action=add_item';
+            add_to_cart_info = 'action=yith_ywraq_action&ywraq_action=add_item&quantity=' + quantity + '&product_id='+ product_id +'&_wpnonce='+ywraq_frontend.yith_ywraq_action_nonce;
             add_to_cart_info += quote_data;
-            add_to_cart_info += '&quantity=' + quantity;
             /**
              * When Table will show "Only Variation" as row
              * Then Product ID will get from Parent ID
@@ -1788,14 +1800,13 @@
                product_id = parent_id;
                 add_to_cart_info += '&variation_id=' + variation_id;
             }
-            add_to_cart_info += '&product_id=' + product_id;
-            add_to_cart_info += '&wp_nonce=' + wp_nonce;
-            add_to_cart_info += '&yith-add-to-cart=' + product_id;
+            
             var yith_ajax_url;// = ywraq_frontend.ajaxurl;
             yith_ajax_url = ywraq_frontend.ajaxurl.toString().replace( '%%endpoint%%', 'yith_ywraq_action' );
+            
             $.ajax({
             type   : 'POST',
-            url    : yith_ajax_url,
+            url    : ywraq_frontend.ajaxurl,//yith_ajax_url,
             dataType: 'json',
             data   : add_to_cart_info,
             beforeSend: function(){
@@ -1806,11 +1817,10 @@
             success: function (response) {
                 if( response && ( response.result === 'true' || response.result === 'exists' ) ){
                     $('.' + selector).html(msg.added);
-                    if(response.result === 'exists'){
-                        
-                        $('.' + selector).attr('data-response_msg',response.message);
-                        //alert(response.message);
-                    }
+                    //if(response.result === 'exists'){
+                        //$('.' + selector).attr('data-response_msg',response.message);
+                    //}
+                    $('.' + selector).attr('data-response_msg',response.message);
                     var html;
                     //$('.wpt_quoterequest img').remove();
                     //$('.' + selector + '+.yith_ywraq_add_item_browse_message').remove();
