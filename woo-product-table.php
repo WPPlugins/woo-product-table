@@ -7,7 +7,7 @@
  * Author URI: https://profiles.wordpress.org/codersaiful/
  * Tags: woocommerce product list,woocommerce product table, wc product table, product grid view, inventory, shop product table
  * 
- * Version: 2.9.3
+ * Version: 2.9.4
  * Requires at least:    4.0.0
  * Tested up to:         5.7.2
  * WC requires at least: 3.0.0
@@ -30,7 +30,7 @@ if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
 }
 
 if( !defined( 'WPT_DEV_VERSION' ) ){
-    define( 'WPT_DEV_VERSION', '2.9.3.0' );
+    define( 'WPT_DEV_VERSION', '2.9.4.0' );
 }
 
 if( !defined( 'WPT_CAPABILITY' ) ){
@@ -525,9 +525,7 @@ class WPT_Product_Table{
             add_action( 'admin_notices', [ $this, 'ultraaddons_notice' ] );
         }
 
-        if( ! is_plugin_active( $plugin ) ){
-            include_once $this->path('BASE_DIR','modules/elementor.php'); //Elementor Blog Added
-        }
+        include_once $this->path('BASE_DIR','modules/elementor.php'); //Elementor Widget for Table using Elementor
     }   
         
     if( !class_exists( 'Mobile_Detect' ) ){
