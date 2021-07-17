@@ -7,9 +7,9 @@
  * Author URI: https://profiles.wordpress.org/codersaiful/
  * Tags: woocommerce product list,woocommerce product table, wc product table, product grid view, inventory, shop product table
  * 
- * Version: 2.9.4
+ * Version: 2.9.5
  * Requires at least:    4.0.0
- * Tested up to:         5.7.2
+ * Tested up to:         5.7.8
  * WC requires at least: 3.0.0
  * WC tested up to: 	 5.4.1
  * 
@@ -30,7 +30,7 @@ if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
 }
 
 if( !defined( 'WPT_DEV_VERSION' ) ){
-    define( 'WPT_DEV_VERSION', '2.9.4.0' );
+    define( 'WPT_DEV_VERSION', '2.9.5.0' );
 }
 
 if( !defined( 'WPT_CAPABILITY' ) ){
@@ -105,7 +105,8 @@ $column_array = array(
     'attribute'     =>  __( 'Attributes', 'wpt_pro' ),
     'variations'    =>  __( 'Variations', 'wpt_pro' ),
     'quoterequest'  => __( 'Quote Request', 'wpt_pro' ),
-    'description'   =>  __( 'Description', 'wpt_pro' ), //has been removed at V5.2 //Again start at 6.0.25
+    'description'   =>  __( 'Description', 'wpt_pro' ), //has been removed at V5.2 //Again start at 6.0.25 //Again added
+    'short_description'   =>  __( 'Short Description', 'wpt_pro' ), //Added at v2.9.4
     'blank'         => __( 'Blank', 'wpt_pro' ),
     'product_id'    => __( 'ID', 'wpt_pro' ),
     'serial_number' => __( 'SL', 'wpt_pro' ),
