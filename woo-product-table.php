@@ -3,15 +3,15 @@
  * Plugin Name: Product Table for WooCommerce - (wooproducttable)
  * Plugin URI: https://codecanyon.net/item/woo-product-table-pro/20676867?ref=CodeAstrology&utm_source=WPT_Installed_Plugin
  * Description: WooCommerce all products display as a table in one page by shortcode. Fully responsive and mobile friendly. Easily customizable - color,background,title,text color etc.
- * Author: Saiful Islam
+ * Author: CodeAstrology
  * Author URI: https://profiles.wordpress.org/codersaiful/
  * Tags: woocommerce product list,woocommerce product table, wc product table, product grid view, inventory, shop product table
  * 
- * Version: 2.9.7
+ * Version: 2.9.8
  * Requires at least:    4.0.0
  * Tested up to:         5.8
  * WC requires at least: 3.0.0
- * WC tested up to: 	 5.5.2
+ * WC tested up to: 	 5.6.0
  * 
  * Text Domain: wpt_pro
  * Domain Path: /languages/
@@ -30,7 +30,7 @@ if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
 }
 
 if( !defined( 'WPT_DEV_VERSION' ) ){
-    define( 'WPT_DEV_VERSION', '2.9.7.0' );
+    define( 'WPT_DEV_VERSION', '2.9.8.0' );
 }
 
 if( !defined( 'WPT_CAPABILITY' ) ){
@@ -332,8 +332,10 @@ class WPT_Product_Table{
      * @Since 2.8.5.4
      * @by Saiful
      * @date 28.4.2021
+     * 
+     * @last_modified_date: September 5, 2021
      */
-    const MINIMUM_WPT_PRO_VERSION = '7.0.6';
+    const MINIMUM_WPT_PRO_VERSION = '7.0.9';
     
     
     /**
@@ -447,10 +449,10 @@ class WPT_Product_Table{
             self::$own['perpose']   = 'activation';
             self::$own['plugin']    = 'wc-quantity-plus-minus-button/init.php';
             self::$own['btn_text']  = 'Activate Now';
-            $configuration_page = '<a target="_blank" href="' . esc_url( admin_url( 'edit.php?post_type=wpt_product_table&page=woo-product-table-config' ) ) . '">' . esc_html__( 'Configuration Page', 'wpt_pro' ) . '</a>';
+            $configuration_page = '<a target="_blank" href="' . esc_url( admin_url( 'edit.php?post_type=wpt_product_table&page=woo-product-table-config' ) ) . '">' . esc_html__( 'Configure Page', 'wpt_pro' ) . '</a>';
             $message = sprintf(
                    /* translators: 1: Plugin name 2: WooPrdouct Table */
-                   esc_html__( '"%1$s" recomends "%2$s" to be activated. To [hide this warning], Go to %3$s and Disable Plugin Recomendation.', 'wpt_pro' ),
+                   esc_html__( '"%1$s" recommends "%2$s" to be activated. To hide this notification, Go to %3$s (Plugin Recommendation).', 'wpt_pro' ),
                    '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
                     $link_text,
                     $configuration_page
@@ -562,13 +564,19 @@ class WPT_Product_Table{
                 return;
         }
        
-       $plugin_url = 'https://wordpress.org/plugins/ultraaddons-elementor-lite/';
-       $plugin_file = 'ultraaddons-elementor-lite/init.php';
-       $plugin_slug = 'ultraaddons-elementor-lite';
-       $perpose = isset( self::$ultraaddons_args['perpose'] ) ? self::$ultraaddons_args['perpose'] : 'install';
-       $url = wp_nonce_url( self_admin_url( 'update.php?action=' . $perpose . '-plugin&plugin=' . $plugin_slug ), $perpose . '-plugin_' . $plugin_slug );
-       $msg_title = __( "Essential for Woo Product Table", 'wpt_pro' );
-       $msg = __( "You are using Elementor, So <b>Woo Product Table</b> require <a href='{$plugin_url}' target='_blank'>UltraAddons</a>. You have to install and activate to get full features of Woo Product Table. " );
+        $plugin_url = 'https://wordpress.org/plugins/ultraaddons-elementor-lite/';
+        $plugin_file = 'ultraaddons-elementor-lite/init.php';
+        $plugin_slug = 'ultraaddons-elementor-lite';
+        $perpose = isset( self::$ultraaddons_args['perpose'] ) ? self::$ultraaddons_args['perpose'] : 'install';
+        $url = wp_nonce_url( self_admin_url( 'update.php?action=' . $perpose . '-plugin&plugin=' . $plugin_slug ), $perpose . '-plugin_' . $plugin_slug );
+        $msg_title = __( "Essential for Woo Product Table", 'wpt_pro' );
+        $msg = __( "You are using Elementor, So <b>Woo Product Table</b> require <a href='{$plugin_url}' target='_blank'>UltraAddons</a>. You have to install and activate to get full features of Woo Product Table." );
+        $configuration_page = '<a target="_blank" href="' . esc_url( admin_url( 'edit.php?post_type=wpt_product_table&page=woo-product-table-config' ) ) . '">' . esc_html__( 'Configure Page', 'wpt_pro' ) . '</a>';
+        $help_text = sprintf(
+                /* translators: 1: Plugin name 2: WooPrdouct Table */
+                esc_html__( 'To hide this notification, go to %1$s (Plugin Recommendation).', 'wpt_pro' ),
+                $configuration_page
+            );
        $btn_text = __( 'Install Now', 'wpt_pro' );
        
        if( 'activate' == $perpose ){
@@ -585,6 +593,7 @@ class WPT_Product_Table{
                 <div class="wpt-ua-message-area">
                     <h2><?php echo esc_html( $msg_title ); ?></h2>
                     <p><?php echo wp_kses_post( $msg ); ?></p>
+                    <p><?php echo wp_kses_post( $help_text ); ?></p>
                     <a class="button" href="<?php echo esc_url( $url ); ?>"><?php echo esc_html( $btn_text ); ?></a>
                 </div>
             </div>
@@ -672,9 +681,9 @@ class WPT_Product_Table{
     public function admin_notice_pro_version_need_update() {
 
            $message = sprintf(
-                   esc_html__( '"%1$s" recommend "%2$s" to be update to minimum version:("%3$s"). Please update your [Woo Product Table Pro] version', 'wpt_pro' ),
+                   esc_html__( '"%1$s" recommends "%2$s" to be updated to the minimum version "%3$s". Please update "%2$s" now.', 'wpt_pro' ),
                    '<strong>' . esc_html__( 'Woo Product Table', 'wpt_pro' ) . '</strong>',
-                   '<strong>' . esc_html__( 'Pro Version of Woo Product Table Pro', 'wpt_pro' ) . '</strong>',
+                   '<strong>' . esc_html__( 'Woo Product Table Pro', 'wpt_pro' ) . '</strong>',
                    '<strong>' . self::MINIMUM_WPT_PRO_VERSION . '</strong>'
            );
 
@@ -763,39 +772,34 @@ class WPT_Product_Table{
     * @updated since 3.6_29.10.2018 d/m/y
     */
    public static function install() {
-       ob_start();
-       //check current value
-       $current_value = get_option('wpt_configure_options');
-       $current_value = $current_value ? $current_value : get_option('wptf_configure_options');
-       $default_value = self::$default;
-       $default_value['plugin_name'] = self::getName();
-       $default_value['plugin_version'] =  self::getVersion();
-       $changed_value = false;
-       //Set default value in Options
-       if($current_value){
-           foreach( $default_value as $key=>$value ){
-              if( isset($current_value[$key]) && $key != 'plugin_version' ){
-                 $changed_value[$key] = $current_value[$key];
-              }else{
-                  $changed_value[$key] = $value;
-              }
-           }
-           update_option( 'wpt_configure_options', $changed_value );
-       }else{
-           update_option( 'wpt_configure_options', $default_value );
-       }
-       
-    $role = get_role( 'administrator' );
+        ob_start();
+        //check current value
 
-    $role->add_cap( 'edit_wpt_product_table' );
-    $role->add_cap( 'edit_wpt_product_tables' );
-    $role->add_cap( 'edit_others_wpt_product_tables' );
-    $role->add_cap( 'publish_wpt_product_tables' );
-    $role->add_cap( 'read_wpt_product_table' );
-    $role->add_cap( 'read_private_wpt_product_tables' );
-    $role->add_cap( 'delete_wpt_product_table' );
-    $role->add_cap( 'manage_wpt_product_table' );
-       
+        $role = get_role( 'administrator' );
+
+        $role->add_cap( 'edit_wpt_product_table' );
+        $role->add_cap( 'edit_wpt_product_tables' );
+        $role->add_cap( 'edit_others_wpt_product_tables' );
+        $role->add_cap( 'publish_wpt_product_tables' );
+        $role->add_cap( 'read_wpt_product_table' );
+        $role->add_cap( 'read_private_wpt_product_tables' );
+        $role->add_cap( 'delete_wpt_product_table' );
+        $role->add_cap( 'manage_wpt_product_table' );
+
+
+        //Configuration Data Update
+        $current_value = get_option('wpt_configure_options');
+        $default_value = self::$default;
+        if( empty( $current_value ) ){
+            update_option( 'wpt_configure_options', $default_value );
+            return;
+        }
+        
+        if( is_array( $current_value ) && is_array( $default_value ) ){
+            $updated = array_merge( $default_value, $current_value );
+            update_option( 'wpt_configure_options', $updated );
+            return;
+        }
    }
    
     /**

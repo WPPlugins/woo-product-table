@@ -85,7 +85,6 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
             $column_array = apply_filters( 'wpto_column_arr', $column_array, $table_ID, $atts, $column_settings, $enabled_column_array ); //Added at 6.0.25
             $enabled_column_array = apply_filters( 'wpto_enabled_column_array', $enabled_column_array, $table_ID, $atts, $column_settings, $column_array ); //Added at 6.0.25
             $column_settings = apply_filters( 'wpto_column_settings', $column_settings, $table_ID, $enabled_column_array ); //Added at 6.0.25
-
             /**
              * Product Type featue added for provide Variation Product table 
              * 
@@ -384,53 +383,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
 
         /******************************************************************************/
 
-
-        if( $product_type ){
-            $product_loop = new WP_Query($args);
-            $product_includes = array();
-            if ($product_loop->have_posts()) : while ($product_loop->have_posts()): $product_loop->the_post();
-                //$_ID = $product_loop->get_the_ID();
-
-                global $product;
-
-                $data = $product->get_data();
-                (Int) $_ID = $data['id']; 
-
-                if( wc_get_product($_ID)->get_type() == 'variable'){
-                    $this_post_variable = new WC_Product_Variable( $_ID );
-                    $available_post_includes = $this_post_variable->get_children();
-
-                     if( isset( $available_post_includes ) && is_array($available_post_includes) && count( $available_post_includes ) > 0 ){
-                        foreach ($available_post_includes as $pperItem){
-                            $product_includes[$pperItem] = $pperItem;
-                        }
-                    }
-
-
-                }
-            endwhile;
-                //Moved reset query from here to end of table at version 4.3
-            else:
-                $product_includes = array();
-            endif;
-
-            wp_reset_query(); 
-            //Unset some default here 
-            unset($args['tax_query']);
-            unset($args['tax_query']);
-            unset($wpt_permitted_td['attribute']);
-            unset($wpt_permitted_td['category']);
-            unset($wpt_permitted_td['tags']);
-
-
-            $args['post_type'] = array('product_variation'); //'product'
-            $args['post__in'] = $product_includes;
-            $args['orderby'] = 'post__in';
-
-            //Set few default value for product variation
-            $search_box = false;
-
-        }
+        
         /****************************************************************************/
         ob_start();
         /**
@@ -464,6 +417,12 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
         
         $args = array_merge( $args, $basics_args );
         $args['tax_query']['relation'] = 'AND';//$query_relation;
+        
+        if( $product_type ){
+            $args = wpt_get_agrs_for_variable( $args, $post_include );
+        }
+        
+        
         /**
          * @Hook wpto_table_query_args to customize Query Args from any plugin.
          * Available Data/VAriable are: $args, $atts, $table_ID
@@ -569,6 +528,13 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
             $html .= '<button data-type="query" data-temp_number="' . $temp_number . '" id="wpt_query_search_button_' . $temp_number . '" class="button wpt_search_button query_button wpt_query_search_button wpt_query_search_button_' . $temp_number . '" style="visibility: hidden;height:1px;"></button>';
         }
         $html .= apply_filters('end_part_advance_search_box_abc','',$table_ID,$temp_number);
+        ob_start();
+        /**
+         * To Insert Content at Top of the Table, Just inside of Wrapper tag of Table
+         * Available Args $table_ID, $args, $config_value, $atts;
+         */
+        do_action( 'wpto_after_advance_search_box', $table_ID, $args, $column_settings, $enabled_column_array, $config_value, $atts );
+        $html .= ob_get_clean();
         /**
          * Instant Sarch Box
          */
@@ -584,6 +550,7 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
         $html .= $html_check; //Added at @Version 1.0.4
         $html .= '<br class="wpt_clear">'; //Added @Version 2.0
         $html .= apply_filters('wpt_before_table', ''); //Apply Filter Jese Before Table Tag
+        
 
         /**
          * Why this array here, Actually we will send this data as dataAttribute of table 's tag.
@@ -884,7 +851,8 @@ if( !function_exists( 'wpt_table_row_generator' ) ){
         $table_ID = $table_row_generator_array['args']['table_ID'];
         $config_value = wpt_get_config_value( $table_ID );
         $_device = wpt_col_settingwise_device( $table_ID );
-        
+        $basics = get_post_meta( $table_ID, 'basics', true );
+        $design = get_post_meta( $table_ID, 'table_style', true );
 
         $args                   = $table_row_generator_array['args'];
         $table_column_keywords = $table_row_generator_array['wpt_table_column_keywords'];
@@ -908,18 +876,28 @@ if( !function_exists( 'wpt_table_row_generator' ) ){
         }
 
         //WILL BE USE FOR EVERY WHERE INSIDE ITEM
+        $column_array = get_post_meta( $table_ID, 'column_array' . $_device, true );
         $column_settings = get_post_meta( $table_ID, 'column_settings' . $_device, true);
+        
         /**
          * @Hook Filter: 
          * Here $table_column_keywords and $enabled_column_array are same Array Actually
+         * in shortcode_generator function $atts - here null
          */
+        $column_array = apply_filters( 'wpto_column_arr', $column_array, $table_ID, null, $column_settings, $table_column_keywords ); //Added at 2.9.8
         $column_settings = apply_filters( 'wpto_column_settings', $column_settings, $table_ID, $table_column_keywords ); //Added at 6.0.25 
-
+        
+        $product_type = isset( $basics['product_type'] ) && $basics['product_type'] == 'product_variation' ? true : false;
+        if( $product_type ){
+            $args = wpt_get_agrs_for_variable( $args );
+        }
+        
         /**
          * Adding Filter for Args inside Row Generator
          */
         $args = apply_filters( 'wpto_table_query_args_in_row', $args, $table_ID, false, $column_settings, false, false );
 
+        
         $product_loop = new WP_Query($args);
         $product_loop = apply_filters( 'wpto_product_loop', $product_loop, $table_ID, $args );
         /**
@@ -930,7 +908,7 @@ if( !function_exists( 'wpt_table_row_generator' ) ){
             shuffle($product_loop->posts);
         }
         $wpt_table_row_serial = (( $args['paged'] - 1) * $args['posts_per_page']) + 1; //For giving class id for each Row as well
-        if ( ( $product_loop->query['post_type'][0] == 'product_variation' && !empty( $product_loop->query['post__in']) && $product_loop->have_posts()) || ( $product_loop->query['post_type'][0] == 'product' && $product_loop->have_posts()) ) : while ($product_loop->have_posts()): $product_loop->the_post();
+        if (  $product_loop->have_posts() ) : while ($product_loop->have_posts()): $product_loop->the_post();
                 global $product;
 
                 $data = $product->get_data();
@@ -1082,7 +1060,7 @@ if( !function_exists( 'wpt_texonomy_search_generator' ) ){
         if( !$taxonomy_details ){
             return false;
         }
-        $label = apply_filters( 'wpto_searchbox_taxonomy_name', $taxonomy_details->labels->menu_name, $texonomy_keyword, $temp_number );//label;
+        $label = apply_filters( 'wpto_searchbox_taxonomy_name', $taxonomy_details->labels->menu_name, $taxonomy_details, $temp_number );//label;
         $label_all_items = $taxonomy_details->labels->all_items;
         $html .= "<div class='search_single search_single_texonomy search_single_{$texonomy_keyword}'>";
         $html .= "<label class='search_keyword_label {$texonomy_keyword}' for='{$texonomy_keyword}_{$temp_number}'>{$label}</label>";
@@ -1353,10 +1331,18 @@ if( !function_exists( 'wpt_search_box' ) ){
                $html .= wpt_texonomy_search_generator( $texonomy_name,$temp_number, $search_n_filter ); 
             }
         }
+
         $html .=  apply_filters('end_part_advance_search_box','',$table_ID);
-        $cutnt_link = get_page_link();
-        $style = isset( $_GET['table_ID'] ) ? "display:inline;": '';
-        $html .= '<a href="' . $cutnt_link . '" data-type="close-button" data-table_ID="' . $temp_number . '" id="wpt_query_reset_button_' . $temp_number . '" class="search_box_reset search_box_reset_' . $temp_number . '" style="' . $style . '">x</a>';
+        
+        /**
+         * Query by URL
+         */
+        if( isset( $config_value['query_by_url'] ) && $config_value['query_by_url'] ){
+            
+            $cutnt_link = get_page_link();
+            $style = isset( $_GET['table_ID'] ) ? "display:inline;": '';
+            $html .= '<a href="' . $cutnt_link . '" data-type="close-button" data-table_ID="' . $temp_number . '" id="wpt_query_reset_button_' . $temp_number . '" class="search_box_reset search_box_reset_' . $temp_number . '" style="' . $style . '">x</a>';
+        }
         
         $html .= '</div>'; //End of .search_box_singles
 
