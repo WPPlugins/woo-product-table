@@ -7,11 +7,11 @@
  * Author URI: https://profiles.wordpress.org/codersaiful/
  * Tags: woocommerce product list,woocommerce product table, wc product table, product grid view, inventory, shop product table
  * 
- * Version: 2.9.8
+ * Version: 3.0.0
  * Requires at least:    4.0.0
- * Tested up to:         5.8
+ * Tested up to:         5.8.1
  * WC requires at least: 3.0.0
- * WC tested up to: 	 5.6.0
+ * WC tested up to: 	 5.6.2
  * 
  * Text Domain: wpt_pro
  * Domain Path: /languages/
@@ -30,7 +30,7 @@ if( !defined( 'WPT_PLUGIN_BASE_FOLDER' ) ){
 }
 
 if( !defined( 'WPT_DEV_VERSION' ) ){
-    define( 'WPT_DEV_VERSION', '2.9.8.0' );
+    define( 'WPT_DEV_VERSION', '3.0.0.0' );
 }
 
 if( !defined( 'WPT_CAPABILITY' ) ){
@@ -335,7 +335,7 @@ class WPT_Product_Table{
      * 
      * @last_modified_date: September 5, 2021
      */
-    const MINIMUM_WPT_PRO_VERSION = '7.0.9';
+    const MINIMUM_WPT_PRO_VERSION = '7.0.7';
     
     
     /**
@@ -421,7 +421,7 @@ class WPT_Product_Table{
         $pro_version = isset( $installed_plugins[$pro_v_loc]['Version'] ) ? $installed_plugins[$pro_v_loc]['Version'] : false;
         if( $pro_installed && $pro_activated && version_compare( $pro_version, self::MINIMUM_WPT_PRO_VERSION, '<' )  ){
             add_action( 'admin_notices', [ $this, 'admin_notice_pro_version_need_update' ] );
-//            return;
+//            return;//as its remommneded. Thats why we have disabled it.
         }
         
         //Qty Plus/Minus Button Plugin Compulsory for Our Product Table Plugin
