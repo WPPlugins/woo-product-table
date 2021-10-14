@@ -32,8 +32,11 @@ if( !function_exists( 'wpt_shortcode_generator' ) ){
 
         $pairs = array( 'exclude' => false );
         extract( shortcode_atts( $pairs, $atts ) );
+        
+        $atts_id = isset( $atts['id'] ) && !empty( $atts['id'] ) ? (int) $atts['id'] : 0; 
+        $table_status = get_post_status( $atts_id );
 
-        if( isset( $atts['id'] ) && !empty( $atts['id'] ) && is_numeric( $atts['id'] ) && get_post_type( (int) $atts['id'] ) == 'wpt_product_table' ){
+        if( $atts_id && get_post_type( $atts_id ) == 'wpt_product_table' && $table_status == 'publish' ){
             $ID = $table_ID = (int) $atts['id']; //Table ID added at V5.0. And as this part is already encapsule with if and return is false, so no need previous declearation
             $GLOBALS['wpt_product_table'] = $ID;
             $_device = wpt_col_settingwise_device( $ID );
@@ -1019,7 +1022,7 @@ if( !function_exists( 'wpt_table_row_generator' ) ){
         else:
             //$html .= "<div class='wpt_loader_text wpt_product_not_found'>" . $config_value['product_not_founded'] . "</div>";
             ?>
-                        <div class='wpt_loader_text wpt_product_not_found'><?php echo wp_kses_post( $config_value['product_not_founded'] ); ?></div>
+                        <div class='wpt_product_not_found'><?php echo wp_kses_post( $config_value['product_not_founded'] ); ?></div>
             <?php
         endif;
 
