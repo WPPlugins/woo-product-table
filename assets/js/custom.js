@@ -7,8 +7,10 @@
 (function($) {
     'use strict';
     $(document).ready(function() {
-        
-       
+        var notice_timeout = 3000; //In mili second
+        if(WPT_DATA.notice_timeout){
+            notice_timeout = WPT_DATA.notice_timeout;
+        }
         
         //Select2
         if(typeof $('.wpt_product_table_wrapper .search_select').select2 === 'function' && $('.wpt_product_table_wrapper .search_select').length > 0 && WPT_DATA.select2 !== 'disable' ){
@@ -226,7 +228,7 @@
         /**
          * NoticeBoard Notice
          * To get/collect Notice after click on add to cart button 
-         * or after click on add_to_cart_selected
+         * or after click on 
          * 
          * @returns {undefined}
          */
@@ -239,24 +241,16 @@
                     action: 'wpt_print_notice'
                 },
                 success: function(response){
+                    var eachNoticeInnter = $(response);
+                    eachNoticeInnter.css('display','none');
                     if(response !== ''){
-                        noticeBoard.html(response);
-                        var boardHeight = noticeBoard.height();
-                        var boardWidth = noticeBoard.width();
-                        var windowHeight = $(window).height();
-                        var windowWidth = $(window).width();
-                        var topCal = (windowHeight - (boardHeight + 20))/2;
-                        var leftCal = (windowWidth - (boardWidth + 20))/2;
-                        noticeBoard.css({
-                            top: topCal + 'px',
-                            left: leftCal + 'px',
-                        });                        
-                        noticeBoard.fadeIn('slow');
+                        noticeBoard.prepend(eachNoticeInnter);
+                        eachNoticeInnter.fadeIn();  
+                        setTimeout(function(){
+                            eachNoticeInnter.fadeOut();
+                            eachNoticeInnter.remove(); 
+                        },notice_timeout); //Detault 3000
                     }
-                    var myTimeOut = setTimeout(function(){
-                        noticeBoard.fadeOut('medium');
-                        clearTimeout(myTimeOut);
-                    },2000);
                 },
                 error: function(){
                     console.log("Unable to load Notice");
@@ -266,7 +260,7 @@
             
         }
         
-        $('body').on('click','div.wpt_notice_board',function(){
+        $('body').on('click','div.wpt_notice_board>div',function(){
             $(this).fadeOut('fast');
         });
         
@@ -604,7 +598,11 @@
                     }else{
                         $( document.body ).trigger( 'added_to_cart' ); //This will solved for fast added to cart but it will no show view cart link.
                     }
-                    
+                    $( document.body ).trigger( 'added_to_cart' ); //Trigger and sent added_to_cart event
+                    $( document.body ).trigger( 'updated_cart_totals' );
+                    $( document.body ).trigger( 'wc_fragments_refreshed' );
+                    $( document.body ).trigger( 'wc_fragments_refresh' );
+                    $( document.body ).trigger( 'wc_fragment_refresh' );
                     /**
                      * If anyone want that Quantity will not return to min qty,
                      * Then use following filter
@@ -1145,7 +1143,20 @@
                     $('div.primary-navigation').html(response);
                     //setFragmentsRefresh( response );                    
                     //WPT_MiniCart();
-                    $( document.body ).trigger( 'added_to_cart', [ response.fragments, response.cart_hash, $('added_to_cart') ] );
+                    
+                    //The following code was here, we have changed in if statement
+                    //$( document.body ).trigger( 'added_to_cart', [ response.fragments, response.cart_hash, $('added_to_cart') ] );
+                    if(WPT_DATA.add_to_cart_view){
+                        $( document.body ).trigger( 'added_to_cart', [ response.fragments, response.cart_hash, $('added_to_cart') ] );
+                    }else{
+                        $( document.body ).trigger( 'added_to_cart' ); //This will solved for fast added to cart but it will no show view cart link.
+                    }
+                    
+                    $( document.body ).trigger( 'added_to_cart' ); //Trigger and sent added_to_cart event
+                    $( document.body ).trigger( 'updated_cart_totals' );
+                    $( document.body ).trigger( 'wc_fragments_refreshed' );
+                    $( document.body ).trigger( 'wc_fragments_refresh' );
+                    $( document.body ).trigger( 'wc_fragment_refresh' );
                     
                     currentAllSelectedButtonSelector.html(add_cart_text + ' [ ' + itemAmount + ' ' + config_json.add2cart_all_added_text + ' ]');
                     if(config_json.popup_notice === '1'){
@@ -1622,17 +1633,6 @@
             //filterTableRow(temp_number);
         });
         
-         $('body').on('click', 'input.wpt_check_universal,input.enabled.wpt_tabel_checkbox.wpt_td_checkbox', function() { //wpt_td_checkbox
-            var temp_number = $(this).data('temp_number');
-            var checkbox_type = $(this).data('type'); //universal_checkbox
-            if (checkbox_type === 'universal_checkbox') {
-                $('#table_id_' + temp_number + ' input.enabled.wpt_tabel_checkbox.wpt_td_checkbox:visible').prop('checked', this.checked); //.wpt_td_checkbox
-                $('input#wpt_check_uncheck_column_' + temp_number).prop('checked', this.checked);
-                $('input#wpt_check_uncheck_button_' + temp_number).prop('checked', this.checked);
-            }
-            var temp_number = $(this).data('temp_number');
-            updateCheckBoxCount(temp_number);
-        });
         
         function filterTableRow(temp_number){
             emptyInstanceSearchBox(temp_number);
@@ -1827,7 +1827,13 @@
         });
         
         function uncheckAllCheck(temp_number){
-            $('div.wpt_no_checked_table #table_id_' + temp_number + ' input.wpt_check_universal:checkbox,div.wpt_no_checked_table #table_id_' + temp_number + ' table input:checkbox').attr('checked',false);
+            var selectedCheckBox = $('#table_id_' + temp_number + ' input[type=checkbox]');
+            selectedCheckBox.each(function(){
+                if($(this).is(':checked')){
+                    $(this).trigger('click');
+                }
+            });
+            updateCheckBoxCount(temp_number);
         }
         
         /**
@@ -1998,6 +2004,7 @@
                 var temp_number = $(this).data('temp_number');
                 var config_json = getConfig_json( temp_number );
                 var key =  $(this).data('key');
+                //console.log(key);
                 var label =  $(this).data('label');
                 var taxArray = new Array();
                 var taxValArray = new Array();
@@ -2009,8 +2016,8 @@
                         tax = tax.replace(/\s/g, ' ');
 
                         tax = tax.split(',');
-
                         tax.forEach(function(item){
+                            item = item.trimStart(" ");
                             var taxDetails = item.split(':');
                             var taxID = taxDetails[0];
                             var taxValue = taxDetails[1];
@@ -2178,26 +2185,19 @@
      * Start code for Advance Version
      * Version: 5.3
      */
-    function Advance_NoticeBoard(notice){
+    function Advance_NoticeBoard(response){
+
         var noticeBoard = $('div.wpt_notice_board');
-         if(notice !== ''){
-            noticeBoard.append(notice);
-            var boardHeight = noticeBoard.height();
-            var boardWidth = noticeBoard.width();
-            var windowHeight = $(window).height();
-            var windowWidth = $(window).width();
-            var topCal = (windowHeight - (boardHeight + 20))/2;
-            var leftCal = (windowWidth - (boardWidth + 20))/2;
-            noticeBoard.css({
-                top: topCal + 'px',
-                left: leftCal + 'px',
-            });                        
-            noticeBoard.fadeIn('slow');
+        var eachNoticeInnter = $(response);
+        eachNoticeInnter.css('display','none');
+        if(response !== ''){
+            noticeBoard.prepend(eachNoticeInnter);
+            eachNoticeInnter.fadeIn();  
+            setTimeout(function(){
+                eachNoticeInnter.fadeOut();
+                eachNoticeInnter.remove(); 
+            },notice_timeout);//Default 3000
         }
-        var myTimeOut = setTimeout(function(){
-            noticeBoard.fadeOut('medium');
-            clearTimeout(myTimeOut);
-        },2000);
     }
     function WPT_BlankNotice(){
         var noticeBoard = $('div.wpt_notice_board');

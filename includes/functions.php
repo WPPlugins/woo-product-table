@@ -1610,3 +1610,37 @@ if( ! function_exists( 'wpt_get_agrs_for_variable' ) ){
     }
     
 }
+
+
+
+if( defined('B2BKING_DIR') && !function_exists( 'wpt_b2bking_plugin_integration' ) ){
+    
+    /**
+     * Integration with B2BKing — Ultimate WooCommerce Wholesale and B2B Solution
+     * plugin link: https://wordpress.org/plugins/b2bking-wholesale-for-woocommerce/
+     * 
+     * @since 3.0.2.0
+     * @author Saiful Islam<codersaiful@gmail.com>
+     * @author mlstolk https://github.com/mlstolk
+     * @link https://github.com/codersaiful/woo-product-table/pull/136
+     */
+    function wpt_b2bking_plugin_integration( $args ){
+
+        $user_id = get_current_user_id();
+
+        // if b2bking visibility is enabled
+        if (intval(get_option( 'b2bking_all_products_visible_all_users_setting', 1 )) !== 1){
+            if (intval(get_option('b2bking_disable_visibility_setting', 0)) === 0){
+
+                // set products to visible b2bking products (at group or user level)
+                $b2bking_visible_ids = get_transient('b2bking_user_'.$user_id.'_ajax_visibility');
+                $b2bking_visible_ids = $args['post__in'] && is_array( $args['post__in'] ) ? array_intersect($args['post__in'], $b2bking_visible_ids): $b2bking_visible_ids;
+                $args['post__in'] = $b2bking_visible_ids;
+            }
+        }
+
+        return $args;
+    }
+
+    add_filter( 'wpto_table_query_args', 'wpt_b2bking_plugin_integration' );
+}

@@ -156,7 +156,7 @@ if( !function_exists( 'wpt_configure_basic_part' ) ){
             <h3 class="with-background dark-background"><?php esc_html_e( 'Basic Settings', 'wpt_pro' );?></h3>
             <table class="ultraaddons-table">
                 <tbody>
-                    <tr class="table_disable_plugin_noti">
+                    <tr class="table_disable_plugin_noti" style="display:none;">
                         <th>
                             <label class="wpt_label wpt_disable_plugin_noti" for="wpt_disable_plugin_noti"><?php esc_html_e( 'Plugin Recommendation', 'wpt_pro' );?></label>
                         </th>
@@ -324,6 +324,7 @@ if( !function_exists( 'wpt_configure_basic_part' ) ){
                                 <option value="load_more_hidden" <?php wpt_selected( 'disable_loading_more', 'load_more_hidden', $current_config_value ); ?>><?php esc_html_e( 'Hide', 'wpt_pro' ); ?></option>
                                 <option value="normal" <?php wpt_selected( 'disable_loading_more', 'normal', $current_config_value ); ?>><?php esc_html_e( 'Show', 'wpt_pro' ); ?></option>
                             </select>
+                            <p class="warning"><?php echo sprintf(esc_html__( '%1$sLoad more will not work%2$s on WooCommerce shop, archive page or created shop archive page by any page builder. %1$sThis feature will only work on table page where table shortcode pasted.%2$s', 'wpt_pro' ), '<b>', '</b>'); ?></p>
                         </td>
                     </tr>
 
@@ -335,7 +336,7 @@ if( !function_exists( 'wpt_configure_basic_part' ) ){
                                 <option value="1" <?php wpt_selected( 'instant_search_filter', '1', $current_config_value ); ?>><?php esc_html_e( 'Show', 'wpt_pro' ); ?></option>
                                 <option value="0" <?php wpt_selected( 'instant_search_filter', '0', $current_config_value ); ?>><?php esc_html_e( 'Hide', 'wpt_pro' ); ?></option>
                             </select>
-                            <p><?php echo esc_html__( 'Only for Visible products of current table.', 'wpt_pro' ) ?></p>
+                            <p class="warning"><?php echo esc_html__( 'Only for viewable products of current table.', 'wpt_pro' ) ?></p>
                         </td>
                     </tr>
                     <tr class="<?php echo esc_attr( $user_can_edit ); ?>" > 
