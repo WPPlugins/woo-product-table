@@ -6,11 +6,12 @@ global $product;
 $attribute_keys  = array_keys( $attributes );
 $variations_json = wp_json_encode( $available_variations );
 $variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_json ) : _wp_specialchars( $variations_json, ENT_QUOTES, 'UTF-8', true );
+$variations_attr = is_string( $variations_attr ) ? $variations_attr : '';
 ?>
 
-<form class="variations_form cart" action="" method="post" enctype='multipart/form-data' data-product_id="<?php echo absint( $product->get_id() ); ?>" data-product_variations="<?php echo $variations_attr; // WPCS: XSS ok. ?>">
+<form class="variations_form cart" action="" method="post" enctype='multipart/form-data' data-product_id="<?php echo absint( $product->get_id() ); ?>" data-product_variations="<?php echo esc_attr( $variations_attr ); ?>">
 <?php if ( empty( $available_variations ) && false !== $available_variations ) : ?>
-        <p class="stock out-of-stock"><?php echo esc_html( apply_filters( 'woocommerce_out_of_stock_message', __( 'This product is currently out of stock and unavailable.', 'woocommerce' ) ) ); ?></p>
+        <p class="stock out-of-stock"><?php echo esc_html( apply_filters( 'woocommerce_out_of_stock_message', __( 'This product is currently out of stock and unavailable.', 'woo-product-table' ) ) ); ?></p>
 <?php else : ?>
         
         <div class="wpt_varition_section variations" data-product_id="<?php echo esc_attr( $product->get_id() ); ?>" data-temp_number="<?php echo esc_attr( $temp_number ); ?>">
@@ -39,16 +40,24 @@ $variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_j
                                 'product'   => $product,
                                 'id'        => esc_attr( $attribute_name . '_' . $product->get_id() ),
                                 'name'        => esc_attr( $attribute_name . '_' . $product->get_id() ),
-                                'show_option_none' => wc_attribute_label( $attribute_name ), // WPCS: XSS ok.
+
+                                /**
+                                 * @Hook wpt_variation_label Filter
+                                 * Adding content or text berore Variation Label,
+                                 * When not enabled third-parti plugin Support
+                                 * 
+                                 * @since 3.2.5.5
+                                 */
+                                'show_option_none' => apply_filters( 'wpt_variation_label', wc_attribute_label( $attribute_name ), $attribute_name, $product->get_id() ),
                         )
                 );
                 echo $show_label ? '</div>' : '';
                 
                 if( end( $attribute_keys ) == $attribute_name ){
                     if( $show_label ){
-                        echo wp_kses_post( apply_filters( 'woocommerce_reset_variations_link', '<div class="variation-wrapper reset"><a class="reset_variations" href="#">' . esc_html__( 'Clear', 'woocommerce' ) . '</a></div>' ) );
+                        echo wp_kses_post( apply_filters( 'woocommerce_reset_variations_link', '<div class="variation-wrapper reset"><a class="reset_variations" href="#">' . esc_html__( 'Clear', 'woo-product-table' ) . '</a></div>' ) );
                     }else{
-                        echo wp_kses_post( apply_filters( 'woocommerce_reset_variations_link', '<a class="reset_variations" href="#">' . esc_html__( 'Clear', 'woocommerce' ) . '</a>' ) );
+                        echo wp_kses_post( apply_filters( 'woocommerce_reset_variations_link', '<a class="reset_variations" href="#">' . esc_html__( 'Clear', 'woo-product-table' ) . '</a>' ) );
                     }
                 }
                 ?>
@@ -58,4 +67,4 @@ $variations_attr = function_exists( 'wc_esc_json' ) ? wc_esc_json( $variations_j
 <?php endif; ?>
 </form>
 <?php
-//do_action( 'wpt_action_variation', $product ); //Sepcially for Min Max Plugin
+do_action( 'wpt_action_variation', $product ); //Sepcially for Min Max Plugin

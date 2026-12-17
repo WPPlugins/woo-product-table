@@ -1,19 +1,30 @@
-=== Product Table for WooCommerce (wooproducttable) ===
-Contributors: codersaiful,codeastrology
-Donate link: https://codecanyon.net/item/woo-product-table-pro/20676867?ref=CodeAstrology&utm_source=WPT_Installed_DonateLink
-Tags: wc product table, wooproducttable,woocommerce product table, product table, wc table, quick order table, wholesale table, restaurants table
-Requires at least: 4.0.0
-Tested up to: 5.8.1
-Stable tag: 3.0.3
-Requires PHP: 5.6
+=== Product Table for WooCommerce ===
+Contributors: codersaiful,bizzplugin,mdibrahimk48, codeastrology
+Donate link: https://donate.stripe.com/4gw2bB2Pzdjd8mYfYZ
+Tags: woo product table, wc product table, woo table, woocommerce product table, product table
+Requires at least: 6.2
+Tested up to: 7.1
+Stable tag: 6.1.9
+Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Easily display your products as table by tiny shortcode. Such: [Product_Table id='1']. Support default editor, any Page Builder & Gutenberg.
+Helps you to display your products in a searchable table layout with filters.
 
 == Description ==
-Product Table plugin helps you to display your WooCommerce products in a searchable table layout with filters.  Add a table on any page or post via a shortcode. You can create tables as many as you want.
-Create a table for restaurant order systems, Online music sell, Mobile Wholesale, Course Booking, or Selling books any many more.
+
+[Doc](https://wooproducttable.com/documentation/) | [Demo Tables](https://demo.wooproducttable.com/) | [Get Premium](https://wooproducttable.com/pricing/) | [Try Premium Demo](https://demo.codeastrology.com/?demo=wpt)
+
+(**Woo Product Table**) Product Table plugin helps you to display your WooCommerce products in a searchable table layout with filters.  Add a table on any page or post via a shortcode. You can create tables as many as you want.
+Create a table for restaurant order systems, Online music sell, product Wholesale, Course Booking, or Selling books any many more. [Read more](https://wooproducttable.com)
+
+**Have a looks in short for Woo Product Table**
+
+https://www.youtube.com/watch?v=MUYXSMqiEn8
+
+**How to Create a WooCommerce Product Table**
+
+https://www.youtube.com/watch?v=yPjFmCHn36Y
 
 **Shortcode Example**
 
@@ -24,13 +35,21 @@ Create a table for restaurant order systems, Online music sell, Mobile Wholesale
 
 **[Visit Official Site](https://wooproducttable.com/#discount)**
 
-**Demo table list**
+👣 [List of Woo Product Table Plugin Features](https://wooproducttable.com/doc/gating-start/woo-product-table-plugin-features/)
+🔅 [How to create a WooCommerce Product Table?](https://wooproducttable.com/doc/gating-start/how-to-create-woocommerce-product-table/)
+🔅 [How to show product attributes in a different column and search box?](https://wooproducttable.com/doc/search-and-filter/show-product-attributes-in-different-column-and-search-box/)
+🔅 [How to sort products using tags or custom taxonomy?](https://wooproducttable.com/doc/search-and-filter/how-to-sort-products-using-tags-or-custom-taxonomy/)
+🔅 [How to display Table On Specific Archive page](https://wooproducttable.com/doc/table-options/display-table-on-specific-archive-page-category-tag-attribute-page/)
+🔅 [How to create an Online Book Store using Woo Product Table?](https://wooproducttable.com/doc/tutorials/create-an-online-book-store-using-woo-product-table/)
+🔅 [How to Add Custom Column Using Action and Filter Hooks?](https://wooproducttable.com/doc/advance-uses/how-to-add-custom-column-using-action-and-filter-hooks/)
+
+**Demo table list** 
 
 * [Advanced Search Table](https://demo.wooproducttable.com/demo-list/clean-blue-table-with-advanced-search/) <br>Our most valuable feature is search & filter. Customers can filter products by any taxonomy or attribute like products categories, tags, color, or size. Also can filter by any custom field data. Have an option to search from specific areas.
 
 * [A table on Single Variable Product Page](https://demo.wooproducttable.com/product/samsung-galaxy/) <br>If you select a table and enable 'Variation Table' then it will replace the default variation dropdown select options and will display that table on every variable product page.
 
-* [A table on an archive page.](https://demo.wooproducttable.com/shop/) <br>You can override the default archive page and display our table. 
+* [A table on an archive page.](https://demo.wooproducttable.com/shop/) <br>You can override the default archive page and display our table.  (Please note Product table will display products according to the WooCommerce default query and the Advance Search box is not available on the Archive page.)
 
 * [Product Variant In Separate Row](https://demo.wooproducttable.com/product-variant-in-separate-row/) <br>If you have variable products and you want to show every variation as a single product, this table is like that. 
 
@@ -60,10 +79,42 @@ Create a table for restaurant order systems, Online music sell, Mobile Wholesale
 * [Quotation Table](https://demo.wooproducttable.com/demo-list/send-your-quotation/) <br>Users can send quotations using our plugin. Here is the demo table for that.
 
 
-
 Please Visit our demo site to see all our demo tables. [All Demo](https://demo.wooproducttable.com/) 
 
-<h2>Our main features ( Pro and Free )</h2>
+**Customization of Table Data**
+Using filter hook, User able to change any TD data, using filter hook.<br>
+Example Code:<br>
+
+`add_filter('wpt_td_content', function($content, $Row, $column_key){
+  //$product_id = $Row->product_id;
+  //$product_id = $Row->td_keyword;
+  //var_dump($Row); //Checkout to get all others property of this $Row object.
+  if($column_key == '_price'){
+      $content = "BDT $content" . ' taka';
+  }
+  return $content;
+}, 10, 3);`
+
+[Filter and Action Hook list](https://wooproducttable.com/plugin-api/) 
+
+** 🏆Product Table Has Received 5 (⭐⭐⭐⭐⭐ ) Reviews. Let's See What Our Users Said:**
+
+🎉 Easy to Install and Configure – Great Support.<br>
+🎉 Best Product Table is a great plugin for WooCommerce.<br>
+🎉 Excellent plugin for wholesale stores.<br>
+🎉 Great Plugin with Loads of features<br>
+🎉 It is simple to use and has a lot of future for free.<br>
+
+**🥇🥇🥇 Success Stories of People We Are Proud to Know :**<br>
+👨 I just want to thank Code Astrology for helping me,set up the table and everything for the website. It looks really good. They've actually done some custom coding for me as well. And just all throughout the process of getting it sorted,it was easy. I could contact them with the tickets,and yeah,it worked really well. So thank you very much.<br>
+  — Alex K. O., Founder of KO Welding Pty Ltd.
+
+https://www.youtube.com/shorts/Qq8Ck8yqQ5U
+
+<h2>Our Main Features</h2>
+
+**WPML/Loco Translate/Multi Language**<br>
+Totally supported with WPML or any other Local language supported. here can use any plugin of multi language.
 
 **Drag and Drop**<br>
 We have a rich column list. Such as product Title, Attributes, thumbnails, quantity, short message, variation, and many more. Users can show or hide multiple columns with one click. Also easily can Change position by drag and drop. 
@@ -78,6 +129,9 @@ Our most valuable feature is search & filter. Customers can filter products by a
 This is an awesome feature of our plugin. you can display your table on your archive pages.
 You can display a table on every archive page or you can choose some specific archive pages to display specific tables. All you have to do is, select and turn on the table for archive pages. 
 
+**Variation Table for Variable Product**<br>
+Automatically or Manually show all variation as a table for Variable product. See: [Example 1](https://demo.wooproducttable.com/product/samsung-galaxy/), [Example 2](https://demo.wooproducttable.com/product-variation-table-with-product-details/), [Example 3](https://demo.wooproducttable.com/show-variation-name-in-a-single-column/)
+
 **Quick Cart Update**<br>
 Add a product to the cart, you don’t have to click any button anymore. You just need to update the quantity and that product will automatically add to the cart. The cart will auto-update by Increasing or decreasing quantity.
 
@@ -87,16 +141,40 @@ We have integrated our plugin with the necessary plugins. By default, it support
 **Export & Import**<br>
 This is an important feature of our table. You can easily create a table as it is shown on our demo site by importing that table’s encoded code. Also can export your table data as well. 
 
+**Export & Import**<br>
+Graphical Stock Status showing. Enable by on off button easily.
+
 **Developer Friendly**<br>
 We provide our plugin’s complete control to the developers. You can pass query arguments by shortcode attributes. We have tons of action and filter hooks, so you have the power to customize any of our plugin functionality.
 
 
 *Get help from our [documentation](https://wooproducttable.com/documentation/).*
 
+👉 [See Our Official GitHub Page Here](https://github.com/codersaiful/woo-product-table)
+
 Our [YouTube Playlist](https://www.youtube.com/channel/UCnrFzReNAohkHglbF91ZEYA/playlists).
 
 **Important feature ( Pro and Free )**
 
+* WPML/Loco Translate/Multi Language
+* Product Table to any page and where using shortcode.
+* Advance Search and filter option - Search from whole site
+* Multi-level Query to show product as table. such as: Category, taxonomy, tag, menu-order, price limit. Anything.
+* No need code edit knowledge
+* Table template feature 
+* Variation Table for Variable Product
+* Show custom field in table
+* Filter with custom field
+* Product search by sku 
+* Product filter by sku 
+* WooCommerce Product Table
+* Quick Order Table
+* WooCommerce Shop page as Table
+* WooCommerce Archive as Table
+* WooCommerce Category as Table
+* WooCommerce Tag as Table
+* WooCommerce Taxonomy as Table
+* Any type customization possible by Existing [Filter and Action hook](https://wooproducttable.com/plugin-api/).
 * Add custom column
 * Design columns individually 
 * Columns only for login user
@@ -117,8 +195,12 @@ Our [YouTube Playlist](https://www.youtube.com/channel/UCnrFzReNAohkHglbF91ZEYA/
 * Product Sorting by values 
 * Showing Popup Notices
 * Redirect to Checkout Page
+* WC Product Table Lite
+* woo product table
 
-**list of Integration plugin**
+💥💥💥 [Checkout Which Features Are Free And Which Are Not.](https://wooproducttable.com/pricing/)
+
+**🚩🚩🚩 list of Integration plugin**
 
 * Addons - UltraAddons Elementor Lite
 * Quantity Plus Minus Button for WooCommerce
@@ -138,19 +220,55 @@ To get Item's Template From Active Theme, Use following Directory.
 Suppose: Item name is price, than location/directory from theme will be:
 * `[YourTheme]/woo-product-table/items/price.php`
 
-**Have a looks in short**
+**MORE OPTIONS AND FLEXIBILITY IN CUSTOMIZING**<br>
+When accompanied by a product table , you can design every section and every column as you want. You can design each column individually too. Not only that, you can display multiple inner items inside one column, like price, quantity, category, and many more.<br>
+Columns can be easily changed by dragging and dropping. You can show or hide multiple columns with one click.<br>
+Actions and filter hooks allow developers to change or add code without editing core files. They are used extensively throughout WordPress and WooCommerce and are very useful to you.<br>
+👉 [Learn More](https://wooproducttable.com/doc/advance-uses/woo-product-table-hooks-actions-and-filters)  👈
 
-https://www.youtube.com/watch?v=ZloiY3NRmW8
+**YOU HAVE THE POWER**<br>
+With 31 predefined columns , you can use the Product Table in a way to control everything in your e-commerce. Shop Archive Override, Product Exclude/Include, Column Customization, Mini Cart, and controlling who can see your specific products on specific pages are just a few examples.<br>
+
+**PRE BUILD TEMPLATE**<br>
+There are over 16 different pre-made Product Table templates available, each of which gives a unique front-end experience. From that viewpoint, they have complete command and visibility. To make sure that customers can get the benefits of being in the product table, we have made sure that all of our templates are compatible with the front end.<br>
+ 
+**FAST, SECURE AND EASY**<br>
+With a Product Table Plugin, you can feel confident that your business processes will go quickly and easily. User-friendly and adaptable to all popular themes.<br>
+
+**Translation**<br>
+
+* French (Français) - fr_FR
+* Bengali (বাংলা) - bn_BD
+* German (Deutsch) - de_DE
+* German formal ( Deutsch (Sie) ) - de_DE_formal
+* Russian (Русский) - ru_RU
+* Ukrainian(Українська) - uk
+* Spanish(Español) - es_ES
+
+## Privacy Policy 
+Woo Product Table for WooCommerce by CodeAstrology uses [Appsero](https://appsero.com) SDK to collect some telemetry data upon user's confirmation. This helps us to troubleshoot problems faster & make product improvements.
+
+Appsero SDK **does not gather any data by default.** The SDK only starts gathering basic telemetry data **when a user allows it via the admin notice**. We collect the data to ensure a great user experience for all our users. 
+
+Integrating Appsero SDK **DOES NOT IMMEDIATELY** start gathering data, **without confirmation from users in any case.**
+
+Learn more about how [Appsero collects and uses this data](https://appsero.com/privacy-policy/).
 
 == Installation ==
 
-
 1. Upload the plugin files to the `/wp-content/plugins/woo-product-table` directory, or install the plugin through the WordPress plugins screen directly.
 2. Activate the plugin through the 'Plugins' screen in WordPress
-3. Use the PRODUCT TABLE -> Configure screen to configure the plugin's default setting.
+3. Go to Dashboard -> Product Table -> Add New -> Publish Post
+4. Copy the shortcode from Published post and Paste to your desired Page or anywhere. AND Enjoy Woo Product Table.
+5. From Dashboard -> Product Table -> Edit Table - You will get lot's of setting. Such: Column setting, Query setting, Search Box Setting etc.
+6. Use the PRODUCT TABLE -> Configure screen to configure the plugin's default setting. There are lot's of feature and Setting available over there.
 
 
 == Frequently Asked Questions ==
+
+= Menu Location =
+
+Dashboard -> Product Table -> Add New (Product Table or Shortcode). And paste your shortcode to desired page.
 
 = Why Product Table for WooCommerce? =
 
@@ -183,33 +301,497 @@ You can easily show specific category products. While creating new table click o
 
 == Screenshots ==
 
-1. Enabled table columns by checking the boxes
-2. Show/Hide columns on mobile and tablet devices
-3. Drag-n-drop ordering system for column's inners items
-4. WooCommerce Product Table with inner column items
-5. Restaurant menu with inner column items
-6. WooCommerce Product Table with top mini cart
-7. Enable/Disable columns by checking the boxes
-8. Basic query on table
-9. Set different types of conditions here
-10. Advanced search box with search from
-11. Add new custom taxonomy column 
-12. WooCommerce Product Table with pagination
-13. Clean WooCommerce Product Table
-14. Duplicate product table
-15. Popup notification
-16. Lots of popup notification
-17. WooCommerce product table with instant search
-18. WooCommerce default product image popup
-19. WooCommerce default product image popup
-20. Popup notification
-21. WooCommerce product table with Mini Filter
-22. Advanced Search Box
-23. WooCommerce product table with Mini Cart
-24. Auto Selected Checked Table – Automatically All Item Selected
-25. Manually responsive for mobile devices
+1. Example of Woo Product Table - Blue Design Template
+2. Example of Woo Product Table - Red Design Template
+3. Filter and Search Box Example
+10. Template Selection list on Dashboard
 
 == Changelog ==
+
+= 6.1.9 =
+* Security: Fixed unauthenticated SQL Injection via the "args[date_query]" parameter of the table AJAX request (wpt_load_both). Credit: Mohamed Amgad Khater (mamgad) via Wordfence.
+* Security: AJAX "args" are now allowlisted and sanitized (only search, order, on-sale, tax_query and meta_query are accepted) before reaching WP_Query.
+* Security: Custom message field is now cleaned by one shared function (plain text only, 200 characters limit) in every add to cart path. Limit can be changed with the "wpt_custom_message_max_length" filter.
+* Code optimized.
+* Pro 10.0.1: Security: Cascade filter AJAX request now accepts only allowlisted and sanitized "args" (same fix as above). Requires this free version 6.1.9 or later.
+
+= 6.1.8 =
+* Security: Fixed Cross Site Scripting (XSS) issue in the "Add all selected to cart" AJAX action. Credit: Kanokwut Thanadkarn (BMSP) via Patchstack.
+* Security: Nonce check added for multiple add to cart AJAX request.
+* Security: Variation attributes are now accepted only for a real variation of the variable product, with the product's own attributes. Everything else is dropped.
+* Security: additional_json is sanitized, and cart meta filter no longer receives the raw request array.
+* Code optimized.
+
+= 6.1.7 =
+* New: Live Preview added.
+* Update: Dashboard design updated.
+* Code optimized.
+
+= 6.1.5 =
+* Try live demo link updated to new demo site.
+* Bug fixed and code optimized.
+
+= 6.1.4 =
+* Bug fixed and code optimized.
+
+= 6.1.3 =
+* Bug fixed and code optimized.
+
+= 6.1.2 =
+* Fix: Resolved an issue where using the checkbox column to add products to the cart ignored the user-entered quantity and defaulted to 1 item.
+* Bug fixed and code optimized.
+
+= 6.1.1 =
+* Fix: Resolved an issue where saving settings redirected the user back to the first tab.
+* Fix: Fixed stock status filtering issue where out-of-stock products were still displayed when filtering by "In Stock"
+* Bug fixed and code optimized.
+
+= 6.1.0 =
+* Fixed: Expanded column sort descending issue fixed.
+* Bug fixed and code optimized.
+
+= 6.0.8 & 6.0.9 =
+* Added: New filter hook added for table row. Hook name: `wpt_tr_content`.
+* Tested with latest WooCommerce version.
+* Tested with latest WordPress version.
+* Bug fixed and code optimized.
+
+= 6.0.7 =
+* Fixed: Layout issue.
+* Code optimized for better performance and security.
+* Bug fixed
+
+= 6.0.6 =
+* Promotional offer has been removed totally.
+* Code optimized for better performance and security.
+* Bug fixed
+
+= 6.0.4 & 6.0.5 =
+* Optimized: Code optimized for better performance and security.
+* Tested with latest WooCommerce version.
+* Tested with latest WordPress version.
+* Bug fixed
+
+= 6.0.3 =
+* Updated: Tested with latest WooCommerce version.
+* Updated: Tested with latest WordPress version.
+* Design optimized and some minor bug fixed.
+* Bug fixed
+
+= 6.0.2 =
+* Default search box will stay select for Old Table.
+* Bug fixed. 
+
+= 6.0.1 =
+* Added: Modern Checkbox filter.
+* Code Optimized
+* Bug fixed
+
+= 6.0.0 =
+* Tested with latest WooCommerce
+* Tested with latest WordPress
+* Added: New Design Template Yellow
+* Added: CSS Variable support for table design.
+* Bug fixed
+
+
+= 5.1.1 =
+* Added: Option to choose columns for export in Export & Import tab.
+* Code Optimized
+* Bug fixed
+
+= 5.1.0 =
+* Fixed: Table export issue fixed.
+* Fixed: Total column issue fixed.
+* Added: Option to choose columns for export.
+* Improved: Table export functionality improved.
+
+= 5.0.9 =
+* Added: Table export as PDF,
+* Added: Table export as XLSX,
+* Added: Table export as ODS,
+* Added: Table export as XML,
+* Added: Table export as HTML,
+* Added: Table export as JSON,
+* Improved: Table export as CSV with UTF-8 BOM,
+* Tested with latest WooCommerce version.
+* Tested with latest WordPress version.
+
+= 5.0.8 =
+* Fixed: Elementor widget shortcode detection issue fixed.
+* Improved: Enqueue assets only when shortcode is found in post content.
+* Added: Check for shortcode in post content using strpos function to load assets.
+* Fixed: Undefined variable $shortCodeText issue fixed. #398
+* Tested with latest WooCommerce version.
+* Tested with latest WordPress version.
+
+= 5.0.7 =
+* textdomain issue fixed on latest WordPress.
+* Fixed: Search button text issue fixed. #371
+* Tested with latest WooCommerce version.
+* Tested with latest WordPress version.
+
+= 5.0.6 =
+* Tested with latest WooCommerce version.
+* Single Variation issue fixed.
+* Bug fixed
+
+= 5.0.5 =
+* Gutenberg Block added for Multiple product Table Tabs.
+* Bug fixed 
+
+= 5.0.4 =
+* Gutenberg Block added for Product Table shortcode.
+* Menu icon has been changed.
+* Code Optimized
+* Bug fixed 
+
+= 5.0.3 =
+* Custom Column adding issue fixed in new version.
+* Code Optimized
+* Bug fixed 
+
+= 5.0.2 =
+* Tested with latest WooCommerce version 9.8.5
+* Tested with latest WordPress version 6.8.1
+* Fixed: Vulnerability issue fixed.
+* Added: new column Tick sign added for showing status of add to cart button event.
+* Code Optimized
+* Bug fixed 
+
+= 5.0.1 =
+* Fixed: Column arranging issue from dashboard issue has been fixed.
+* Code Optimized
+* Bug fixed 
+
+= 5.0.0 =
+* Tested with latest WordPress version 6.8.1
+* Fixed: Vulnerability issue fixed.
+* Speed optimized.
+* Sanitize input data.
+* Added: nonce security added for all type form submit.
+* UI design updated.
+* Changed: Configure menu has change to "Settings" menu.
+* Fixed: Table column's number sorting issue for floating number has been fixed.
+* Remove all type unnesesarry comment.
+* Remove all type unnesesarry code.
+* Code Optimized
+* Bug fixed 
+
+= 4.0.2 =
+* Tested with latest WordPress version 6.8
+* Fixed: Instance search issue has been fixed.
+* Code Optimized
+* Bug fixed 
+
+= 4.0.1 =
+* Vulnerability issue fixed.  
+* Code Optimized
+* Bug fixed 
+
+= 3.5.7 =
+* *Fixed: Live demo link fixed.
+* Fixed: Table column's number sorting issue for floating number has been fixed.
+* Code Optimized
+* Bug fixed 
+
+= 3.5.6 =
+* Code Optimized
+* Bug fixed 
+
+= 3.5.4 & 3.5.3 =
+* Added: two new action hook added 'wpt_load', 'wpt_loaded'.
+* Compatibility check with latest WooCommerce version.
+* Compatibility check with latest WordPress version.
+* Fixed: textdomain issue fixed on latest WordPress.
+* Bug fixed 
+
+= 3.5.2 =
+* Fixed: fixed 'var_dump_table' security issue.
+* Bug fixed 
+
+= 3.5.1 =
+* Fixed: Avada Form Entries table issue fixed.
+* Fixed: behaviour normal issue has been fixed.
+
+= 3.5.0 =
+* Fixed: Quote Request premium version issue fixed.
+* Fixed: variation title issue fixed.
+* Bug fixed 
+* Code Optimized
+
+= 3.4.9 =
+* Fixed: YITH qutoe request button quantity issue solved.
+* Variation List showing on Shop Page for Variable product issue has been fixed
+* Fixed: last-active-tab issue has been fixed.
+* Fixed: variation default image issue has been fixed.
+* Bug fixed 
+* Code Optimized
+
+= 3.4.8 =
+* Bug fixed 
+* Code Optimized
+
+= 3.4.7 =
+* Fixed: added to cart block notice text color issue fixed.
+* Fixed: pagination issue for some specific theme has been fixed. 
+* Added: New filter hook added for Table Row and inner Item. hook: `wpt_td_content`.
+* Added: New filter hook added for Inner Item. hook: `wpt_item_content`.
+* Fixed: Search Result has been fixed based on 'relevance'.
+* Fixed: Sorting Icon fixed and updated to latest icon.
+* Added: Displaying table without atts - feature added. It's actually for sample table.
+* Bug fixed 
+* Code Optimized
+
+= 3.4.6 =
+* Fixed: Asc/Desc icon fixed (Table Title)
+* Fixed: additional_json issue on all selected item add has been fixed.
+* Admin area organized and Optimized.
+* Removed: Black Friday offer notice has been removed.
+
+= 3.4.5 =
+* Added: new filter hook for description colun has been added. `wpto_product_description` filter added. [Code Example](https://gist.github.com/codersaiful/6053bf6b2160b90144fef9748ef28e5c)
+* Fixed: JavaScript confliction issue fixed.
+* Bug fixed 
+* Code Optimized
+
+= 3.4.4 =
+* Added: new column/item added name: Buy Link.
+* Compatibility: Compabile with HPOS.
+* Bug Fixed.
+
+= 3.4.3 =
+* Speed optimized for product table using shortcode.
+* Plugin init loaded on 'plugins_loaded' hook
+* Fixed: sku search issue fixed for variable and variation product.
+* Fixed: conditional checkbox and conditional Add to cart button - issue fix for All to cart all selected.
+* Bug fixed 
+* Code Optimized
+
+= 3.4.2 =
+* Added: new filter hook `wpt_subtotal_text` added for Subtotal text of footer cart.
+* Added: Footer added sub total and line total with class markup, so that user can easily handle.
+* Added: Live Chatbox Disable button/Option added 
+* Improved: Dashboard/Backend Design improvement.
+* Fixed: SKU changed for variation product when selected 3rd Party plugin supported - issue fixed.
+* Fixed: variation default price issue solve
+* Fixed: on mini filter trigger, hide pagination.
+* Fixed: on mini filter trigger, added not found message, if not found any product. 
+* optimize custom css loading
+
+= 3.4.1 =
+* Notice removed 
+* Code Optimized
+
+= 3.4.0 =
+* Fixed: wpml issue fixed when not select any taxonomy on query. 
+* Bug Fixed 
+* Code Optimized
+
+= 3.3.9 =
+* Bug Fixed 
+* Code Optimized
+
+= 3.3.8 =
+* Fixed the issue: 'Deprecated: Required parameter $parent_keyword follows optional parameter $items'
+* `wpt_fragents_loaded` js trigger added when fragment will be load.
+* query_by_url issue has been solved.
+* variation,tag,category,taxonomy column is available for variation column. (Some Pro Feature)
+* Fixed: Table Head sorting issue on variable product - has been solved
+* Fixed: Total column issue on Variable product has been solved.
+* Code Optimized
+
+= 3.3.7 =
+* select2 issue has been solved
+* Code Optimized
+* Bug fixed
+* New feature (Variable Product Exclude include) - Pro feature
+* Audio issue has been solved - Pro Feature
+
+= 3.3.6 =
+* Added: Now free version is compatible with [WeDevs_Dokan](https://wooproducttable.com/combability-list/) plugin.
+* New language added - Croatian
+* Diaplay column label in mobile issue solved
+* Added: Polish Translated file added for frontend. Piotr helped us to translate Polish Language.
+* remove trigger - removed_from_cart
+* Add Collapse/Expand option on Design and configure page
+* Added: Ukrainian(Українська) translated file added for frontend.
+* Added: Spanish(Español) translated file added for frontend helped by *Lucas*.
+
+= 3.3.5 =
+* Fixed: Spelling issue solved. Helped by [tanyabouman](https://github.com/tanyabouman) - his pull request [#254](https://github.com/codersaiful/woo-product-table/issues/254)
+* Added: French (Français) Translated file added for frontend. Helped us [ozapp.app](https://ozapp.app/) to translate French Language.
+* Added: Russian (Русский) Translated file added for frontend. Helped us [Vasiliy Kotov](https://www.linkedin.com/in/vasiliy-kotov-10542b47/) to translate Russian Language.
+* Added: Bangla (বাংলা) translated file added for frontend.
+* Added: German(Deutsch) translated file added for frontend.
+* Added: German formal ( Deutsch (Sie) ) translated file added for frontend.
+* Bug Fixed 
+* Code Optimized 
+* Language File Upload
+
+
+= 3.3.4 =
+* Fixed: Only custom field search box issue solved
+* New Filter Hook Added for footer cart.
+* Added: Checkout page auto update
+* Added: javascript event trigger: `update_checkout` of WooCommerce Added.
+* Bug Fixed 
+* Code Optimized 
+* Language File Upload
+
+= 3.3.2 and 3.3.3 =
+* Load More disable not working - issue fixed.
+* Advance Whole Search and normal search issue fixed.
+* Infinite Scroll Added in Pro and Fixed issue.
+* Action/Add to cart column flex wrap issue fixed when action column as inside item.
+* Column Sorting issue when Audio player has been fixed.
+* Input Box min quantity was 0, currently set 1 by default.
+* Bug Fixed 
+* shortcode-ajax.php optimized and organized
+
+= 3.3.1 =
+* Speed optimized.
+* Bug Fixed 
+* Search issue fixed.
+
+= 3.3.0 =
+* Fixed: Minicart image's issue solved.
+* Fixed: Instance Search Issue fixed on new version.
+* Bug Fixed.
+
+= 3.3.0 =
+* Fixed: All selected checkbox issue on pagination - has been solved.
+* Fixed: Error: `Uncaught Error: Call to a member function get_id() on null` issue has been fixed. Help us [signosis](https://github.com/signosis) to findout that issue by creating a Github issue [#254](https://github.com/codersaiful/woo-product-table/issues/254).
+* Fixed: Resave issue fixed.
+* Fixed: Mini-filter issue 
+
+= 3.2.7 =
+* Ajax Save option fixed.
+* Ajax add to cart event trigger fix
+
+= 3.2.6 =
+* Fixed: Product Exlude not working issue has solved.
+
+= 3.2.5 =
+* Added: Auto Responsive Handle/switch added from Edit Product Table -> Column Setting -> On/Off Switch
+* Added: Table Statsbar message customizeable/Translateable from Option Tab.
+* Fixed: Variable Table showing poistion issue has been fixed.
+* Bug Fixed: tag or markup display on table issue fixed
+* Column Sorting for each column
+* Atractive and Modern responsive
+* `New Minicart` added for Table.
+* `text_with_number` sorting issue has been solved
+* Added: Search from whole site option added for Advance Search Box.
+* Added: Hide input of Advance search box option added.
+* Fixed: Description column added using shortcode of wp.
+
+= 3.2.4 =
+* Bug Fixed: Icon/Font-Icon confliction issue has been solved.
+* Bug Fixed: Pagination saving issue fixed
+* Bug Fixed: Instance Search updated
+* Changed: WPML area for Tab's String has transferred to Option Tab.
+* Added: Live support service from plugin setting page.
+* Added: Inside Item handle feature/ edit feature added like a modal.
+* Added: Auto Responsive Label Issue has been solved
+* Added: Quick Quantity enable on keyup
+* Added: Total Price change on quick quantity Change on keyup.
+
+= 3.2.3 =
+  * Big Data not saving issue fixed
+  * Data Form Saving Optimized
+  * Bug Fix
+
+= 3.2.2 =
+  * Undefine post_status issue fixed of Table Preview page.
+  * Class name issue fixed on Table preview page
+  * Import Issue fixed
+  * Big Data/Saving Optimized
+  * Bug Fixed
+
+= 3.2.1 =
+  * Fixed: Soring issue solved for any number type content
+  * Added: convert a column for numerical sorting. need to add class `text_with_number` for column 
+  * Bug Fixed
+  * Code Optimized
+
+= 3.1.9 =
+  * Fixed: Pagination on Advance Search issue has been solved.
+  * Added: DataTable added as new features.
+  * Changed: Dashboard Table Edit -> tab has been changed.
+  * Fixed: pagination sorting issue fixed.
+  * Added: wp force added for supporting other thirdparty plugin.
+  * Fixed: checkbox issue for thirdparty Plugin support.
+  * Fixed: Search Issue
+  * Changed: By default Advance search enabled in Pro version.
+
+= 3.1.8 =
+  * New filter Added `wpto_search_box_basics` for search box of Advance
+  * Search and Filter bug fixed andded advance features.
+  * Empty Cart buttin fixed.
+  * Fontello added. Some cutom icon added to our table.
+  * Added Action_Hook wpt_load for staring product table anywhere.
+  * Added Action_Hook wpt_after_table at the end product table anywhere.
+
+= 3.1.7 =
+  * Audio file issue fixed in table.
+
+= 3.1.6 =
+  * WPML Full Support
+  * Advance Search's Dropdown Placeholder content change feature added from Configuration Page or Tab.
+  * Bug Fix
+  * More Theme Compatible fix.
+
+= 3.1.5 =
+  * Spelling fixed on some place.
+  * Bug Fix
+
+= 3.1.4 =
+  * Spelling fixed on some place.
+  * Bug Fix
+
+= 3.1.3 =
+  * Bug Fix
+
+= 3.1.2 =
+  * Fix: Save Change button issue fixed
+  * Bug Fix
+
+= 3.1.1 =
+  * Fixed: thub variation and title variation not saving issue fixed
+  * Fixed: Not showing product count on add to cart button for variation
+
+= 3.1.0 =
+ * Fixed: Data not saving issue fixed.
+ * Fixed: PHP Notice - Undefined property: WC_Order_Item_Product::$legacy_values
+ * New Feature: Advanced Action column Added
+ * New Feature: Quantity Show on third party plugin support
+ * New Feature: Total column works on third party plugin support
+ * and many other small issue fixed based on customer feedback and suggestions.
+
+= 3.0.9 =
+ * Variation table position controller
+ * Bug Fix
+
+= 3.0.8 =
+ * CSS issue solved
+ * Bug Fix
+
+= 3.0.7 =
+ * Fixed: YITH Quote Request Premium button issue has been solved.
+ * Fixed: Auto Responsive - column label show hide issue solved.
+ * Fixed: Rating Notice issue solved.
+ * CSS issue solved
+ * Bug Fix
+
+= 3.0.6 =
+ * Fixed: Fullwidth table issue has been fixed.
+
+= 3.0.5 =
+ * New filter added for user rating option  `add_filter('wpto_user_rating_notice','__return_false');`
+ * User Rating notice disable option in Configure Page. [Dashboard->Product Table -> Configure -> Disable Rating Notice]
+
+= 3.0.4 =
+ * custom field display issue for variable product
 
 = 3.0.3 =
  * Fixed: Mini Filter issue (not showing all tag/taxonomy) has been fixed.

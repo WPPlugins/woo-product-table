@@ -38,7 +38,7 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
 	 * @return string Widget title.
 	 */
 	public function get_title() {
-		return __( 'Woo Product Table', 'wpt_pro' );
+		return __( 'Woo Product Table', 'woo-product-table' );
 	}
 
 	/**
@@ -66,6 +66,8 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
 	 * @return array Widget categories.
 	 */
 	public function get_categories() {
+        if( defined('ULTRA_ADDONS_VERSION') ) return ['general'];
+
 		return [ 'basic' ];
 	}
 
@@ -113,7 +115,7 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
 		<?php
             }else{
                 echo '<h2 class="wpt_elmnt_select_note">';
-                echo esc_html__( 'Please select a Table.', 'wpt_pro' );
+                echo esc_html__( 'Please select a Table.', 'woo-product-table' );
                 echo '</h2>';
             }
 	}
@@ -122,7 +124,7 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                 $this->start_controls_section(
 			'general',
 			[
-				'label' => __( 'General', 'wpt_pro' ),
+				'label' => __( 'General', 'woo-product-table' ),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -142,7 +144,7 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                     $id = get_the_id();
                     $table_options[$id] = get_the_title();
                     endwhile;
-                    //$table_options[''] = esc_html__( 'Please Choose a Table', 'wpt_pro' );
+                    //$table_options[''] = esc_html__( 'Please Choose a Table', 'woo-product-table' );
                 else:
                     $table_options = false;
                     //Controls_Manager::HEADING
@@ -150,12 +152,11 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                 
 		
                 wp_reset_postdata();
-                wp_reset_query();
                 if( $table_options && is_array( $table_options ) ){
                     $this->add_control(
                             'table_id',
                             [
-                                    'label' => __( 'Table List', 'wpt_pro' ),
+                                    'label' => __( 'Table List', 'woo-product-table' ),
                                     'type' => Controls_Manager::SELECT,
                                     'options' => $table_options,
                                     //'default' => '',
@@ -165,10 +166,10 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                     $this->add_control(
                             'table_edit',
                             [
-				'label' => __( 'Additional Info', 'wpt_pro' ),
+				'label' => __( 'Additional Info', 'woo-product-table' ),
 				'type' => Controls_Manager::RAW_HTML,
 				'raw' => sprintf( 
-                                        __( 'Edit your %sTable%s.', 'wpt_pro' ), 
+                                        __( 'Edit your %sTable%s.', 'woo-product-table' ), 
                                         '<a href="' . esc_attr( admin_url( 'post.php?post=' . $table_ID . '&action=edit&classic-editor' ) ) . '">',
                                         '</a>'
                                         ),
@@ -177,16 +178,17 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                     );
                     //***************************************/
                 }else{
-                    $wpt_extra_msg = __( 'There is not founded any table to your. ', 'wpt_pro' );
+                    $wpt_extra_msg = __( 'There is no table found to your. ', 'woo-product-table' );
                 }
                 
                 $this->add_control(
                         'table_notification',
                         [
-                            'label' => __( 'Additional Information', 'wpt_pro' ),
+                            'label' => __( 'Additional Information', 'woo-product-table' ),
                             'type' => Controls_Manager::RAW_HTML,
                             'raw' => $wpt_extra_msg . sprintf( 
-                                    __( 'Create %sa new table%s.', 'wpt_pro' ), 
+                                    /* translators: 1: open anchor tag, 2: close anchor tag */
+                                    __( 'Create %1$sa new table%2$s.', 'woo-product-table' ), 
                                     '<a href="' . admin_url( 'post-new.php?post_type=wpt_product_table' ) . '">',
                                     '</a>'
                                     ),
@@ -207,7 +209,7 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
             $this->start_controls_section(
                 'thead',
                 [
-                    'label'     => esc_html__( 'Table Head', 'medilac' ),
+                    'label'     => esc_html__( 'Table Head', 'woo-product-table' ),
                     'tab'       => Controls_Manager::TAB_STYLE,
                 ]
             );
@@ -219,17 +221,17 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                             'global' => [
                                     'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
                             ],
-                            'selector' => '{{WRAPPER}} table.wpt_product_table thead tr th',
+                            'selector' => '{{WRAPPER}} .wpt-table-tag.wpt_product_table thead tr th',
                     ]
             );
 
             $this->add_control(
                 'thead-color',
                 [
-                    'label'     => __( 'Color', 'medilac' ),
+                    'label'     => __( 'Color', 'woo-product-table' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} table.wpt_product_table thead tr th' => 'color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table thead tr th' => 'color: {{VALUE}}',
                     ],
                     'default'   => '#ffffff',
                 ]
@@ -238,10 +240,10 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
             $this->add_control(
                 'thead-bg-color',
                 [
-                    'label'     => __( 'Background Color', 'medilac' ),
+                    'label'     => __( 'Background Color', 'woo-product-table' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} table.wpt_product_table thead tr th' => 'background-color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table thead tr th' => 'background-color: {{VALUE}}',
                     ],
                     'default'   => '#0a7f9c',
                 ]
@@ -265,7 +267,7 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
             $this->start_controls_section(
                 'tbody',
                 [
-                    'label'     => esc_html__( 'Table Body', 'medilac' ),
+                    'label'     => esc_html__( 'Table Body', 'woo-product-table' ),
                     'tab'       => Controls_Manager::TAB_STYLE,
                 ]
             );
@@ -278,10 +280,10 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
                                     'default' => Global_Typography::TYPOGRAPHY_PRIMARY,
                             ],
                             'selectors' => [
-                                '{{WRAPPER}} table.wpt_product_table tbody tr td',
-                                '{{WRAPPER}} table.wpt_product_table tbody tr td a',
-                                '{{WRAPPER}} table.wpt_product_table tbody tr td p',
-                                '{{WRAPPER}} table.wpt_product_table tbody tr td div',
+                                '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag',
+                                '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag a',
+                                '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag p',
+                                '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag div',
                             ],
                     ]
             );
@@ -289,12 +291,12 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
             $this->add_control(
                 'tbody-text-color',
                 [
-                    'label'     => __( 'Text Color', 'medilac' ),
+                    'label'     => __( 'Text Color', 'woo-product-table' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} table.wpt_product_table tbody tr td' => 'color: {{VALUE}}',
-                        '{{WRAPPER}} table.wpt_product_table tbody tr td p' => 'color: {{VALUE}}',
-                        '{{WRAPPER}} table.wpt_product_table tbody tr td div' => 'color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag' => 'color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag p' => 'color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag div' => 'color: {{VALUE}}',
                     ],
                     'default'   => '#535353',
                 ]
@@ -303,10 +305,10 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
             $this->add_control(
                 'tbody-title-color',
                 [
-                    'label'     => __( 'Product Title Color', 'medilac' ),
+                    'label'     => __( 'Product Title Color', 'woo-product-table' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} table.wpt_product_table tbody tr td .product_title a' => 'color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag .product_title a' => 'color: {{VALUE}}',
                     ],
                     'default'   => '#000',
                 ]
@@ -316,10 +318,10 @@ class WPT_Elementor_Widget extends \Elementor\Widget_Base{
             $this->add_control(
                 'tbody-bg-color',
                 [
-                    'label'     => __( 'Background Color', 'medilac' ),
+                    'label'     => __( 'Background Color', 'woo-product-table' ),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} table.wpt_product_table tbody tr td' => 'background-color: {{VALUE}}',
+                        '{{WRAPPER}} .wpt-table-tag.wpt_product_table .wpt-tbody-tag .wpt-td-tag' => 'background-color: {{VALUE}}',
                     ],
                     //'default'   => '#fff',
                 ]

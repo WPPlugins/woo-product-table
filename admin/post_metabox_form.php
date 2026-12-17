@@ -7,56 +7,80 @@
      * this $tab_arry will define, how much tab and tab content
      */
     $tab_array = array(
-        'column_settings'   => __( "Column", 'wpt_pro' ),
-        'basics'            => __( 'Basics', 'wpt_pro' ),
-        'table_style'       => sprintf(__( 'Design %sPro%s', 'wpt_pro' ), '<i class="wpt_pro_badge">', '</i>' ),
-        'conditions'        => __( 'Conditions', 'wpt_pro' ),
-        'search_n_filter'   => __( 'Search & Filter','wpt_pro' ),
-        //'responsive'   => __( 'Responsive', 'wpt_pro' ),
-        //'mobile'            => __( 'Mobile Issue', 'wpt_pro' ), //@todo NO need, this line also will remove in next vertion
-        'config'            => sprintf(__( 'Configuration %sPro%s', 'wpt_pro' ), '<i class="wpt_pro_badge">', '</i>' ),
+        'column_settings'   => __( 'Column', 'woo-product-table' ),
+        'query'            => __( 'Query', 'woo-product-table' ),
+        // 'basics'            => __( 'Basics', 'woo-product-table' ), //Has removed @version 3.1.9.5
+        'table_style'       => __( 'Design', 'woo-product-table' ),
+        'options'            => __( 'Options', 'woo-product-table' ),
+        // 'conditions'        => __( 'Extra Options', 'woo-product-table' ), //Has removed @version 3.1.9.5
+        'search_n_filter'   => __( 'Search & Filter','woo-product-table' ),
+        'config'            => __( 'Configuration', 'woo-product-table' ),
     );
     $tab_array = apply_filters( 'wpto_admin_tab_array', $tab_array, $post );
     
     $supported_css_property = array(
-        'color'        =>  'Text Color',
-        'background-color'=>'Background Color',
-        'border'=>'Border',
-        'text-align'=>'Text Align',
-        'vertical-align'=>'Vertical Align',
+        'color'        =>  __( 'Text Color', 'woo-product-table' ),
+        'background-color'=>__('Background Color' , 'woo-product-table' ),
+        'border'=>__('Border' , 'woo-product-table' ),
+        'text-align'=>__('Text Align' , 'woo-product-table' ),
+        'vertical-align'=>__('Vertical Align' , 'woo-product-table' ),
+        'width' => 'Column/Item width',
+        'height' => 'Column/Item Height',
+        'font-size' => 'Font or Text Size',
+        'font-style' => 'Font Style',
+        'font-weight' => 'Font Weight',
+        'padding' => 'Element Padding',
+        'margin' => 'Element Margin',
     );
     $supported_css_property = apply_filters( 'wpto_supported_css_property', $supported_css_property, $tab_array, $post );
 
-    
-    $supported_terms    = array(
-        'product_cat'       =>  __( 'Product Categories', 'wpt' ),
-        'product_tag'       =>  __( 'Product Tags', 'wpt' ),
+    $supported_terms = $temp_basics_terms    = array(
+        'product_cat'       =>  __( 'Product Categories', 'woo-product-table' ),
+        'product_tag'       =>  __( 'Product Tags', 'woo-product-table' ),
     );
     $supported_terms    = apply_filters( 'wpt_supported_terms', $supported_terms, $tab_array, $post  );
 
+    $supported_terms    = array_merge( $temp_basics_terms, $supported_terms );
+    
     $additional_variable = array(
         'tab_array' => $tab_array,
         'css_property' => $supported_css_property,
     );
     $additional_data = apply_filters( 'wpto_additional_variable', $additional_variable, $post );
     
-    echo '<nav class="nav-tab-wrapper">';
-    $active_nav = 'nav-tab-active';
-    foreach ($tab_array as $nav => $title) {
-        echo "<a href='#{$nav}' data-tab='{$nav}' class='wpt_nav_for_{$nav} wpt_nav_tab nav-tab " . esc_attr( $active_nav ) . "'>" . wp_kses_post( $title ). "</a>";
-        $active_nav = false;
+    $wpt_active_tab = 'column_settings';
+    $nonce = sanitize_text_field( wp_unslash( $_GET['_nonce'] ?? '' ) );
+    if ( ! empty($nonce) && wp_verify_nonce( $nonce, WPT_PLUGIN_FOLDER_NAME ) ) {
+        $wpt_active_tab = sanitize_text_field( wp_unslash( $_GET['wpt_active_tab'] ?? $wpt_active_tab ) );
     }
-    echo '</nav>';
 
-    
-    
-
+    ?>
+    <nav class="nav-tab-wrapper">
+    <?php
+    foreach ($tab_array as $nav => $title) {
+        $active_nav = $nav == $wpt_active_tab ? 'nav-tab-active' : '';
+        ?>
+        <a href='#<?php echo esc_attr($nav); ?>' data-tab='<?php echo esc_attr($nav); ?>' class='wpt_nav_for_<?php echo esc_attr($nav); ?> wpt_nav_tab nav-tab <?php echo esc_attr( $active_nav ); ?>'><?php echo wp_kses_post( $title ); ?></a>
+        <?php 
+    }
+    ?> 
+    </nav>
+    <!-- actually to store last active tab, we will use this. 
+    See from post_metabox.php file and admin.js file
+    using: setLastActiveTab(tabName); from js code
+  -->
+    <!--  add_filter('redirect_post_location', 'wpt_redirect_after_save', 10, 2); see from post_metabox.php file -->
+    <input type="hidden" name="wpt_last_active_tab" id="wpt-last-active-tab" value="<?php echo esc_attr( $wpt_active_tab ) ?>">
+    <?php 
     //Now start for Tab Content
     $active_tab_content = 'tab-content-active';
     foreach ($tab_array as $tab => $title) {
-        echo '<div class="wpt_tab_content tab-content ' . esc_attr( $active_tab_content ) . '" id="' . esc_attr( $tab ) . '">';
-        echo '<div class="fieldwrap">';
-        
+        $active_tab_content = $tab == $wpt_active_tab ? 'tab-content-active' : '';
+        ?>
+        <div class="wpt_tab_content tab-content <?php echo esc_attr( $active_tab_content ); ?>" id="<?php echo esc_attr( $tab ); ?>">
+        <div class="fieldwrap">
+        <?php
+
         /**
          * @Hook Action: wpto_form_tab_top_{$tab}
          * 
@@ -82,8 +106,11 @@
              */
             do_action( 'wpto_admin_tab_' . $tab, $post, $tab_array );
             include $tab_file_of_admin; 
+            do_action( 'wpto_admin_tab_bottom_' . $tab, $post, $tab_array );
         }elseif( $tab_validation ){
-            echo '<h2>' . $tab . '.php ' . esc_html__( 'file is not found in tabs folder','wpt_pro' ) . '</h2>';
+            ?>
+            <p class="warning"><?php echo esc_html( $tab ); ?>.php <?php echo esc_html__( 'file is not found in tabs folder','woo-product-table' ); ?></p>
+            <?php
         }
         
         /**
@@ -95,10 +122,11 @@
          * @date 8 July, 2020
          */
         do_action( 'wpto_form_tab_bottom_' . $tab, $post );
-        
-        echo '</div>'; //End of .fieldwrap
-        echo '</div>'; //End of Tab content div
-        $active_tab_content = false; //Active tab content only for First
+        ?>
+        </div>
+    </div>
+        <?php
+
     }
     ?>
 
@@ -113,8 +141,7 @@
     do_action( 'wpto_form_bottom', $post ); 
     
     ?>
-    
-    
+
     <?php
     
     $ajax_submit_btn = isset( $post->post_status ) && $post->post_status == 'publish' ? 'wpt_ajax_update' : false;
@@ -132,22 +159,32 @@
     
     $post_title = isset( $post->post_title ) ? $post->post_title : '';
     ?>
+    
     <div class="form_bottom form_bottom_submit_button wrapper_<?php echo esc_attr( $ajax_submit_btn ); ?> ultraaddons-button-wrapper ultraaddons-panel no-background">
-        <button type="submit" 
-                name="wpt_post_submit" 
-                data-title="<?php echo esc_attr( $post_title ); ?>" 
-                class="button-primary button-primary primary button <?php echo esc_attr( $ajax_submit_btn ); ?>"
-                ><?php esc_html_e( 'Save Change', 'wpt_pro' );?></button>
+        <input type="hidden" name="post_status" value="publish" />
+        <button type="button"
+                id="wpt-open-preview-btn"
+                class="button wpt-preview-submit-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span><?php esc_html_e( 'Live Preview', 'woo-product-table' ); ?></span>
+        </button>
+        <button type="submit"
+                name="wpt_post_submit"
+                id="wpt-save-table-btn"
+                data-title="<?php echo esc_attr( $post_title ); ?>"
+                class="button-primary button-primary primary button wpt-save-submit-btn <?php echo esc_attr( $ajax_submit_btn ); ?>">
+            <i class="wpt-floppy" aria-hidden="true"></i>
+            <span><?php esc_html_e( 'Save Change', 'woo-product-table' ); ?></span>
+        </button>
     </div>
 </div>
 
 <style>
 /*****For Column Moveable Item*******/
 ul#wpt_column_sortable li>span.handle{
-    background-image: url('<?php echo WPT_BASE_URL . 'assets/images/move_color_3.png'; ?>');
+    background-image: url('<?php echo esc_url( WPT_BASE_URL . 'assets/images/move.png' ); ?>');
 }
 ul#wpt_column_sortable li.wpt_sortable_peritem.enabled>span.handle{
-    background-image: url('<?php echo WPT_BASE_URL . 'assets/images/move_color_3.png'; ?>');
+    background-image: url('<?php echo esc_url( WPT_BASE_URL . 'assets/images/move.png' ); ?>');
 }
-
 </style>

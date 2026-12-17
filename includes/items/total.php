@@ -3,7 +3,8 @@
 $price_decimal_separator = wc_get_price_decimal_separator(); //For Decimal Deparator
 $thousand_separator = wc_get_price_thousand_separator();
 $number_of_decimal = wc_get_price_decimals();
-$founded_price = !empty($data['price'] ) && is_numeric($data['price']) ? $data['price'] : 0;
+// $founded_price = !empty($data['price'] ) && is_numeric($data['price']) ? $data['price'] : 0;
+$founded_price = wc_get_price_to_display($product);
 $wpt_display_total = $founded_price * $default_quantity;
 
 //$wpt_each_row['total'] = "<td data-number_of_decimal='" . esc_attr( $number_of_decimal ) . "' data-thousand_separator='" . esc_attr( $thousand_separator ) . "' data-price_decimal_separator='" . esc_attr( $price_decimal_separator ) . "' data-price='" . $data['price'] . "' data-currency='" . esc_attr( get_woocommerce_currency_symbol() ) . "' class='wpt_total " . ( $variable_for_total || !$data['price'] ? 'total_variaion' : 'total_general' ) . "'><strong>" . ( !$variable_for_total ? get_woocommerce_currency_symbol() . number_format( $wpt_display_total, $number_of_decimal, $price_decimal_separator, $thousand_separator ) : false ) . "</strong></td>";
@@ -26,9 +27,14 @@ switch($priceFormat){
 }
 
 $user_role = wpt_user_roles_by_id( get_current_user_id() );
-$wholesale_meta_key = $user_role[0] . '_wholesale_price'; //It's only for Wholesale plugin
-$total_price = !empty( get_post_meta($product->get_id(), $wholesale_meta_key, true) )? get_post_meta($product->get_id(), $wholesale_meta_key, true) : $product->get_price();
+$wholesale_meta_key = ! empty( $user_role[0] ) ?  $user_role[0] . '_wholesale_price' : '_wholesale_price'; //It's only for Wholesale plugin
+$total_price = !empty( get_post_meta($product->get_id(), $wholesale_meta_key, true) ) ? get_post_meta($product->get_id(), $wholesale_meta_key, true) : $product->get_price();
 
+$stock = $product->get_stock_quantity();
+$product_type = $product->get_type();
+if( is_numeric( $stock ) && $stock == 0 && ($product_type == 'variation' || $product_type == 'simple')){ // 
+     $newPrice = "0.00" ;
+}
 /**
  * Filter for Getting original Flat price to calculate Total
  * 
@@ -46,4 +52,4 @@ echo "<div data-number_of_decimal='" . esc_attr( $number_of_decimal ) . "' "
         . "data-currency='" . esc_attr( get_woocommerce_currency_symbol() ) . "' "
         . "data-price_format='". esc_attr( $priceFormat ) ."' "
         . "class='wpt_total_item wpt_total " . ( $variable_for_total || !$total_price ? 'total_variaion' : 'total_general' ) . "'>"
-        . "<strong>" . ( !$variable_for_total ? wp_kses_post( $newPrice ) : '' ) . "</strong></div>"; //$newPrice - Even Already XSS ok, we have used woocommece function
+        . "<strong>" . ( !$variable_for_total ? wp_kses_post( $newPrice ) : '' ) . "</strong></div>";

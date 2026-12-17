@@ -6,63 +6,139 @@ if( !function_exists( 'wpt_add_action_links' ) ){
     /**
      * For showing configure or add new link on plugin page
      * It was actually an individual file, now combine at 4.1.1
-     * @param type $links
+     * @param array $links
      * @return type
      */
     function wpt_add_action_links($links) {
-        if( ! class_exists( 'WOO_Product_Table' ) ){
-            $wpt_links[] = '<a href="https://codecanyon.net/item/woo-product-table-pro/20676867?ref=CodeAstrology&utm_source=WPT_Installed_Plugin" title="' . esc_attr__( 'Many awesome features is waiting for you', 'wpt_pro' ) . '" target="_blank">'.esc_html__( 'GET PRO VERSION','wpt_pro' ).'</a>';
+
+        if( ! wpt_is_premium_installed() ){
+            $wpt_links[] = '<a class="wpt-wp-plugin-list-link" href="https://wooproducttable.com/pricing/?utm_source=Product+Table+Dashboard&utm_medium=Free+Version&utm_content=Get+Pro" title="' . esc_attr__( 'Many awesome features is waiting for you', 'woo-product-table' ) . '" target="_blank">'.esc_html__( 'Get Premium','woo-product-table' ).'</a>';
         }
-        $wpt_links[] = '<a href="' . admin_url( 'post-new.php?post_type=wpt_product_table' ) . '" title="' . esc_attr__( 'Add new Shortcode', 'wpt_pro' ) . '">' . esc_html__( 'Create Table', 'wpt_pro' ).'</a>';
-        $wpt_links[] = '<a href="' . admin_url( 'edit.php?post_type=wpt_product_table&page=woo-product-table-config' ) . '" title="' . esc_attr__( 'Configure for Universal', 'wpt_pro' ) . '">' . esc_html__( 'Configure', 'wpt_pro' ) . '</a>';
-        $wpt_links[] = '<a href="https://codeastrology.com/support/" title="' . esc_attr__( 'CodeAstrology Support', 'wpt_pro' ) . '" target="_blank">'.esc_html__( 'Support','wpt_pro' ).'</a>';
-        $wpt_links[] = '<a href="https://github.com/codersaiful/woo-product-table" title="' . esc_attr__( 'Github Repo Link', 'wpt_pro' ) . '" target="_blank">'.esc_html__( 'Github Repository','wpt_pro' ).'</a>';
+        $wpt_links[] = '<a href="' . admin_url( 'edit.php?post_type=wpt_product_table&page=wpt-dashboard' ) . '" title="' . esc_attr__( 'Dashboard', 'woo-product-table' ) . '"><strong>' . esc_html__( 'Dashboard', 'woo-product-table' ).'</strong></a>';
+        $wpt_links[] = '<a href="' . admin_url( 'post-new.php?post_type=wpt_product_table' ) . '" title="' . esc_attr__( 'Add Table', 'woo-product-table' ) . '">' . esc_html__( 'Create Table', 'woo-product-table' ).'</a>';
+        $wpt_links[] = '<a href="' . admin_url( 'edit.php?post_type=wpt_product_table&page=woo-product-table-config' ) . '" title="' . esc_attr__( 'Table Settings', 'woo-product-table' ) . '">' . esc_html__( 'Settings', 'woo-product-table' ) . '</a>';
+        // $wpt_links[] = '<a href="https://codeastrology.com/my-support/?utm_source=Product+Table+Dashboard&utm_medium=Free+Version" title="' . esc_attr__( 'CodeAstrology Support', 'woo-product-table' ) . '" target="_blank">'.esc_html__( 'Support','woo-product-table' ).'</a>';
+
         return array_merge( $wpt_links, $links );
     }                                       
 }
-
-
-if( !function_exists( 'wpt_admin_menu' ) ){
-    /**
-     * Set Menu for WPT (Woo Product Table) Plugin
-     * It was actually an individual file, now combine  at 4.1.1
-     * 
-     * @since 1.0
-     * 
-     * @package Woo Product Table
-     */
-    function wpt_admin_menu() {
-        
-        add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'Configuration WPTpro', 'wpt_pro' ),  esc_html__( 'Configure', 'wpt_pro' ), WPT_CAPABILITY, 'woo-product-table-config', 'wpt_configuration_page' );
-        add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'Woo Product Table Documentaion', 'wpt_pro' ), esc_html__( 'Documentation', 'wpt_pro' ), WPT_CAPABILITY, 'https://wooproducttable.com/documentation/' );
-        add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'Contribute to our Github Repository', 'wpt_pro' ), sprintf( esc_html__( 'Github %s Repo%s', 'wpt_pro' ), '<span style="color:#ffff21;">', '</span>'), WPT_CAPABILITY, 'https://github.com/codersaiful/woo-product-table' );
-        add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'FAQ & Support page - Contact With US', 'wpt_pro' ), sprintf( esc_html__( 'FAQ %s& Contact%s', 'wpt_pro' ), '<span style="color:#ff8921;">', '</span>'), WPT_CAPABILITY, 'wpt_fac_contact_page', 'wpt_fac_support_page' );
-        add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'GET PRO VERSION', 'wpt_pro' ),  __( '<i>Get <strong>Pro</strong></i>', 'wpt_pro' ), WPT_CAPABILITY, 'https://codecanyon.net/item/woo-product-table-pro/20676867?ref=CodeAstrology&utm_source=WPT_Installed_Plugin' );
-        add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'Pro Features', 'wpt_pro' ),  __( 'Pro Features', 'wpt_pro' ), 'manage_options', 'wpt-pro-features', 'wpt_pro_features_content' );
-        //add_submenu_page( 'edit.php?post_type=wpt_product_table', esc_html__( 'Browse Plugins', 'wpt_pro' ),  __( 'Browse Plugins', 'wpt_pro' ), WPT_CAPABILITY, 'wpt-browse-plugins', 'wpt_browse_all_plugin_list' );
-    }
-}
-add_action( 'admin_menu', 'wpt_admin_menu' );
-
-if( !function_exists( 'wpt_pro_features_content' ) ){
+add_filter( 'plugins_api_result', 'wpt_browse_plugin_result', 1, 3 );
+function wpt_browse_plugin_result( $res, $action, $args ){
     
-    /**
-     * Displaying/Present Pro Features
-     * in HTML file
-     */
-    function wpt_pro_features_content(){
-        if( !current_user_can( WPT_CAPABILITY ) ){
-            WPT_Product_Table::install();
-        }  
-        include __DIR__ . '/pro-features-html.php';
+    if ( $action !== 'query_plugins' ) {
+            return $res;
     }
+    
+    //phpcs:ignore WordPress.Security.NonceVerification.Recommended - Not needed for this read-only request
+    if( isset( $_GET['page'] ) && $_GET['page'] == 'wpt-browse-plugins' ){
+        //Will Continue
+    }else{
+        return $res;
+    }
+    $browse_plugins = get_transient( 'codersaiful_browse_plugins' );
+
+    if( $browse_plugins ){
+        return wpt_sort_priority_plugins( $browse_plugins );
+    }
+    
+    
+    
+    $wp_version = get_bloginfo( 'version', 'display' );
+    $action = 'query_plugins';
+    $args = array(
+        'page' => 1,
+        'wp_version' => $wp_version
+    );
+    $args['author']          = 'codersaiful';
+    $url = 'http://api.wordpress.org/plugins/info/1.2/';
+    $url = add_query_arg(
+            array(
+                    'action'  => $action,
+                    'request' => $args,
+            ),
+            $url
+    );
+
+    $http_url = $url;
+    $ssl      = wp_http_supports( array( 'ssl' ) );
+    if ( $ssl ) {
+            $url = set_url_scheme( $url, 'https' );
+    }
+
+    $http_args = array(
+            'timeout'    => 15,
+            'user-agent' => 'WordPress/' . $wp_version . '; ' . home_url( '/' ),
+    );
+    $request   = wp_remote_get( $url, $http_args );
+
+    if ( $ssl && is_wp_error( $request ) ) {
+            if ( ! wp_is_json_request() ) {
+                    trigger_error(
+                            sprintf(
+                                    /* translators: %s: Support forums URL. */
+                                    __( 'An unexpected error occurred. Something may be wrong with WordPress.org or this server&#8217;s configuration. If you continue to have problems, please try the <a href="%s">support forums</a>.' ),
+                                    __( 'https://wordpress.org/support/forums/' )
+                            ) . ' ' . __( '(WordPress could not establish a secure connection to WordPress.org. Please contact your server administrator.)' ),
+                            headers_sent() || WP_DEBUG ? E_USER_WARNING : E_USER_NOTICE
+                    );
+            }
+
+            $request = wp_remote_get( $http_url, $http_args );
+    }
+
+
+    $res = json_decode( wp_remote_retrieve_body( $request ), true );
+    if ( is_array( $res ) ) {
+            // Object casting is required in order to match the info/1.0 format.
+            $res = (object) $res;
+            set_transient( 'codersaiful_browse_plugins' , $res, 32000);
+    }
+    
+    return wpt_sort_priority_plugins( $res );
 }
 
-/*
-if( !function_exists( 'wpt_browse_all_plugin_list' ) ){
-    function wpt_browse_all_plugin_list(){
-        $hello = new WP_List_Table();
-        var_dump($hello);
+/**
+ * Sort plugins so priority plugins appear at the top in requested order.
+ *
+ * @param object $res
+ * @return object
+ */
+function wpt_sort_priority_plugins( $res ) {
+    if ( empty( $res ) || empty( $res->plugins ) || ! is_array( $res->plugins ) ) {
+        return $res;
     }
+
+    $priority_slugs = [
+        'woo-product-table',
+        'woo-min-max-quantity-step-control-single',
+        'wc-quantity-plus-minus-button',
+        'product-sync-master-sheet',
+        'sheet-to-wp-table-for-google-sheet',
+        'woo-add-to-cart-text-change',
+        'ultraaddons-elementor-lite',
+        'ca-quick-view',
+        'anywhere-elementor-template',
+    ];
+
+    $plugin_map = [];
+    $others     = [];
+    foreach ( $res->plugins as $plugin ) {
+        $slug = is_object( $plugin ) ? ( $plugin->slug ?? '' ) : ( $plugin['slug'] ?? '' );
+        if ( $slug ) {
+            $plugin_map[ $slug ] = $plugin;
+        } else {
+            $others[] = $plugin;
+        }
+    }
+
+    $sorted = [];
+    foreach ( $priority_slugs as $slug ) {
+        if ( isset( $plugin_map[ $slug ] ) ) {
+            $sorted[] = $plugin_map[ $slug ];
+            unset( $plugin_map[ $slug ] );
+        }
+    }
+
+    $res->plugins = array_merge( $sorted, array_values( $plugin_map ), $others );
+    return $res;
 }
-*/
